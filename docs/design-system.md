@@ -52,7 +52,7 @@ PROPOSED (D-013b). Only `#10200F` is approved. Contrast ratios below are compute
 | Strong divider | `line-strong` | sand-strong | — |
 | Input border | `line-input` | stone | 3.4 on ivory (≥ 3:1 non-text) |
 | Divider on dark | `line-inverse` | olive-line | decorative only |
-| Primary button | `accent` / `accent-hover` / `accent-active`, text `on-accent` | gold 500/400/600, olive | 6.5 / 7.9 / ≥ 5 |
+| Primary button | `accent` / `accent-hover` / `accent-active`, text `on-accent` | gold 500/400/600 (500 = logo gold, APPROVED), olive | 6.5 / 7.9 / ≥ 5 |
 | Disabled | `disabled`, `fg-disabled` | sand, stone | exempt (WCAG) |
 | Status | `success`, `error`, `warning`, `info` (+ `-soft` backgrounds), `error-inverse` | see primitives | 5.7–7.1 on ivory |
 
@@ -141,12 +141,12 @@ Sizes: `btn-sm` 40px, `btn-md` 44px, `btn-lg` 56px (mobile full-width CTAs). The
 `field` for inputs, selects and textareas: 48px minimum height, warm-white fill, `line-input` border, hover darkens, focus = dark-gold border plus a soft gold ring. `aria-invalid="true"` turns the border to `error`. Labels use `text-label`; hints and errors use `text-body-sm` (`text-error` for errors), linked with `aria-describedby`. Never rely on color alone: errors always have text.
 
 ### Navbar
-Implemented in `src/components/site-header/` (D-017b).
+Implemented in `src/components/site-header/` (D-017b, D-017c) from shared components.
 - **Bar:** floating `glass-inverse` bar, `rounded-panel`, inset 12px (mobile) / 16px (desktop) from the viewport edges, sticky; 64px mobile, 72px desktop. Logo `ribal-logo-dark-transparent.webp` at 36/44px height. The CTA sits close to the right edge so its radius nests inside the bar's.
-- **Desktop (≥ `nav`):** centered `text-nav` links in `fg-inverse-muted`, `fg-inverse` with a lane underline on hover. Language **segmented control**: a globe icon plus `EN`/`NL` segments in a tinted, ringed track; the current language is a raised cream-tinted segment. `btn-primary btn-md` CTA with a bold arrow.
+- **Desktop (≥ `nav`):** centered `text-nav` links in `fg-inverse-muted`, `fg-inverse` with a lane underline on hover. **Language dropdown** (`LanguageDropdown`): a quiet button with globe icon, current code and a caret that flips when open; it opens a small `inverse-raised` panel (`rounded-control`, `shadow-lg`, hairline ring) with a "Taal / Language" eyebrow and the language names; the current one is cream with a gold check. Panel fades and rises 4px in. `ButtonLink` CTA (`btn-primary btn-md`, arrow).
 - **Tablet (`sm`–`nav`):** logo, CTA, menu toggle. **Mobile (< `sm`):** logo and toggle.
-- **Mobile menu:** full-height inverse panel; `heading-lg` links numbered `01–04` in gold eyebrow type with a nudging arrow. A visible "Language / Taal" label above a full-width two-segment control (English / Nederlands), and a full-width `btn-lg` CTA at the bottom. The panel sits behind the floating bar.
-- **Accessibility:** language segments are links with `aria-current` on the current one, inside a labelled list; skip link (first Tab stop, slides in on focus), labelled `nav` landmarks, disclosure button with `aria-expanded`/`aria-controls`, Escape closes and returns focus, link click closes, scroll lock while open, panel `visibility: hidden` when closed, `hreflang`/`lang` on language links, ≥ 44px targets.
+- **Mobile menu:** full-height inverse panel; `heading-lg` links numbered `01–04` in gold eyebrow type with a nudging arrow. A "Taal / Language" eyebrow above a stacked language list (`LanguageList`, same row rhythm as the links, gold check on the current one), and a full-width `btn-lg` CTA pinned at the bottom (phones only; from `sm` the CTA is already in the bar). The panel sits behind the floating bar.
+- **Accessibility:** the language dropdown is a disclosure (`aria-expanded`/`aria-controls`, accessible name "Taal: Nederlands"), closing on Escape (focus returns), outside click, focus leaving or choosing; language entries are links with `aria-current` inside a labelled list; skip link (first Tab stop, slides in on focus), labelled `nav` landmarks, disclosure button with `aria-expanded`/`aria-controls`, Escape closes and returns focus, link click closes, scroll lock while open, panel `visibility: hidden` when closed, `hreflang`/`lang` on language links, ≥ 44px targets.
 
 ## 8. Motion
 - **Durations:** `--duration-fast` 150ms (field focus), `--duration-base` 250ms (color changes), `--duration-slow` 400ms (underlines, menu, icon nudge). Use them as `duration-(--duration-base)`.

@@ -5,7 +5,26 @@ Latest checkpoint first. Each entry: what was done, files, validation, open item
 ## Current phase
 Design system foundation and navbar done; both await owner review (PROPOSED). **Stop point:** do not start the Hero section until the owner has reviewed this. Landing-page sections, quote form, Maps, WhatsApp handoff and vehicle animation are not built.
 
-Unmerged branch stack (oldest first): `docs/git-workflow` → `feat/docs-and-navbar` → `feat/design-system` → `feat/navbar-refinements`. Merge in that order. The first three are pushed.
+Unmerged branch stack (oldest first): `docs/git-workflow` → `feat/docs-and-navbar` → `feat/design-system` → `feat/navbar-refinements` → `feat/language-dropdown-shared-components`. Merge in that order. The first three are pushed.
+
+---
+
+## 2026-12-07 — Language dropdown, shared components, accent approved
+Branch `feat/language-dropdown-shared-components` (stacked on `feat/navbar-refinements`).
+
+**Owner decisions:** accent = logo gold `#C59943` (APPROVED, D-013c). The segmented language switcher was rejected; the owner chose the **dropdown** from three previewed options (D-017c). New rule: anything likely to be reused becomes a shared component (D-025).
+
+**Done**
+- Shared: `components/ui/button-link.tsx` (`ButtonLink`: variant, size, arrow), `components/ui/container.tsx`, `components/brand/logo.tsx` (light/dark tone), `components/language-switcher/{language-dropdown,language-list}.tsx`, `config/navigation.ts` (section ids, nav, quote anchor), `lib/cx.ts`.
+- `LanguageDropdown` (client): disclosure button (globe + code + caret) → panel with names and a gold check; closes on Escape (focus returns), outside click, focus-out and selection.
+- `LanguageList` (server) in the mobile menu; the mobile CTA in the menu now only shows on phones.
+- Header recomposed from the shared pieces; old `site-header/language-switcher.tsx` removed.
+
+**Validation (executed)**
+- `npm run typecheck`, `npm run lint` and `npm run build` passed.
+- Headless Chrome, production build: dropdown has the name "Taal: Nederlands", opens with links `English → /en` and `Nederlands (current) → /nl`; Escape closes it and returns focus; an outside click closes it. Mobile menu, Escape, link-click close, scroll lock, skip link and no overflow (360/390/1280) all re-checked and pass.
+
+**Next recommended action:** owner review of the dropdown; then merge the stack and start the Hero section.
 
 ---
 

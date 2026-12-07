@@ -35,6 +35,7 @@ Documentation is part of the definition of done, not an optional final step. A n
 ## Engineering standards
 - Next.js App Router, TypeScript, Tailwind CSS, ESLint, npm, `src/` directory and `@/*` alias.
 - Prefer Server Components; isolate client interactivity at the smallest practical boundary. Never expose server secrets to the client.
+- Shared first: anything likely to be reused goes in a shared place (`components/ui`, `components/brand`, `components/language-switcher`, `config/`, `lib/`); feature folders only compose. Check these before creating a new component. Shared components take content as props and never contain copy.
 - Use reusable, typed components and clear feature boundaries. Avoid premature abstraction, duplicated logic and unnecessary dependencies.
 - Mobile-first, accessible semantic HTML, keyboard support, visible focus, adequate contrast and reduced-motion support.
 - Style only with the semantic tokens and component utilities in `src/app/globals.css` (see `docs/design-system.md`); never hardcode hex values in components. Icons: Phosphor only, imported per icon from `@phosphor-icons/react/dist/ssr/<Name>` in Server Components, decorative icons with `aria-hidden`.

@@ -15,7 +15,14 @@ src/
       layout.tsx                Root layout: <html lang>, font, SiteHeader, static params, metadata
       page.tsx                  Home page (placeholder content for now)
   components/
-    site-header/                Navbar (server) + mobile menu (client) + language switcher (server)
+    ui/                         Shared generic primitives: ButtonLink, Container
+    brand/                      Logo (light/dark tone)
+    language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer)
+    site-header/                Navbar composition (server) + MobileMenu (client)
+  config/
+    navigation.ts               Section ids, primary nav items, quote anchor (shared by header, sections, footer)
+  lib/
+    cx.ts                       Class-name joiner
   i18n/
     config.ts                   locales, defaultLocale, hasLocale (safe for client and server)
     dictionaries.ts             getLocale / getDictionary (server only, via next/root-params)
@@ -23,10 +30,10 @@ src/
 public/images/brand/, public/images/vehicles/, public/audio/
 docs/
 ```
-Components are grouped by feature (`components/<feature>/`). Shared primitives get extracted only when a second real use appears.
+**Shared first** (D-025): anything likely to be reused (buttons, containers, logo, language switching, navigation data) lives in a shared folder, and feature folders (`site-header`, later `hero`, `services` …) only compose it. Shared components stay small and typed, take content as props (no copy inside), and are Server Components unless they need state.
 
 ## Rendering
-- Server Components by default. The only client component so far is `MobileMenu` (open/close state). Its menu content is rendered on the server and passed in as `children`.
+- Server Components by default. Client components: `MobileMenu` (open/close; its content is server-rendered and passed as `children`) and `LanguageDropdown` (open/close). Both are small and hold UI state only.
 - Both locales are prerendered as static HTML (`generateStaticParams` in the root layout). With Cache Components, `generateStaticParams` must return at least one param and `dynamicParams` is not supported. Unknown locale values call `notFound()`.
 
 ## Localization

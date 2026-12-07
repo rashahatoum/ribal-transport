@@ -35,8 +35,8 @@ The development server runs at http://localhost:3000.
 
 ```
 docs/                     Project documentation
-public/images/brand/      Logo assets
-public/images/vehicles/   Vehicle images
+public/imgs/brand/        Logo assets
+public/imgs/vehicles/     Vehicle images
 public/audio/             Audio assets (none yet)
 src/app/                  App Router routes, root layout, global styles
 ```
@@ -46,6 +46,10 @@ src/app/                  App Router routes, root layout, global styles
 - [CLAUDE.md](CLAUDE.md) — permanent project instructions and engineering standards
 - [docs/project-requirements.md](docs/project-requirements.md) — approved requirements and pending decisions
 - [AGENTS.md](AGENTS.md) — Next.js agent notes, managed by `next dev`
+
+## Git workflow
+
+Each task is done on a temporary branch from `main` with descriptive commit messages. After the branch is merged, pull the updated `main` and delete the branch. See [CLAUDE.md](CLAUDE.md#git-workflow).
 
 ## Status
 

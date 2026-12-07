@@ -7,6 +7,12 @@
 - Work incrementally; inspect existing files first. Do not overwrite user assets or unrelated changes. Do not invent company facts, reviews or guarantees.
 - After each task, report changes, checks, limitations and next steps. Maintain `docs/progress.md` and `docs/decision-log.md` once initialized; record only actual progress and approved decisions.
 
+## Git workflow
+- Never commit directly to `main`. Start each task or part of the work on a dedicated temporary branch created from an up-to-date `main`, named by type and purpose (e.g. `feat/quote-form`, `fix/...`, `docs/...`, `chore/...`).
+- Write clear commit messages that describe their content, using conventional prefixes (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `style:`).
+- Push the branch and merge it into `main`. Then switch to `main`, pull the updated `main` locally, and delete the temporary branch locally and on the remote.
+- Ask the project owner before pushing, merging or deleting branches unless already approved for the current task.
+
 ## Engineering standards
 - Next.js App Router, TypeScript, Tailwind CSS, ESLint, npm, `src/` directory and `@/*` alias.
 - Prefer Server Components; isolate client interactivity at the smallest practical boundary. Never expose server secrets to the client.

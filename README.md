@@ -35,10 +35,10 @@ The development server runs at http://localhost:3000. Visiting `/` redirects to 
 
 ```
 docs/                     Project documentation
-public/imgs/brand/        Logo assets
-public/imgs/vehicles/     Vehicle images
+public/images/brand/      Logo assets (WebP + traced SVG)
+public/images/vehicles/   Vehicle images
 public/audio/             Audio assets (none yet)
-src/app/[lang]/            Localized routes (en, nl) and root layout
+src/app/[lang]/           Localized routes (en, nl) and root layout
 src/app/globals.css       Design tokens and global styles
 src/components/           UI components grouped by feature
 src/i18n/                 Locale config, dictionaries and message files

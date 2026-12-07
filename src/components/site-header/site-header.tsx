@@ -47,7 +47,7 @@ export async function SiteHeader() {
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 sm:px-8 nav:h-20 nav:gap-10">
           <Link href={home} aria-label={t.homeLabel} className="shrink-0">
             <Image
-              src="/imgs/brand/ribal-logo-transparent.webp"
+              src="/images/brand/ribal-logo-dark-transparent.webp"
               alt=""
               width={721}
               height={211}

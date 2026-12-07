@@ -21,7 +21,8 @@ Requirements themselves live in [project-requirements.md](project-requirements.m
 |---|---|---|---|---|
 | D-010 | Primary brand color `#10200F`; direction dark olive, warm beige/ivory, matte gold; premium minimal. | APPROVED | 2026-12-07 | project-requirements §5 |
 | D-011 | Approved logo artwork must not be redesigned, distorted or modified. | APPROVED | 2026-12-07 | project-requirements §5 |
-| D-012 | Brand assets live in `public/imgs/brand/` and `public/imgs/vehicles/` with the owner-supplied filenames. | APPROVED | 2026-12-07 | Set by the owner (replaced the earlier `public/images/` layout). Filenames differ from those listed in project-requirements §5; updating that doc is PENDING owner permission. |
+| D-012 | Brand assets in `public/imgs/` with owner-supplied filenames. | SUPERSEDED by D-018 | 2026-12-07 | Interim layout |
+| D-018 | Corrected asset set in `public/images/brand/` and `public/images/vehicles/` (lossless WebP + traced SVG logos, branded Ford and Mercedes). Filenames match project-requirements §5. | APPROVED | 2026-12-07 | Supplied by the owner as the fix before pushing. See [architecture.md](architecture.md#assets) |
 | D-013 | Secondary color tokens (olive scale, ivory, sand, stone, gold scale) sampled from the logo. | PROPOSED | 2026-12-07 | [design-system.md](design-system.md#color) |
 | D-014 | UI/body font: Manrope via `next/font/google`. | PROPOSED | 2026-12-07 | Was a candidate in project-requirements §5 |
 | D-015 | Display font for large headings. | PENDING | 2026-12-07 | Options in [design-system.md](design-system.md#typography); decide with the hero |

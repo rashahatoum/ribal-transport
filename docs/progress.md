@@ -33,7 +33,7 @@ Branch `feat/docs-and-navbar`, based on `docs/git-workflow` (not yet merged into
 - Dutch copy needs native review; the chosen language is not remembered between visits.
 - Section anchors (`#services`, `#how-it-works`, `#about`, `#faq`, `#quote`) point to sections not built yet.
 - No favicon. Asset gaps are listed in [architecture.md](architecture.md#assets).
-- project-requirements §5 lists asset filenames that no longer match `public/imgs/` (D-012); updating it needs owner permission.
+- Assets: replaced by the owner's corrected set in `public/images/` (D-018); filenames match project-requirements §5 again.
 
 **Next recommended action**
 Owner review of the navbar and the PROPOSED tokens/font. Then the Hero & quote-form section layout (display font decision D-015, hero vehicle choice, mobile CTA). The form logic follows as a separate task.

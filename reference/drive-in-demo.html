@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ribal — drive-in reference demo</title><style>
+:root{--dur:2.2s;--drive-ease:cubic-bezier(.33,1,.68,1)}
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f4f0;color:#10200F}
+p{text-align:center;margin:16px}
+.stage{max-width:760px;margin:24px auto;padding:24px 6%;overflow:clip}
+.van{all:unset;display:block;width:100%;cursor:pointer;position:relative}
+.van:focus-visible{outline:2px solid #C59943;outline-offset:6px;border-radius:12px}
+.body,.chassis{position:absolute;inset:0;display:block}
+.body::before{content:"";position:absolute;left:2%;right:4%;bottom:-3%;height:9%;
+  background:radial-gradient(closest-side,rgba(16,32,15,.28),rgba(16,32,15,0));z-index:-1}
+.photo{width:100%;height:100%;display:block}
+.wheel{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) var(--plane);pointer-events:none;opacity:0}
+.wheel>img{width:100%;height:100%;display:block}
+/* drive-in: translate, wheel spin and rim visibility share ONE duration + easing (rolling without slip) */
+.van.is-driving .body{animation:drive var(--dur) var(--drive-ease) both}
+.van.is-driving .chassis{animation:suspension var(--dur) linear both;transform-origin:50% 100%}
+.van.is-driving .rim{animation:rim-visible var(--dur) linear both}
+.van.is-driving .rim>img{animation:spin var(--dur) var(--drive-ease) both}
+.van.is-driving .blur{animation:spin-blur var(--dur) linear both}
+@keyframes drive{from{transform:translateX(110%)}to{transform:translateX(0)}}
+@keyframes spin{from{transform:rotate(var(--spin))}to{transform:rotate(0deg)}}
+@keyframes rim-visible{0%,85%{opacity:1}100%{opacity:0}}
+@keyframes spin-blur{0%,12%{opacity:1}30%,100%{opacity:0}}
+@keyframes suspension{
+  0%{transform:translateY(0)}8%{transform:translateY(-.35%)}16%{transform:translateY(.12%)}
+  24%{transform:translateY(-.22%)}34%{transform:translateY(.08%)}46%{transform:translateY(-.1%)}
+  60%{transform:translateY(0)}80%{transform:translateY(.1%) rotate(-.35deg)}
+  90%{transform:translateY(-.05%) rotate(.12deg)}100%{transform:translateY(0) rotate(0)}}
+@media (prefers-reduced-motion:reduce){.van.is-driving *{animation:none!important}}
+</style></head><body>
+<p>Reference demo — click a van to replay the drive-in.</p>
+<section class="stage"><button class="van" type="button" aria-label="Replay: Ribal Transport white Ford Transit" style="--spin:673.2deg;aspect-ratio:1153/776">
+<span class="body"><span class="chassis"><img class="photo" src="../public/images/vehicles/ford-transit-white-ribal.webp" alt="Ribal Transport white Ford Transit" width="1153" height="776"><span class="wheel rim" style="left:46.543%;top:85.321%;width:12.17%;--plane:rotate(1.23deg) scaleX(0.5932)" aria-hidden="true"><img src="../public/images/vehicles/wheels/ford-transit-white-ribal-front-rim.webp" alt=""></span><span class="wheel blur" style="left:46.543%;top:85.321%;width:12.17%;--plane:rotate(1.23deg) scaleX(0.5932)" aria-hidden="true"><img src="../public/images/vehicles/wheels/ford-transit-white-ribal-front-blur.webp" alt=""></span><span class="wheel rim" style="left:90.77%;top:79.077%;width:9.994%;--plane:rotate(0.17deg) scaleX(0.5009)" aria-hidden="true"><img src="../public/images/vehicles/wheels/ford-transit-white-ribal-rear-rim.webp" alt=""></span><span class="wheel blur" style="left:90.77%;top:79.077%;width:9.994%;--plane:rotate(0.17deg) scaleX(0.5009)" aria-hidden="true"><img src="../public/images/vehicles/wheels/ford-transit-white-ribal-rear-blur.webp" alt=""></span></span></span></button></section>
+<section class="stage"><button class="van" type="button" aria-label="Replay: Ribal Transport black Mercedes Sprinter" style="--spin:828.3deg;aspect-ratio:1043/600">
+<span class="body"><span class="chassis"><img class="photo" src="../public/images/vehicles/mercedes-sprinter-black-ribal.webp" alt="Ribal Transport black Mercedes Sprinter" width="1043" height="600"><span class="wheel rim" style="left:41.394%;top:86.282%;width:10.116%;--plane:rotate(3.15deg) scaleX(0.6713)" aria-hidden="true"><img src="../public/images/vehicles/wheels/mercedes-sprinter-black-ribal-front-rim.webp" alt=""></span><span class="wheel blur" style="left:41.394%;top:86.282%;width:10.116%;--plane:rotate(3.15deg) scaleX(0.6713)" aria-hidden="true"><img src="../public/images/vehicles/wheels/mercedes-sprinter-black-ribal-front-blur.webp" alt=""></span><span class="wheel rim" style="left:87.292%;top:81.399%;width:8.433%;--plane:rotate(0.2deg) scaleX(0.5833)" aria-hidden="true"><img src="../public/images/vehicles/wheels/mercedes-sprinter-black-ribal-rear-rim.webp" alt=""></span><span class="wheel blur" style="left:87.292%;top:81.399%;width:8.433%;--plane:rotate(0.2deg) scaleX(0.5833)" aria-hidden="true"><img src="../public/images/vehicles/wheels/mercedes-sprinter-black-ribal-rear-blur.webp" alt=""></span></span></span></button></section>
+<script>
+document.querySelectorAll('.van').forEach(btn=>{
+  const body=btn.querySelector('.body');
+  btn.addEventListener('click',()=>{
+    if(btn.dataset.busy)return;                       // no overlapping runs
+    btn.classList.remove('is-driving');void btn.offsetWidth;btn.classList.add('is-driving');btn.dataset.busy='1';
+  });
+  body.addEventListener('animationend',e=>{if(e.target===body&&e.animationName==='drive')delete btn.dataset.busy;});
+});</script></body></html>

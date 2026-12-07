@@ -19,21 +19,25 @@ src/
     brand/                      Logo (light/dark tone)
     language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer)
     site-header/                Navbar composition (server) + MobileMenu (client)
+    vehicle-drive-in/           VehicleDriveIn (server) + DriveInButton (client) + CSS module with the keyframes
   config/
     navigation.ts               Section ids, primary nav items, quote anchor (shared by header, sections, footer)
+    vehicles.ts                 Vehicle photos, wheel-layer geometry, drive-in timing, horn (typed)
   lib/
     cx.ts                       Class-name joiner
+    audio-cue.ts                Shared Web Audio context: unlock in a gesture, play later, fail silently
   i18n/
     config.ts                   locales, defaultLocale, hasLocale (safe for client and server)
     dictionaries.ts             getLocale / getDictionary (server only, via next/root-params)
     messages/en.json, nl.json   UI copy per locale
-public/images/brand/, public/images/vehicles/, public/audio/
+public/images/brand/, public/images/vehicles/(wheels/), public/audio/
+reference/                      Owner-supplied motion reference: drive-in-demo.html, vehicle-wheels.json, ASSETS.md
 docs/
 ```
 **Shared first** (D-025): anything likely to be reused (buttons, containers, logo, language switching, navigation data) lives in a shared folder, and feature folders (`site-header`, later `hero`, `services` …) only compose it. Shared components stay small and typed, take content as props (no copy inside), and are Server Components unless they need state.
 
 ## Rendering
-- Server Components by default. Client components: `MobileMenu` (open/close; its content is server-rendered and passed as `children`) and `LanguageDropdown` (open/close). Both are small and hold UI state only.
+- Server Components by default. Client components: `MobileMenu` (open/close; its content is server-rendered and passed as `children`), `LanguageDropdown` (open/close) and `DriveInButton` (drive state + horn; the photo and wheel layers are server-rendered `children`). All are small and hold UI state only.
 - Both locales are prerendered as static HTML (`generateStaticParams` in the root layout). With Cache Components, `generateStaticParams` must return at least one param and `dynamicParams` is not supported. Unknown locale values call `notFound()`.
 
 ## Localization
@@ -46,28 +50,38 @@ PROPOSED (D-022, D-023).
 - Known limitation: the chosen language is not remembered. Visiting `/` again re-negotiates from `Accept-Language`. A cookie-based preference is a possible later addition.
 - Dutch strings are drafts until reviewed (see [content.md](content.md)).
 
+## Vehicle drive-in
+Motion APPROVED (D-026); implementation PROPOSED (D-027, D-028). `VehicleDriveIn` ports the approved `reference/drive-in-demo.html` 1:1 (verified frame by frame, max difference 0.0004).
+- **Layers:** `button` → `.body` (drive-in `translateX`, ground shadow `::before`) → `.chassis` (suspension) → photo (`next/image`) + per wheel a rim layer (inner image rotates) and a blur layer. Each wheel layer is a square centred on the hub with `translate(-50%,-50%) rotate(planeRotateDeg) scaleX(planeScaleX)`, projecting the circular rim onto the wheel ellipse.
+- **Values:** geometry, duration, easing and travel come from `config/vehicles.ts` as CSS custom properties; keyframe percentages live in the CSS module. Rim spin = `spinDegPerVehicleWidth × travel`.
+- **State:** a `driving` flag adds the class; activations while driving are ignored; it clears on the `animationend` of `.body` itself (target + its computed animation name, because module keyframe names are hashed). Removing the class after the end changes nothing visually, so replays restart cleanly.
+- **Horn:** `lib/audio-cue.ts`. On the click (inside the gesture) it creates/resumes one shared `AudioContext` and starts fetch + `decodeAudioData` once (cached per file). On `animationend` it plays the buffer once (gain 0.5); a cue never overlaps itself. Missing file, decode error or no Web Audio = silence (one `console.info` in development only). Nothing loads before the first interaction.
+- **Reduced motion:** no driving class (checked in JS) and wheel layers `display: none`; the horn still plays on activation.
+- **Images:** the photo uses `preload` when it is the hero LCP image; wheel layers are `next/image` `unoptimized` (small 2× masters), rendered only for the selected vehicle.
+- **Temporary demo route:** `src/app/[lang]/drive-in-demo/` (`/en/drive-in-demo`, noindex). Remove it by deleting that folder.
+
 ## Planned integrations
 None implemented yet.
 - **WhatsApp handoff (APPROVED direction):** build a URL-encoded structured message → `https://wa.me/31685006433?text=…`; review step before opening; graceful fallback if WhatsApp cannot open; never claim the message was sent.
 - **Google Maps (PENDING, D-006):** proposed Places API (New) autocomplete + Routes API driving distance through a server Route Handler with a server-side key. Restricted browser key only if needed. Billing/quota limits; manual address fallback. Never fabricate distance on failure. GDPR and Google terms review before launch.
-- **Vehicle animation/audio:** CSS transform keyframes in a small client component; audio loaded on interaction only; respects reduced motion; no animation libraries.
 
 ## Assets
-All under `public/images/`. Raster files are lossless WebP masters; `next/image` serves resized, optimized variants. Owner-supplied set from 2026-12-07 (corrected version).
+All under `public/images/`. Raster files are lossless WebP masters; `next/image` serves resized, optimized variants. Owner-supplied set from 2026-12-07 (corrected version), updated by the drive-in package (`ribal-assets (2).zip`, 21:14): branded vans with a larger, full-side logo, plus wheel layers. Package notes: [reference/ASSETS.md](../reference/ASSETS.md).
 
 | File | Size (px) | Bytes | Notes |
 |---|---|---|---|
 | brand/ribal-logo.webp / .svg | 721×211 | 12,392 | Approved logo: `#10200F` green + gold, transparent. For light backgrounds. |
 | brand/ribal-logo-dark-transparent.webp / .svg | 721×211 | 12,370 | Cream + gold, transparent. For dark backgrounds (used in the navbar). |
 | brand/ribal-logo-dark.webp / .svg | 895×326 | 14,870 | Logo on a `#10200F` rounded panel; corners transparent. |
-| vehicles/ford-transit-white-ribal.webp | 1153×776 | 303,132 | Branded (green + gold logo). Owner-suggested primary hero vehicle. |
-| vehicles/mercedes-sprinter-black-ribal.webp | 1043×600 | 228,638 | Branded (cream + gold logo). |
+| vehicles/ford-transit-white-ribal.webp | 1153×776 | 305,334 | Branded (green + gold logo, full side width). Primary hero vehicle. |
+| vehicles/mercedes-sprinter-black-ribal.webp | 1043×600 | 230,442 | Branded (cream + gold logo, full side width). |
 | vehicles/ford-transit-white.webp | 1153×776 | 294,238 | Unbranded. |
 | vehicles/mercedes-sprinter-black.webp | 1043×600 | 219,502 | Unbranded. |
+| vehicles/wheels/*-{front,rear}-{rim,blur}.webp | 281² / 230² (Transit), 211² / 176² (Sprinter) | 12–55 KB each | Drive-in wheel layers (2×, transparent); geometry in `config/vehicles.ts`. Also fit the unbranded vans. |
 
 Vehicles: transparent background, tightly cropped, **facing left**, wheels on the bottom edge, body fully opaque (verified: only outline pixels are semi-transparent). Logo colors per the asset notes: green `#10200F`, gold `#C59943`, cream `#FBF3E9`. The SVGs are auto-traced from the raster (scripts/external references checked: none) and are fine up to ~3× display size. Replace them with the designer's original vector when available.
 
-Open asset items: monogram, favicon, original vector logo, horn audio (`van-horn.mp3`, licensed, < 1 s), and rights confirmation for the vehicle renders and manufacturer badges.
+Open asset items: monogram, favicon, original vector logo, horn audio (`public/audio/van-horn.mp3`, licensed, < 1 s; the component already plays it once the file is added), and rights confirmation for the vehicle renders and manufacturer badges.
 
 ## Commands
 `npm run dev`, `npm run typecheck` (`next typegen && tsc --noEmit`), `npm run lint`, `npm run build`, `npm run start`.

@@ -151,7 +151,8 @@ Implemented in `src/components/site-header/` (D-017b, D-017c) from shared compon
 ## 8. Motion
 - **Durations:** `--duration-fast` 150ms (field focus), `--duration-base` 250ms (color changes), `--duration-slow` 400ms (underlines, menu, icon nudge). Use them as `duration-(--duration-base)`.
 - **Easing:** `ease-out` (`cubic-bezier(0.22, 1, 0.36, 1)`) for entering and moving; `ease-standard` (`cubic-bezier(0.2, 0, 0, 1)`) for color and state changes.
-- **What may move:** only `transform` and `opacity`, so nothing changes layout. Nothing autoplays. The vehicle entrance (later) runs only on click.
+- **What may move:** only `transform` and `opacity`, so nothing changes layout. Nothing autoplays.
+- **Vehicle drive-in** (`VehicleDriveIn`, approved motion from `reference/drive-in-demo.html`): runs only on click/tap/Enter/Space. 2.2s, `cubic-bezier(0.33, 1, 0.68, 1)` shared by movement and wheel spin (rolling without slip); van enters from the right (110% of its width); rims visible 0–85% then fade out by 100%, spin blur 0–12% fading by 30%; subtle suspension bob and a slight forward dip on braking. Soft olive ground shadow (`--olive-950` at 28%). Focus ring uses the context-aware `--focus-ring` (dark gold on light, logo gold on dark) with a 6px offset. Details: [architecture.md](architecture.md#vehicle-drive-in).
 - **Reduced motion:** `prefers-reduced-motion: reduce` disables smooth scrolling and collapses all transitions and animations globally.
 
 ## 9. Accessibility standards

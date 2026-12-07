@@ -3,9 +3,43 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-Design system foundation and navbar done and merged (accent and language dropdown APPROVED; other details PROPOSED). Next: the Hero section, after the owner gives the go-ahead. Landing-page sections, quote form, Maps, WhatsApp handoff and vehicle animation are not built.
+Design system and navbar merged. The vehicle drive-in component is built on branch `feat/vehicle-drive-in` (not yet pushed or merged) and tested on a temporary demo route. Next: owner review of the component, then the Hero section using it. Landing-page sections, quote form, Maps and WhatsApp handoff are not built.
 
-Git: all work so far is merged into `main` (fast-forward, `5df7a21`) and the task branches are deleted locally and on GitHub. `main` passed typecheck, lint and build after the merge. The next task (Hero section) starts on a new branch from `main`.
+---
+
+## 2026-12-07 — Vehicle drive-in animation component
+Branch `feat/vehicle-drive-in` from `main` (`56b22a7`).
+
+**Before the task:** three vehicle images in the working tree had been overwritten by the old lossy files from the first zip; restored from `main` on the owner's request.
+
+**Assets (drive-in package `ribal-assets (2).zip`)**
+- Logos, unbranded vans: identical to `main`. Branded vans: same size and wheels, larger full-side logo (diff limited to the logo area); both lossless, adopted (D-028).
+- New: 8 wheel layers in `public/images/vehicles/wheels/`, `reference/drive-in-demo.html`, `reference/vehicle-wheels.json`, `reference/ASSETS.md`.
+- Missing as expected: `public/audio/van-horn.mp3`.
+
+**Done**
+- `src/config/vehicles.ts`: typed port of `vehicle-wheels.json` + drive-in timing + horn settings.
+- `src/components/vehicle-drive-in/`: `VehicleDriveIn` (server; photo + wheel layers), `DriveInButton` (client; drive state, horn), `vehicle-drive-in.module.css` (layers + keyframes).
+- `src/lib/audio-cue.ts`: shared Web Audio unlock/play, silent on failure.
+- Messages `vehicleDriveIn.*` in EN and draft NL.
+- Temporary route `src/app/[lang]/drive-in-demo/` (noindex). Remove: delete that folder.
+- No dependencies added.
+
+**Validation (executed, production build, headless Chrome)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed.
+- Reference vs component sampled at 11 times (0–2199ms; body X, chassis Y/rotation, rim angle, rim/blur opacity per layer): max difference 0.0004.
+- Rest state: wheel layers opacity 0; screenshot before and after a full drive byte-identical.
+- Click during a drive ignored; replay works; Enter and Space start it; class cleared at the end.
+- Horn: not requested before interaction; requested once per page; missing file → no exceptions or console errors.
+- Reduced motion: no animation, wheel layers hidden.
+- No horizontal overflow at 360, 768, 1440px while vans are mid-drive.
+- Not tested: real iOS/Android devices, Safari/Firefox, an actual horn file.
+
+**Open items**
+- Owner review: D-027, D-028 (focus ring color, new branded images, `sizes`, hint).
+- Horn file still to be supplied; Dutch strings need native review.
+
+**Next recommended action:** owner review on `/nl/drive-in-demo`; then push/merge this branch and build the Hero section with `VehicleDriveIn` (deleting the demo route).
 
 ---
 

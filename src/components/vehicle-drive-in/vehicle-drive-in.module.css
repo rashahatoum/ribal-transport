@@ -1,0 +1,189 @@
+/*
+ * Vehicle drive-in animation. Ported from the approved reference
+ * `reference/drive-in-demo.html`: same layering, keyframes, timing and easing.
+ * Duration, easing, travel and per-vehicle values arrive as custom properties
+ * from `src/config/vehicles.ts` (single source of truth):
+ *   --drive-duration, --drive-ease, --drive-travel, --wheel-spin, --vehicle-ratio
+ * Only `transform` and `opacity` are animated.
+ */
+
+/* Clips the entering van so it never causes horizontal scroll or layout shift.
+   The padding keeps the focus ring and ground shadow inside the clip. */
+.stage {
+  overflow: hidden;
+  overflow: clip;
+  padding: 0.75rem 0.5rem;
+}
+
+.van {
+  appearance: none;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--vehicle-ratio);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.van:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 6px;
+  border-radius: var(--radius-panel);
+}
+
+.body,
+.chassis {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+/* Soft ground shadow under the wheels; part of .body, so it drives in with the van. */
+.body::before {
+  content: "";
+  position: absolute;
+  left: 2%;
+  right: 4%;
+  bottom: -3%;
+  height: 9%;
+  z-index: -1;
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--olive-950) 28%, transparent),
+    transparent
+  );
+}
+
+.photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Square layer centred on the hub, projected onto the wheel's ellipse. */
+.wheel {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) rotate(var(--plane-rotate)) scaleX(var(--plane-scale));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.wheelImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.driving .body {
+  animation: drive var(--drive-duration) var(--drive-ease) both;
+}
+
+.driving .chassis {
+  transform-origin: 50% 100%;
+  animation: suspension var(--drive-duration) linear both;
+}
+
+.driving .rim {
+  animation: rim-visible var(--drive-duration) linear both;
+}
+
+.driving .rim > .wheelImage {
+  animation: spin var(--drive-duration) var(--drive-ease) both;
+}
+
+.driving .blur {
+  animation: spin-blur var(--drive-duration) linear both;
+}
+
+@keyframes drive {
+  from {
+    transform: translateX(calc(var(--drive-travel) * 100%));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Moving left => positive rotation unwinding to 0 (rolling without slip). */
+@keyframes spin {
+  from {
+    transform: rotate(var(--wheel-spin));
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* Rim visible while driving, hands over to the photo wheels at rest. */
+@keyframes rim-visible {
+  0%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Spin blur only while the van is fastest. */
+@keyframes spin-blur {
+  0%,
+  12% {
+    opacity: 1;
+  }
+  30%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Small bob while driving, slight forward dip on braking, settle to rest. */
+@keyframes suspension {
+  0% {
+    transform: translateY(0);
+  }
+  8% {
+    transform: translateY(-0.35%);
+  }
+  16% {
+    transform: translateY(0.12%);
+  }
+  24% {
+    transform: translateY(-0.22%);
+  }
+  34% {
+    transform: translateY(0.08%);
+  }
+  46% {
+    transform: translateY(-0.1%);
+  }
+  60% {
+    transform: translateY(0);
+  }
+  80% {
+    transform: translateY(0.1%) rotate(-0.35deg);
+  }
+  90% {
+    transform: translateY(-0.05%) rotate(0.12deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+}
+
+/* No movement, wheel layers or suspension; the van stays in place. */
+@media (prefers-reduced-motion: reduce) {
+  .wheel {
+    display: none;
+  }
+
+  .driving .body,
+  .driving .chassis {
+    animation: none;
+  }
+}

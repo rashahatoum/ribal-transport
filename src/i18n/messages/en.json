@@ -23,5 +23,16 @@
   },
   "home": {
     "placeholderTitle": "Ribal Transport"
+  },
+  "vehicleDriveIn": {
+    "hint": "Tap the van to see it drive in",
+    "transit": {
+      "alt": "White Ford Transit van with the Ribal Transport logo",
+      "replay": "Play the drive-in animation of the white Ribal Transport van"
+    },
+    "sprinter": {
+      "alt": "Black Mercedes-Benz Sprinter van with the Ribal Transport logo",
+      "replay": "Play the drive-in animation of the black Ribal Transport van"
+    }
   }
 }

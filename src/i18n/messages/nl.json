@@ -23,5 +23,16 @@
   },
   "home": {
     "placeholderTitle": "Ribal Transport"
+  },
+  "vehicleDriveIn": {
+    "hint": "Tik op de bus en zie hem binnenrijden",
+    "transit": {
+      "alt": "Witte Ford Transit-bestelbus met het logo van Ribal Transport",
+      "replay": "Speel de animatie af waarin de witte bus van Ribal Transport binnenrijdt"
+    },
+    "sprinter": {
+      "alt": "Zwarte Mercedes-Benz Sprinter-bestelbus met het logo van Ribal Transport",
+      "replay": "Speel de animatie af waarin de zwarte bus van Ribal Transport binnenrijdt"
+    }
   }
 }

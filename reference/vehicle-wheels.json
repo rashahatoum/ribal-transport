@@ -1,0 +1,78 @@
+{
+  "ford-transit-white-ribal": {
+    "src": "/images/vehicles/ford-transit-white-ribal.webp",
+    "width": 1153,
+    "height": 776,
+    "spinDegPerVehicleWidth": 612,
+    "wheels": [
+      {
+        "position": "front",
+        "rimSrc": "/images/vehicles/wheels/ford-transit-white-ribal-front-rim.webp",
+        "blurSrc": "/images/vehicles/wheels/ford-transit-white-ribal-front-blur.webp",
+        "leftPct": 46.543,
+        "topPct": 85.321,
+        "sizePct": 12.17,
+        "centerPx": [
+          536.65,
+          662.09
+        ],
+        "diameterPx": 140.32,
+        "planeRotateDeg": 1.23,
+        "planeScaleX": 0.5932
+      },
+      {
+        "position": "rear",
+        "rimSrc": "/images/vehicles/wheels/ford-transit-white-ribal-rear-rim.webp",
+        "blurSrc": "/images/vehicles/wheels/ford-transit-white-ribal-rear-blur.webp",
+        "leftPct": 90.77,
+        "topPct": 79.077,
+        "sizePct": 9.994,
+        "centerPx": [
+          1046.58,
+          613.64
+        ],
+        "diameterPx": 115.23,
+        "planeRotateDeg": 0.17,
+        "planeScaleX": 0.5009
+      }
+    ]
+  },
+  "mercedes-sprinter-black-ribal": {
+    "src": "/images/vehicles/mercedes-sprinter-black-ribal.webp",
+    "width": 1043,
+    "height": 600,
+    "spinDegPerVehicleWidth": 753,
+    "wheels": [
+      {
+        "position": "front",
+        "rimSrc": "/images/vehicles/wheels/mercedes-sprinter-black-ribal-front-rim.webp",
+        "blurSrc": "/images/vehicles/wheels/mercedes-sprinter-black-ribal-front-blur.webp",
+        "leftPct": 41.394,
+        "topPct": 86.282,
+        "sizePct": 10.116,
+        "centerPx": [
+          431.74,
+          517.69
+        ],
+        "diameterPx": 105.51,
+        "planeRotateDeg": 3.15,
+        "planeScaleX": 0.6713
+      },
+      {
+        "position": "rear",
+        "rimSrc": "/images/vehicles/wheels/mercedes-sprinter-black-ribal-rear-rim.webp",
+        "blurSrc": "/images/vehicles/wheels/mercedes-sprinter-black-ribal-rear-blur.webp",
+        "leftPct": 87.292,
+        "topPct": 81.399,
+        "sizePct": 8.433,
+        "centerPx": [
+          910.45,
+          488.4
+        ],
+        "diameterPx": 87.96,
+        "planeRotateDeg": 0.2,
+        "planeScaleX": 0.5833
+      }
+    ]
+  }
+}

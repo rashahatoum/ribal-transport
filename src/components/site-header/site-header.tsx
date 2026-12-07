@@ -28,8 +28,8 @@ export async function SiteHeader() {
         {t.skipToContent}
       </a>
 
-      <header className="scheme-inverse sticky top-0 z-40 border-b border-line-inverse">
-        <div className="mx-auto flex h-16 max-w-page items-center gap-6 px-gutter nav:h-20 nav:gap-10">
+      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4 nav:pt-4">
+        <div className="glass-inverse mx-auto flex h-16 max-w-page items-center gap-6 rounded-panel pl-4 pr-2 sm:pl-5 sm:pr-3 nav:h-[4.5rem] nav:gap-10 nav:pl-6">
           <Link href={`/${locale}`} aria-label={t.homeLabel} className="shrink-0">
             <Image
               src="/images/brand/ribal-logo-dark-transparent.webp"
@@ -37,8 +37,8 @@ export async function SiteHeader() {
               width={721}
               height={211}
               loading="eager"
-              sizes="(min-width: 80rem) 164px, 137px"
-              className="h-10 w-auto nav:h-12"
+              sizes="(min-width: 80rem) 151px, 123px"
+              className="h-9 w-auto nav:h-11"
             />
           </Link>
 
@@ -57,7 +57,7 @@ export async function SiteHeader() {
             </ul>
           </nav>
 
-          <div className="ml-auto flex items-center gap-4 nav:ml-0 nav:gap-6">
+          <div className="ml-auto flex items-center gap-3 nav:ml-0 nav:gap-5">
             <div className="hidden nav:block">
               <LanguageSwitcher locale={locale} labels={t} variant="compact" />
             </div>
@@ -68,7 +68,7 @@ export async function SiteHeader() {
             </a>
 
             <MobileMenu openLabel={t.openMenu} closeLabel={t.closeMenu}>
-              <div className="mx-auto flex min-h-full max-w-page flex-col px-gutter pb-10 pt-6">
+              <div className="mx-auto flex min-h-full max-w-page flex-col px-gutter pb-8 pt-6">
                 <nav aria-label={t.primaryNavLabel}>
                   <ol className="border-t border-line-inverse">
                     {navItems.map(({ key, href }, index) => (
@@ -89,6 +89,7 @@ export async function SiteHeader() {
                 </nav>
 
                 <div className="mt-8">
+                  <p aria-hidden="true" className="mb-3 text-eyebrow text-fg-inverse-muted">{t.languageLabel}</p>
                   <LanguageSwitcher locale={locale} labels={t} variant="full" />
                 </div>
 

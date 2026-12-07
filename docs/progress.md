@@ -5,7 +5,32 @@ Latest checkpoint first. Each entry: what was done, files, validation, open item
 ## Current phase
 Design system foundation and navbar done; both await owner review (PROPOSED). **Stop point:** do not start the Hero section until the owner has reviewed this. Landing-page sections, quote form, Maps, WhatsApp handoff and vehicle animation are not built.
 
-Unmerged branch stack (oldest first): `docs/git-workflow` → `feat/docs-and-navbar` → `feat/design-system`. Merge in that order.
+Unmerged branch stack (oldest first): `docs/git-workflow` → `feat/docs-and-navbar` → `feat/design-system` → `feat/navbar-refinements`. Merge in that order. The first three are pushed.
+
+---
+
+## 2026-12-07 — Navbar refinements from owner feedback
+Branch `feat/navbar-refinements` (stacked on `feat/design-system`).
+
+**Owner feedback:** rounder "Request a quote" button; the language switcher did not look good; make the navbar float with a slight glass effect.
+
+**Done**
+- Radius tokens `rounded-control` (10px: buttons, fields, segmented controls) and `rounded-panel` (16px). `btn` and `field` now use 10px.
+- New `glass-inverse` utility (90% olive, 20px blur, cream hairline, `shadow-md`, solid fallback), painted on `::before` so the fixed mobile panel is not trapped by `backdrop-filter`.
+- Header is a floating rounded bar inset from the viewport edges; the logo is slightly smaller to suit the 64/72px bar.
+- Language switcher redesigned as a segmented control (globe + EN/NL on desktop; full-width English/Nederlands with a visible label on mobile). The diagonal separator and lane underline were removed from the switcher.
+- Mobile panel now covers the full viewport behind the floating bar.
+
+**Files:** `src/app/globals.css`, `src/components/site-header/{site-header,language-switcher,mobile-menu}.tsx`, `docs/{design-system,decision-log,progress}.md`.
+
+**Validation (executed)**
+- `npm run typecheck`, `npm run lint` and `npm run build` passed.
+- Headless Chrome on the production build: no horizontal overflow at 360/390/1280px; menu open, Escape with focus return, link-click close and scroll lock pass; skip link first in Tab order; glass checked by screenshot with temporary injected content scrolled under the bar (desktop and mobile).
+- First try at 85% opacity looked greyish over ivory; settled on 90%.
+
+**Awaiting approval:** exact glass values, radii and the segmented switcher (D-017b), plus the open items from the previous entry.
+
+**Next recommended action:** owner review; then merge the branch stack in order and start the Hero section.
 
 ---
 

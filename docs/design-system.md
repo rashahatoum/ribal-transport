@@ -10,7 +10,7 @@ Single source of truth for tokens: `src/app/globals.css`. Decision statuses and 
 
 **Signature motifs** (PROPOSED). Both are taken from the logo and used sparingly, only where they have a function:
 - **Lane marking:** a dashed gold line from the road markings in the "R". Used for link hover and active states. Later candidates: the quote-form progress indicator and section dividers.
-- **Diagonal separator:** a slanted thin gold line from the logo's divider. Used between EN and NL. Candidate: separating metadata.
+- **Diagonal separator:** a slanted thin gold line from the logo's divider. Candidate for separating metadata. (Its use in the language switcher was replaced by the segmented control.)
 
 ## 2. Color
 PROPOSED (D-013b). Only `#10200F` is approved. Contrast ratios below are computed (WCAG 2.x, sRGB).
@@ -121,8 +121,9 @@ PROPOSED (D-016).
 - **Section transitions:** prefer contrast changes (canvas → canvas-warm → inverse) and generous space over decorative dividers. Where a divider is needed, use a 1px `line` or the lane-marking motif. No wave shapes or gradients.
 
 ## 6. Shape and elevation
-- **Radius:** `rounded-xs` 2px (buttons, inputs), `rounded-sm` 4px (cards, media), `rounded-md` 8px (dialogs only), `rounded-full` (status dots only). No pill buttons, no large card radii.
-- **Shadows** are olive-tinted and used rarely, with flat surfaces as the default: `shadow-sm` (subtle separation), `shadow-md` (floating elements, e.g. a sticky form summary), `shadow-lg` (menus, dialogs).
+- **Radius:** `rounded-xs` 2px (hairline details), `rounded-sm` 4px (media), `rounded-md` 8px (cards, dialogs), `rounded-control` 10px (buttons, fields, segmented controls; owner asked for softer buttons), `rounded-panel` 16px (floating navbar, large panels), `rounded-full` (status dots only). No pill buttons. Nested elements use a smaller radius than their container.
+- **Shadows** are olive-tinted and used rarely, with flat surfaces as the default: `shadow-sm` (subtle separation), `shadow-md` (floating elements: navbar, sticky form summary), `shadow-lg` (menus, dialogs).
+- **Glass** (`glass-inverse`): 90% olive with `blur(20px) saturate(140%)`, a 1px cream/10% edge and `shadow-md`. Only for elements floating over content (the navbar). The glass is painted on `::before` so fixed descendants still position against the viewport. Falls back to solid olive without `backdrop-filter` support. At 90% opacity muted text stays ≥ 4.5:1 even over the lightest background.
 
 ## 7. Components
 
@@ -140,12 +141,12 @@ Sizes: `btn-sm` 40px, `btn-md` 44px, `btn-lg` 56px (mobile full-width CTAs). The
 `field` for inputs, selects and textareas: 48px minimum height, warm-white fill, `line-input` border, hover darkens, focus = dark-gold border plus a soft gold ring. `aria-invalid="true"` turns the border to `error`. Labels use `text-label`; hints and errors use `text-body-sm` (`text-error` for errors), linked with `aria-describedby`. Never rely on color alone: errors always have text.
 
 ### Navbar
-Implemented in `src/components/site-header/` (PROPOSED, D-017).
-- **Bar:** sticky `scheme-inverse` bar with a `line-inverse` bottom border; 64px mobile, 80px desktop. Logo `ribal-logo-dark-transparent.webp` at 40/48px height.
-- **Desktop (≥ `nav`):** centered `text-nav` links in `fg-inverse-muted`, `fg-inverse` with a lane underline on hover. Compact `EN / NL` switcher with a diagonal gold separator; the active language is gold with a lane underline. `btn-primary btn-md` CTA with a bold arrow.
+Implemented in `src/components/site-header/` (D-017b).
+- **Bar:** floating `glass-inverse` bar, `rounded-panel`, inset 12px (mobile) / 16px (desktop) from the viewport edges, sticky; 64px mobile, 72px desktop. Logo `ribal-logo-dark-transparent.webp` at 36/44px height. The CTA sits close to the right edge so its radius nests inside the bar's.
+- **Desktop (≥ `nav`):** centered `text-nav` links in `fg-inverse-muted`, `fg-inverse` with a lane underline on hover. Language **segmented control**: a globe icon plus `EN`/`NL` segments in a tinted, ringed track; the current language is a raised cream-tinted segment. `btn-primary btn-md` CTA with a bold arrow.
 - **Tablet (`sm`–`nav`):** logo, CTA, menu toggle. **Mobile (< `sm`):** logo and toggle.
-- **Mobile menu:** full-height inverse panel; `heading-lg` links numbered `01–04` in gold eyebrow type with a nudging arrow. A visible "Language / Taal" label with full language names, and a full-width `btn-lg` CTA at the bottom.
-- **Accessibility:** skip link (first Tab stop, slides in on focus), labelled `nav` landmarks, disclosure button with `aria-expanded`/`aria-controls`, Escape closes and returns focus, link click closes, scroll lock while open, panel `visibility: hidden` when closed, `hreflang`/`lang` on language links, ≥ 44px targets.
+- **Mobile menu:** full-height inverse panel; `heading-lg` links numbered `01–04` in gold eyebrow type with a nudging arrow. A visible "Language / Taal" label above a full-width two-segment control (English / Nederlands), and a full-width `btn-lg` CTA at the bottom. The panel sits behind the floating bar.
+- **Accessibility:** language segments are links with `aria-current` on the current one, inside a labelled list; skip link (first Tab stop, slides in on focus), labelled `nav` landmarks, disclosure button with `aria-expanded`/`aria-controls`, Escape closes and returns focus, link click closes, scroll lock while open, panel `visibility: hidden` when closed, `hreflang`/`lang` on language links, ≥ 44px targets.
 
 ## 8. Motion
 - **Durations:** `--duration-fast` 150ms (field focus), `--duration-base` 250ms (color changes), `--duration-slow` 400ms (underlines, menu, icon nudge). Use them as `duration-(--duration-base)`.

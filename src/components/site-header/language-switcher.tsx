@@ -1,3 +1,4 @@
+import { GlobeSimpleIcon } from "@phosphor-icons/react/dist/ssr/GlobeSimple";
 import Link from "next/link";
 import { locales, type Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
@@ -5,55 +6,50 @@ import type { Dictionary } from "@/i18n/dictionaries";
 type LanguageSwitcherProps = {
   locale: Locale;
   labels: Dictionary["header"];
-  /** `compact`: locale codes for the desktop bar. `full`: language names with a visible label (mobile menu). */
+  /** `compact`: globe + locale codes (desktop bar). `full`: full-width with language names (mobile menu). */
   variant: "compact" | "full";
 };
 
+/** Segmented control: each language is a link; the current one is the raised segment. */
 export function LanguageSwitcher({ locale, labels, variant }: LanguageSwitcherProps) {
   const compact = variant === "compact";
 
-  const list = (
-    <ul
-      aria-label={labels.languageLabel}
-      className={
-        compact
-          ? // Slanted gold divider between codes, echoing the logo's diagonal separator.
-            "flex items-center [&>li+li]:before:mx-1 [&>li+li]:before:block [&>li+li]:before:h-4 [&>li+li]:before:w-px [&>li+li]:before:-skew-x-[18deg] [&>li+li]:before:bg-fg-accent-inverse/50 [&>li+li]:before:content-['']"
-          : "flex flex-wrap gap-x-8 gap-y-2"
-      }
-    >
-      {locales.map((code) => {
-        const isCurrent = code === locale;
-        const name = labels.languages[code];
-
-        return (
-          <li key={code} className="flex items-center">
-            <Link
-              href={`/${code}`}
-              hrefLang={code}
-              lang={code}
-              aria-current={isCurrent ? "true" : undefined}
-              aria-label={compact ? name : undefined}
-              className={`inline-flex min-h-11 items-center transition-colors duration-(--duration-base) ${
-                compact ? "min-w-11 justify-center px-2 text-eyebrow" : "text-body-lg font-medium"
-              } ${isCurrent ? "text-fg-accent-inverse" : "text-fg-inverse-muted hover:text-fg-inverse"}`}
-            >
-              <span className="lane-underline">{compact ? code.toUpperCase() : name}</span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
-  );
-
-  if (compact) return list;
-
   return (
-    <div>
-      <p aria-hidden="true" className="mb-1 text-eyebrow text-fg-inverse-muted">
-        {labels.languageLabel}
-      </p>
-      {list}
+    <div
+      className={`flex items-center rounded-control bg-fg-inverse/6 p-1 ring-1 ring-fg-inverse/12 ring-inset ${
+        compact ? "gap-0.5" : "w-full gap-1"
+      }`}
+    >
+      {compact && (
+        <GlobeSimpleIcon aria-hidden="true" className="mx-1.5 size-4 shrink-0 text-fg-inverse-muted" />
+      )}
+      <ul aria-label={labels.languageLabel} className={`flex ${compact ? "gap-0.5" : "flex-1 gap-1"}`}>
+        {locales.map((code) => {
+          const isCurrent = code === locale;
+          const name = labels.languages[code];
+
+          return (
+            <li key={code} className={compact ? undefined : "flex-1"}>
+              <Link
+                href={`/${code}`}
+                hrefLang={code}
+                lang={code}
+                aria-current={isCurrent ? "true" : undefined}
+                aria-label={compact ? name : undefined}
+                className={`flex items-center justify-center rounded-[7px] transition-colors duration-(--duration-base) ${
+                  compact ? "h-8 min-w-10 px-2.5 text-eyebrow tracking-[0.14em]" : "h-11 w-full text-label"
+                } ${
+                  isCurrent
+                    ? "bg-fg-inverse/14 text-fg-inverse"
+                    : "text-fg-inverse-muted hover:bg-fg-inverse/6 hover:text-fg-inverse"
+                }`}
+              >
+                {compact ? code.toUpperCase() : name}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

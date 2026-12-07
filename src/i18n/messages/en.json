@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "title": "Ribal Transport"
+  },
+  "header": {
+    "skipToContent": "Skip to content",
+    "homeLabel": "Ribal Transport, home",
+    "primaryNavLabel": "Main",
+    "nav": {
+      "services": "Services",
+      "howItWorks": "How it works",
+      "about": "About & fleet",
+      "faq": "FAQ"
+    },
+    "cta": "Request a quote",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "languageLabel": "Language",
+    "languages": {
+      "en": "English",
+      "nl": "Nederlands"
+    }
+  },
+  "home": {
+    "placeholderTitle": "Ribal Transport"
+  }
+}

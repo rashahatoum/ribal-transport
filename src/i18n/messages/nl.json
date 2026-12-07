@@ -1,0 +1,27 @@
+{
+  "metadata": {
+    "title": "Ribal Transport"
+  },
+  "header": {
+    "skipToContent": "Naar de inhoud",
+    "homeLabel": "Ribal Transport, home",
+    "primaryNavLabel": "Hoofdmenu",
+    "nav": {
+      "services": "Diensten",
+      "howItWorks": "Zo werkt het",
+      "about": "Over ons & wagenpark",
+      "faq": "Veelgestelde vragen"
+    },
+    "cta": "Offerte aanvragen",
+    "openMenu": "Menu openen",
+    "closeMenu": "Menu sluiten",
+    "languageLabel": "Taal",
+    "languages": {
+      "en": "English",
+      "nl": "Nederlands"
+    }
+  },
+  "home": {
+    "placeholderTitle": "Ribal Transport"
+  }
+}

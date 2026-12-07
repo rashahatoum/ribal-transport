@@ -3,7 +3,42 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-Foundation in place: documentation system, localization architecture and navbar (design PROPOSED). Landing-page sections, quote form, Maps, WhatsApp handoff and vehicle animation are not built.
+Design system foundation and navbar done; both await owner review (PROPOSED). **Stop point:** do not start the Hero section until the owner has reviewed this. Landing-page sections, quote form, Maps, WhatsApp handoff and vehicle animation are not built.
+
+Unmerged branch stack (oldest first): `docs/git-workflow` → `feat/docs-and-navbar` → `feat/design-system`. Merge in that order.
+
+---
+
+## 2026-12-07 — Design system foundation applied to the navbar
+Branch `feat/design-system` (stacked on `feat/docs-and-navbar`).
+
+**Done**
+- Two-layer token system in `globals.css`: palette primitives (`:root`) + semantic Tailwind tokens (colors, type scale, spacing, containers, radius, shadows, easing). Tailwind default colors, fonts, text sizes, radii and shadows are cleared, so only project tokens exist.
+- Brief palette checked for contrast; four values adjusted for AA (D-013b).
+- Typography: Manrope only, fluid 12-step scale with weights and tracking per token; Dutch-safe heading wrapping and hyphenation.
+- Icons: Phosphor installed (`@phosphor-icons/react` 2.1.10, exact version) after evaluation; SSR deep imports.
+- CSS component utilities: `btn` + `btn-primary`/`btn-outline` + `btn-sm/md/lg`, `field` (with invalid/disabled), `scheme-inverse` (context-aware focus ring), `nudge-icon`, `lane-underline`.
+- Navbar migrated to semantic tokens and Phosphor arrows. Added a diagonal EN/NL separator, a visible language label and row arrows in the mobile menu. The skip link is now a proper button sliding in on focus.
+- Placeholder heading uses `text-heading-xl`.
+
+**Files**
+- Modified: `src/app/globals.css`, `src/app/[lang]/page.tsx`, `src/components/site-header/{site-header,language-switcher,mobile-menu}.tsx`, `package.json`, `package-lock.json`, `docs/{design-system,decision-log,architecture,progress}.md`.
+- New dependency: `@phosphor-icons/react` 2.1.10 (MIT), the owner's preferred icon library; reasons in D-016.
+
+**Validation (executed)**
+- `npm run typecheck` passed, `npm run lint` passed, `npm run build` passed (`/en`, `/nl` static).
+- Built CSS contains the new semantic utilities. No Phosphor code in client bundles (icon SVG is in the server HTML only).
+- Headless Chrome on the production build: no horizontal overflow at 360/390/1280px; Dutch nav on one line at 1280px; menu open, Escape (focus returns), link-click close and scroll lock all work; first Tab shows the skip link at full button size; hover lane underline renders.
+- A temporary token preview page (buttons, fields incl. invalid/disabled, status colors, inverse surfaces) was rendered, checked by screenshot and deleted before commit.
+- Contrast ratios computed for all text/UI token pairs (see design-system §2).
+
+**Open items / awaiting approval**
+- D-013b palette, D-014 Manrope, D-016 Phosphor, D-017 navbar, D-019 CSS component utilities; earlier D-004, D-022–D-024.
+- Accent choice: logo gold `#C59943` (proposed) vs the brief's `#C9AC72`.
+- Dutch copy still needs native review; there is no favicon yet.
+
+**Next recommended action**
+Owner review. After approval: the Hero section (layout, vehicle `ford-transit-white-ribal.webp`, mobile CTA), with the display-font question (D-015) settled there.
 
 ---
 

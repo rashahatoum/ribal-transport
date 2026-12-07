@@ -5,43 +5,55 @@ import type { Dictionary } from "@/i18n/dictionaries";
 type LanguageSwitcherProps = {
   locale: Locale;
   labels: Dictionary["header"];
-  /** `compact` shows locale codes (desktop bar); `full` shows language names (mobile menu). */
+  /** `compact`: locale codes for the desktop bar. `full`: language names with a visible label (mobile menu). */
   variant: "compact" | "full";
 };
 
 export function LanguageSwitcher({ locale, labels, variant }: LanguageSwitcherProps) {
-  return (
+  const compact = variant === "compact";
+
+  const list = (
     <ul
       aria-label={labels.languageLabel}
-      className={variant === "compact" ? "flex items-center gap-1" : "flex flex-wrap gap-x-8 gap-y-3"}
+      className={
+        compact
+          ? // Slanted gold divider between codes, echoing the logo's diagonal separator.
+            "flex items-center [&>li+li]:before:mx-1 [&>li+li]:before:block [&>li+li]:before:h-4 [&>li+li]:before:w-px [&>li+li]:before:-skew-x-[18deg] [&>li+li]:before:bg-fg-accent-inverse/50 [&>li+li]:before:content-['']"
+          : "flex flex-wrap gap-x-8 gap-y-2"
+      }
     >
       {locales.map((code) => {
         const isCurrent = code === locale;
         const name = labels.languages[code];
 
         return (
-          <li key={code}>
+          <li key={code} className="flex items-center">
             <Link
               href={`/${code}`}
               hrefLang={code}
               lang={code}
               aria-current={isCurrent ? "true" : undefined}
-              aria-label={variant === "compact" ? name : undefined}
-              className={
-                variant === "compact"
-                  ? `inline-flex h-11 min-w-11 items-center justify-center px-2 text-xs font-semibold tracking-[0.2em] transition-colors ${
-                      isCurrent ? "text-gold" : "text-ivory/60 hover:text-ivory"
-                    }`
-                  : `inline-flex min-h-11 items-center text-base font-medium transition-colors ${
-                      isCurrent ? "text-gold" : "text-ivory/70 hover:text-ivory"
-                    }`
-              }
+              aria-label={compact ? name : undefined}
+              className={`inline-flex min-h-11 items-center transition-colors duration-(--duration-base) ${
+                compact ? "min-w-11 justify-center px-2 text-eyebrow" : "text-body-lg font-medium"
+              } ${isCurrent ? "text-fg-accent-inverse" : "text-fg-inverse-muted hover:text-fg-inverse"}`}
             >
-              <span className="lane-underline">{variant === "compact" ? code.toUpperCase() : name}</span>
+              <span className="lane-underline">{compact ? code.toUpperCase() : name}</span>
             </Link>
           </li>
         );
       })}
     </ul>
+  );
+
+  if (compact) return list;
+
+  return (
+    <div>
+      <p aria-hidden="true" className="mb-1 text-eyebrow text-fg-inverse-muted">
+        {labels.languageLabel}
+      </p>
+      {list}
+    </div>
   );
 }

@@ -1,37 +1,211 @@
 @import "tailwindcss";
 
 /*
- * Design tokens. See docs/design-system.md for status (APPROVED / PROPOSED).
- * Only `olive-950` (#10200F) is an approved brand color; the rest are proposals
- * derived from the approved logo artwork.
+ * Ribal Transport design tokens — single source of truth.
+ * Documented in docs/design-system.md (statuses in docs/decision-log.md).
+ *
+ * Layer 1 (:root): raw palette primitives. Not exposed as utilities; reference
+ * them only from semantic tokens below.
+ * Layer 2 (@theme inline): semantic tokens that generate Tailwind utilities
+ * (bg-canvas, text-fg-muted, border-line, ...). Components use these only.
  */
-@theme {
+:root {
+  /* Olive (brand). olive-950 is the APPROVED primary #10200F. */
+  --olive-950: #10200f;
+  --olive-900: #182c17;
+  --olive-850: #1d321c;
+  --olive-800: #293d28;
+  --olive-line: #343819; /* gold at ~20% over olive-950, as a solid color */
+
+  /* Neutrals: ivory, beige, sand. */
+  --ivory: #fcfaf6;
+  --white-warm: #fffdf9;
+  --beige: #f5ebdd;
+  --sand: #e8decb;
+  --sand-strong: #cfc2a8;
+  --stone: #8e877a;
+  --cream: #fbf3e9; /* logo cream */
+
+  /* Ink. */
+  --ink: #182218;
+  --ink-muted: #5c6459;
+  --ink-inverse-muted: #bdb8a6;
+
+  /* Gold. gold-500 is the logo gold. */
+  --gold-400: #d2ac5e;
+  --gold-500: #c59943;
+  --gold-600: #b3873a;
+  --gold-ink: #7a5d24; /* gold for text/lines on light backgrounds (AA) */
+
+  /* Status. */
+  --green-700: #2e6b3f;
+  --green-50: #e6f0e4;
+  --red-700: #a5352b;
+  --red-300: #e58a7e;
+  --red-50: #f8e5e1;
+  --amber-700: #8a5a0b;
+  --amber-50: #f8ecd3;
+  --blue-700: #2d5a78;
+  --blue-50: #e3edf3;
+
+  /* Motion. */
+  --duration-fast: 150ms;
+  --duration-base: 250ms;
+  --duration-slow: 400ms;
+
+  /* Focus ring color; flipped to gold inside .scheme-inverse. */
+  --focus-ring: var(--gold-ink);
+}
+
+@theme inline {
   --color-*: initial;
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  --color-olive-950: #10200f;
-  --color-olive-900: #182c17;
-  --color-olive-800: #22391f;
-  --color-olive-700: #34502f;
+  /* Backgrounds and surfaces */
+  --color-canvas: var(--ivory);
+  --color-canvas-warm: var(--beige);
+  --color-surface: var(--white-warm);
+  --color-surface-sunken: var(--beige);
+  --color-inverse: var(--olive-950);
+  --color-inverse-raised: var(--olive-850);
+  --color-inverse-hover: var(--olive-800);
 
-  --color-ivory: #faf3ea;
-  --color-sand: #ece2d0;
-  --color-stone: #b9ae98;
+  /* Text */
+  --color-fg: var(--ink);
+  --color-fg-muted: var(--ink-muted);
+  --color-fg-inverse: var(--cream);
+  --color-fg-inverse-muted: var(--ink-inverse-muted);
+  --color-fg-accent: var(--gold-ink);
+  --color-fg-accent-inverse: var(--gold-500);
 
-  --color-gold: #c49b45;
-  --color-gold-soft: #d6b56f;
-  --color-gold-deep: #8a6a2a;
+  /* Borders and dividers */
+  --color-line: var(--sand);
+  --color-line-strong: var(--sand-strong);
+  --color-line-input: var(--stone);
+  --color-line-inverse: var(--olive-line);
 
+  /* Accent (primary action) */
+  --color-accent: var(--gold-500);
+  --color-accent-hover: var(--gold-400);
+  --color-accent-active: var(--gold-600);
+  --color-on-accent: var(--olive-950);
+
+  /* Disabled */
+  --color-disabled: var(--sand);
+  --color-fg-disabled: var(--stone);
+
+  /* Status */
+  --color-success: var(--green-700);
+  --color-success-soft: var(--green-50);
+  --color-error: var(--red-700);
+  --color-error-inverse: var(--red-300);
+  --color-error-soft: var(--red-50);
+  --color-warning: var(--amber-700);
+  --color-warning-soft: var(--amber-50);
+  --color-info: var(--blue-700);
+  --color-info-soft: var(--blue-50);
+
+  /* Typography */
+  --font-*: initial;
   --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
 
+  --text-*: initial;
+  --text-display: clamp(2.5rem, 1.75rem + 3.2vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-display--font-weight: 800;
+  --text-heading-xl: clamp(2rem, 1.6rem + 1.7vw, 3rem);
+  --text-heading-xl--line-height: 1.08;
+  --text-heading-xl--letter-spacing: -0.025em;
+  --text-heading-xl--font-weight: 700;
+  --text-heading-lg: clamp(1.5rem, 1.3rem + 0.85vw, 2rem);
+  --text-heading-lg--line-height: 1.18;
+  --text-heading-lg--letter-spacing: -0.02em;
+  --text-heading-lg--font-weight: 700;
+  --text-heading-md: 1.25rem;
+  --text-heading-md--line-height: 1.3;
+  --text-heading-md--letter-spacing: -0.01em;
+  --text-heading-md--font-weight: 700;
+  --text-heading-sm: 1.0625rem;
+  --text-heading-sm--line-height: 1.4;
+  --text-heading-sm--font-weight: 600;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.65;
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body-sm: 0.875rem;
+  --text-body-sm--line-height: 1.55;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.4;
+  --text-label--font-weight: 600;
+  --text-nav: 0.9375rem;
+  --text-nav--line-height: 1.4;
+  --text-nav--font-weight: 600;
+  --text-button: 0.9375rem;
+  --text-button--line-height: 1;
+  --text-button--letter-spacing: 0.005em;
+  --text-button--font-weight: 700;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.3;
+  --text-eyebrow--letter-spacing: 0.22em;
+  --text-eyebrow--font-weight: 700;
+
+  /* Layout */
+  --spacing-gutter: clamp(1.25rem, 0.8rem + 2vw, 2rem);
+  --spacing-section: clamp(4rem, 2.75rem + 5.5vw, 8rem);
+  --container-page: 80rem;
+  --container-prose: 42rem;
   --breakpoint-nav: 80rem;
+
+  /* Shape and elevation */
+  --radius-*: initial;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-full: 9999px;
+
+  --shadow-*: initial;
+  --shadow-sm: 0 1px 2px rgb(16 32 15 / 0.06);
+  --shadow-md: 0 10px 24px -14px rgb(16 32 15 / 0.28);
+  --shadow-lg: 0 24px 48px -24px rgb(16 32 15 / 0.35);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-canvas);
+    color: var(--color-fg);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+  }
+
+  /* Long Dutch compounds: balance and hyphenate headings, never overflow. */
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+    hyphens: auto;
+    overflow-wrap: break-word;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -47,15 +221,132 @@
       transition-duration: 0.01ms !important;
     }
   }
+}
 
-  body {
-    background-color: var(--color-ivory);
-    color: var(--color-olive-950);
+/* Dark olive context: sets background, text and an on-brand focus ring. */
+@utility scheme-inverse {
+  --focus-ring: var(--gold-500);
+  background-color: var(--color-inverse);
+  color: var(--color-fg-inverse);
+}
+
+/* Buttons. Combine `btn` + variant + size, e.g. `btn btn-primary btn-md`. */
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: var(--radius-xs);
+  font-size: var(--text-button);
+  font-weight: var(--text-button--font-weight);
+  letter-spacing: var(--text-button--letter-spacing);
+  line-height: 1;
+  white-space: nowrap;
+  transition-property: color, background-color, border-color;
+  transition-duration: var(--duration-base);
+  transition-timing-function: var(--ease-standard);
+
+  &:disabled,
+  &[aria-disabled="true"] {
+    background-color: var(--color-disabled);
+    border-color: transparent;
+    color: var(--color-fg-disabled);
+    cursor: not-allowed;
+  }
+}
+
+@utility btn-primary {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--color-accent-hover);
   }
 
-  :focus-visible {
-    outline: 2px solid var(--color-gold);
-    outline-offset: 3px;
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--color-accent-active);
+  }
+}
+
+/* Outline button; follows the current text color, so it works on light and dark. */
+@utility btn-outline {
+  border: 1px solid currentColor;
+
+  &:hover {
+    background-color: color-mix(in oklab, currentColor 8%, transparent);
+  }
+
+  &:active {
+    background-color: color-mix(in oklab, currentColor 14%, transparent);
+  }
+}
+
+@utility btn-sm {
+  height: 2.5rem;
+  padding-inline: 1rem;
+  font-size: var(--text-label);
+}
+
+@utility btn-md {
+  height: 2.75rem;
+  padding-inline: 1.25rem;
+}
+
+@utility btn-lg {
+  height: 3.5rem;
+  padding-inline: 1.75rem;
+  font-size: var(--text-body);
+}
+
+/* Icon nudge inside buttons/links with the `group` class. */
+@utility nudge-icon {
+  transition: transform var(--duration-slow) var(--ease-out);
+
+  :where(.group:hover) & {
+    transform: translateX(0.25rem);
+  }
+}
+
+/* Text inputs, selects and textareas. */
+@utility field {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-line-input);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface);
+  color: var(--color-fg);
+  font-size: var(--text-body);
+  line-height: 1.4;
+  transition: border-color var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-fast) var(--ease-standard);
+
+  &::placeholder {
+    color: var(--color-fg-muted);
+  }
+
+  &:hover {
+    border-color: var(--color-fg-muted);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--color-fg-accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--gold-500) 35%, transparent);
+  }
+
+  &[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+
+  &[aria-invalid="true"]:focus-visible {
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--red-700) 25%, transparent);
+  }
+
+  &:disabled {
+    background-color: var(--color-disabled);
+    color: var(--color-fg-disabled);
+    cursor: not-allowed;
   }
 }
 
@@ -76,12 +367,12 @@
     height: 2px;
     background-image: repeating-linear-gradient(
       to right,
-      var(--color-gold) 0 0.5rem,
+      var(--gold-500) 0 0.5rem,
       transparent 0.5rem 0.8rem
     );
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition: transform var(--duration-slow) var(--ease-out);
   }
 
   &:hover::after,

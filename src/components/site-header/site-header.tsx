@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr/ArrowRight";
 import Image from "next/image";
 import Link from "next/link";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
@@ -14,38 +15,22 @@ const navItems = [
 
 const quoteHref = "#quote";
 
-function ArrowIcon() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 16 16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      className="size-4 transition-transform duration-300 group-hover:translate-x-1"
-    >
-      <path d="M2 8h11M9 4l4 4-4 4" strokeLinecap="square" />
-    </svg>
-  );
-}
-
 export async function SiteHeader() {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
   const t = dict.header;
-  const home = `/${locale}`;
 
   return (
     <>
       <a
         href="#main"
-        className="sr-only z-50 bg-gold font-semibold text-olive-950 focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:px-4 focus:py-3"
+        className="btn btn-primary btn-md fixed left-4 top-3 z-50 -translate-y-[calc(100%+1rem)] focus:translate-y-0"
       >
         {t.skipToContent}
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-gold/15 bg-olive-950 text-ivory">
-        <div className="mx-auto flex h-16 max-w-7xl items-center gap-6 px-5 sm:px-8 nav:h-20 nav:gap-10">
-          <Link href={home} aria-label={t.homeLabel} className="shrink-0">
+      <header className="scheme-inverse sticky top-0 z-40 border-b border-line-inverse">
+        <div className="mx-auto flex h-16 max-w-page items-center gap-6 px-gutter nav:h-20 nav:gap-10">
+          <Link href={`/${locale}`} aria-label={t.homeLabel} className="shrink-0">
             <Image
               src="/images/brand/ribal-logo-dark-transparent.webp"
               alt=""
@@ -63,7 +48,7 @@ export async function SiteHeader() {
                 <li key={key}>
                   <a
                     href={href}
-                    className="lane-underline text-[0.9375rem] font-medium text-ivory/75 transition-colors hover:text-ivory"
+                    className="lane-underline text-nav text-fg-inverse-muted transition-colors duration-(--duration-base) hover:text-fg-inverse"
                   >
                     {t.nav[key]}
                   </a>
@@ -77,30 +62,26 @@ export async function SiteHeader() {
               <LanguageSwitcher locale={locale} labels={t} variant="compact" />
             </div>
 
-            <a
-              href={quoteHref}
-              className="group hidden h-11 items-center gap-3 rounded-[2px] bg-gold px-5 text-sm font-semibold tracking-wide text-olive-950 transition-colors hover:bg-gold-soft sm:inline-flex"
-            >
+            <a href={quoteHref} className="group btn btn-primary btn-md hidden sm:inline-flex">
               {t.cta}
-              <ArrowIcon />
+              <ArrowRightIcon aria-hidden="true" weight="bold" className="nudge-icon size-4" />
             </a>
 
             <MobileMenu openLabel={t.openMenu} closeLabel={t.closeMenu}>
-              <div className="mx-auto flex min-h-full max-w-7xl flex-col px-5 pb-10 pt-6 sm:px-8">
+              <div className="mx-auto flex min-h-full max-w-page flex-col px-gutter pb-10 pt-6">
                 <nav aria-label={t.primaryNavLabel}>
-                  <ol className="border-t border-ivory/10">
+                  <ol className="border-t border-line-inverse">
                     {navItems.map(({ key, href }, index) => (
-                      <li key={key} className="border-b border-ivory/10">
-                        <a
-                          href={href}
-                          className="group flex min-h-16 items-baseline gap-5 py-4 text-2xl font-semibold tracking-tight text-ivory"
-                        >
-                          <span aria-hidden="true" className="w-6 text-xs font-semibold tracking-[0.2em] text-gold">
+                      <li key={key} className="border-b border-line-inverse">
+                        <a href={href} className="group flex min-h-16 items-center gap-5 py-4">
+                          <span aria-hidden="true" className="w-6 text-eyebrow tracking-[0.15em] text-fg-accent-inverse">
                             {String(index + 1).padStart(2, "0")}
                           </span>
-                          <span className="transition-transform duration-300 group-hover:translate-x-1">
-                            {t.nav[key]}
-                          </span>
+                          <span className="flex-1 text-heading-lg">{t.nav[key]}</span>
+                          <ArrowRightIcon
+                            aria-hidden="true"
+                            className="nudge-icon size-5 text-fg-inverse-muted transition-colors group-hover:text-fg-accent-inverse"
+                          />
                         </a>
                       </li>
                     ))}
@@ -111,12 +92,9 @@ export async function SiteHeader() {
                   <LanguageSwitcher locale={locale} labels={t} variant="full" />
                 </div>
 
-                <a
-                  href={quoteHref}
-                  className="group mt-auto inline-flex h-14 items-center justify-center gap-3 rounded-[2px] bg-gold px-6 text-base font-semibold text-olive-950 transition-colors hover:bg-gold-soft"
-                >
+                <a href={quoteHref} className="group btn btn-primary btn-lg mt-auto w-full">
                   {t.cta}
-                  <ArrowIcon />
+                  <ArrowRightIcon aria-hidden="true" weight="bold" className="nudge-icon size-5" />
                 </a>
               </div>
             </MobileMenu>

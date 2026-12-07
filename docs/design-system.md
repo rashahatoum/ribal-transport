@@ -1,58 +1,163 @@
 # Design System
 
-Status per item follows [decision-log.md](decision-log.md). Tokens are defined once in `src/app/globals.css` (`@theme`); Tailwind's default palette is disabled so only these colors exist.
+Single source of truth for tokens: `src/app/globals.css`. Decision statuses and alternatives: [decision-log.md](decision-log.md). Components use **semantic tokens only**. Raw palette values live in `:root` and are never used directly in components.
 
-## Principles (APPROVED direction, D-010)
-Premium, minimal, European. Dark olive, warm ivory/beige, matte gold accents. Strong hierarchy, balanced whitespace, realistic vehicle imagery, subtle purposeful motion.
+## 1. Brand identity (APPROVED, D-010, D-011)
+- Brand: Ribal Transport. Market: Netherlands.
+- Primary color `#10200F` (deep olive green). Identity: dark olive, warm beige, refined matte gold.
+- Personality: premium, modern, reliable, professional, distinctive. The design should communicate trust, precision, safety and quality.
+- The approved logo is never modified. Use the light version on light backgrounds and `ribal-logo-dark-transparent` on dark backgrounds (see [architecture.md](architecture.md#assets)).
 
-Avoid: generic logistics templates, heavy gradients and shadows, decorative gold effects, over-rounded cards, clutter, emoji icons, heavy animation, exaggerated claims.
+**Signature motifs** (PROPOSED). Both are taken from the logo and used sparingly, only where they have a function:
+- **Lane marking:** a dashed gold line from the road markings in the "R". Used for link hover and active states. Later candidates: the quote-form progress indicator and section dividers.
+- **Diagonal separator:** a slanted thin gold line from the logo's divider. Used between EN and NL. Candidate: separating metadata.
 
-Signature motif (PROPOSED): the **dashed lane marking** from the logo, used sparingly as a functional accent: navigation hover/active underline, and later candidates such as progress indicators and section dividers.
+## 2. Color
+PROPOSED (D-013b). Only `#10200F` is approved. Contrast ratios below are computed (WCAG 2.x, sRGB).
 
-## Color
-| Token | Value | Status | Use |
+### Palette primitives (`:root`)
+| Primitive | Hex | Note |
+|---|---|---|
+| `--olive-950` | `#10200F` | APPROVED primary |
+| `--olive-900` / `-850` / `-800` | `#182C17` / `#1D321C` / `#293D28` | Dark surfaces, raised, hover |
+| `--olive-line` | `#343819` | Gold at ~20% on olive, as a solid divider |
+| `--ivory` | `#FCFAF6` | Main light background |
+| `--white-warm` | `#FFFDF9` | Input fields |
+| `--beige` | `#F5EBDD` | Warm sections, sunken surfaces |
+| `--sand` / `--sand-strong` | `#E8DECB` / `#CFC2A8` | Dividers, decorative borders |
+| `--stone` | `#8E877A` | Input borders, disabled text |
+| `--cream` | `#FBF3E9` | Text on dark (logo cream) |
+| `--ink` / `--ink-muted` | `#182218` / `#5C6459` | Text on light |
+| `--ink-inverse-muted` | `#BDB8A6` | Secondary text on dark |
+| `--gold-400` / `-500` / `-600` | `#D2AC5E` / `#C59943` / `#B3873A` | Accent hover / base (logo gold) / active |
+| `--gold-ink` | `#7A5D24` | Gold for text and lines on light |
+| Status | green `#2E6B3F`/`#E6F0E4`, red `#A5352B`/`#F8E5E1` (`#E58A7E` on dark), amber `#8A5A0B`/`#F8ECD3`, blue `#2D5A78`/`#E3EDF3` | Text / soft background |
+
+### Semantic tokens (Tailwind utilities)
+| Role | Token → utility | Value | Contrast |
 |---|---|---|---|
-| `olive-950` | `#10200F` | APPROVED | Primary brand; dark surfaces; text on light |
-| `olive-900` | `#182C17` | PROPOSED | Raised dark surfaces |
-| `olive-800` | `#22391F` | PROPOSED | Hover on dark surfaces |
-| `olive-700` | `#34502F` | PROPOSED | Borders/details on dark |
-| `ivory` | `#FAF3EA` | PROPOSED | Page background; text on dark (sampled from logo) |
-| `sand` | `#ECE2D0` | PROPOSED | Alternate light sections |
-| `stone` | `#B9AE98` | PROPOSED | Muted lines/text on dark |
-| `gold` | `#C49B45` | PROPOSED | Accent, CTA background (sampled from logo arc) |
-| `gold-soft` | `#D6B56F` | PROPOSED | CTA hover |
-| `gold-deep` | `#8A6A2A` | PROPOSED | Gold text on light backgrounds |
+| Page background | `canvas` → `bg-canvas` | ivory | — |
+| Warm section | `canvas-warm` | beige | — |
+| Form surface | `surface` | white-warm | — |
+| Sunken surface | `surface-sunken` | beige | — |
+| Dark section | `inverse` | olive-950 | — |
+| Raised / hover on dark | `inverse-raised`, `inverse-hover` | olive-850, olive-800 | — |
+| Primary text | `fg` | ink | 15.7 on ivory |
+| Secondary text | `fg-muted` | ink-muted | 5.9 on ivory, 5.2 on beige |
+| Text on dark | `fg-inverse` | cream | 15.5 on olive |
+| Secondary text on dark | `fg-inverse-muted` | `#BDB8A6` | 8.6 on olive |
+| Gold text on light | `fg-accent` | gold-ink | 5.9 on ivory, 5.2 on beige |
+| Gold text on dark | `fg-accent-inverse` | gold-500 | 6.5 on olive |
+| Divider (decorative) | `line` | sand | decorative only |
+| Strong divider | `line-strong` | sand-strong | — |
+| Input border | `line-input` | stone | 3.4 on ivory (≥ 3:1 non-text) |
+| Divider on dark | `line-inverse` | olive-line | decorative only |
+| Primary button | `accent` / `accent-hover` / `accent-active`, text `on-accent` | gold 500/400/600, olive | 6.5 / 7.9 / ≥ 5 |
+| Disabled | `disabled`, `fg-disabled` | sand, stone | exempt (WCAG) |
+| Status | `success`, `error`, `warning`, `info` (+ `-soft` backgrounds), `error-inverse` | see primitives | 5.7–7.1 on ivory |
 
-Contrast (computed, WCAG 2.x): `ivory` on `olive-950` ≈ 15:1; `gold` on `olive-950` ≈ 6.6:1 (AA for normal text); `olive-950` on `gold` CTA ≈ 6.6:1. Gold must not be used for small text on ivory; use `gold-deep` and verify contrast.
+### Rules
+- **Gold is for meaning, not decoration.** Use it for the primary action, active and hover states, and small brand details. Never for large fills, gradients or body text.
+- **Gold on light backgrounds** always uses `fg-accent` (`#7A5D24`). The logo gold reaches only ~2:1 on ivory.
+- **Focus rings** are `--focus-ring`: dark gold on light backgrounds (5.9:1), switching to logo gold inside `scheme-inverse` (6.5:1).
 
-## Typography
-- **UI/body (PROPOSED, D-014):** Manrope (variable, `next/font/google`, CSS variable `--font-manrope` → `font-sans`). Clean geometric humanist sans, good Dutch readability, wide weight range.
-- **Display (PENDING, D-015):** options to evaluate with the hero:
-  1. Manrope at 700–800 with tight tracking (no extra font, lowest cost).
-  2. A slightly expanded grotesk (e.g. Archivo with `wdth` axis) echoing the wide-tracked "TRANSPORT" wordmark.
-- Small uppercase labels: `text-xs`, `font-semibold`, `tracking-[0.2em]` (used for the EN/NL switcher and menu numbering).
+### Changes from the proposed palette in the brief (2026-12-07)
+| Brief | Now | Reason |
+|---|---|---|
+| Accent `#C9AC72` | `#C59943` (logo gold) | The CTA sits next to the logo's gold arc in the navbar. Two different golds side by side looked like a mismatch. Using the exact logo gold keeps the identity consistent. The brief value stays a fallback if a softer champagne is preferred. |
+| Dark gold `#947438` | `#7A5D24` | `#947438` reaches only 4.18:1 on ivory and 3.70:1 on beige, which fails AA for text. |
+| Muted text `#687065` | `#5C6459` | `#687065` fails AA on warm beige (4.35:1). |
+| Sand `#E8DECB` for borders | Kept for dividers; inputs use `#8E877A` | Sand reaches 1.28:1 on ivory, too faint for an input boundary (needs 3:1). |
+| Secondary `#293D28` | Kept as `inverse-hover`; added `#1D321C` for raised surfaces | `#293D28` is a strong step from the primary; a quieter raised tone avoids a patchy look. |
 
-## Shape, spacing and motion
-- Corners: near-square, `rounded-[2px]` for buttons (PROPOSED). Avoid pill and heavily rounded cards.
-- Container: `max-w-7xl`, side padding `px-5` / `sm:px-8`.
-- Touch targets ≥ 44px (`h-11`, `size-11`, `min-h-11`).
-- Motion: transforms/opacity only, 280–300ms, ease `cubic-bezier(0.2, 0.7, 0.2, 1)`. `prefers-reduced-motion` disables smooth scrolling and shortens all transitions/animations globally.
-- Focus: 2px gold outline with 3px offset on `:focus-visible`.
+## 3. Typography
+PROPOSED (D-014).
 
-## Breakpoints
-Tailwind defaults plus custom `nav` = 80rem (1280px) for the desktop navigation (PROPOSED, D-024).
+**Font: Manrope** (variable 200–800, `next/font/google`, self-hosted at build time, `--font-manrope`). A single family, with no second font.
 
-## Components
+| Candidate | Assessment |
+|---|---|
+| **Manrope** ✔ | Geometric-grotesk construction that pairs with the logo's geometric italic wordmark without imitating it. Relatively compact widths, which helps long Dutch words ("Veelgestelde vragen", "Meubeltransport") fit in navigation and buttons. Clear, open forms at small sizes and good numerals for phone numbers and KvK. Full weight range for an 800 hero. |
+| Plus Jakarta Sans | Friendly and polished, but softer and rounder. It is very common in SaaS and AI-generated templates, which works against "distinctive". |
+| Sora | Wide and geometric, closest to the logo's width. But wide letters make Dutch compounds long and wrap early, and its techy/crypto tone is less "trusted transport". Better as a display font than for UI. |
+
+Distinctiveness comes from the type setting rather than a second font: tight, heavy display headings plus small uppercase eyebrows with wide tracking that echo the spaced "TRANSPORT" in the logo. A second display face (e.g. an expanded grotesk) stays an option for the hero only (D-015, PENDING).
+
+### Scale (`text-*` utilities; each sets size, line height, tracking and weight)
+| Token | Size | Line height | Tracking | Weight | Use |
+|---|---|---|---|---|---|
+| `display` | 40 → 72px (fluid) | 1.02 | −0.035em | 800 | Hero heading |
+| `heading-xl` | 32 → 48px | 1.08 | −0.025em | 700 | Section headings |
+| `heading-lg` | 24 → 32px | 1.18 | −0.02em | 700 | Sub-sections, mobile menu links |
+| `heading-md` | 20px | 1.3 | −0.01em | 700 | Card / item headings |
+| `heading-sm` | 17px | 1.4 | — | 600 | Small headings |
+| `body-lg` | 18px | 1.65 | — | 400 | Lead paragraphs |
+| `body` | 16px | 1.6 | — | 400 | Default text |
+| `body-sm` | 14px | 1.55 | — | 400 | Hints, meta, errors |
+| `label` | 14px | 1.4 | — | 600 | Form labels |
+| `nav` | 15px | 1.4 | — | 600 | Navigation links |
+| `button` | 15px | 1 | 0.005em | 700 | Buttons (via `btn`) |
+| `eyebrow` | 12px | 1.3 | 0.22em | 700 | Uppercase-style labels, numbering |
+
+Dutch-readiness: headings use `text-wrap: balance`, `hyphens: auto` (relies on `<html lang>`) and `overflow-wrap: break-word`. Paragraphs use `text-wrap: pretty`. Navigation labels never wrap (`whitespace-nowrap`), so the desktop nav only appears from 1280px.
+
+## 4. Icons
+PROPOSED (D-016).
+
+**Library: Phosphor Icons** (`@phosphor-icons/react` 2.1.10, MIT). It is the only icon library.
+- **Why:** it has transport-specific icons that others lack (`Van`, `Truck`, `Package`, `Armchair`, `Couch`, `Buildings`) and a `WhatsappLogo` brand icon, which Lucide does not provide (it excludes brand logos) and the quote handoff needs. Six weights give one consistent visual language. It has a Server-Component-safe build (`/ssr`) and `sideEffects: false`.
+- **Import pattern (required):** `import { VanIcon } from "@phosphor-icons/react/dist/ssr/Van";` This is a per-icon deep import, so only used icons are bundled. The SSR build renders as static SVG in Server Components, with 0 bytes of client JavaScript (verified). Inside Client Components use `@phosphor-icons/react/dist/csr/<Name>`. Use the `XxxIcon` export names; the unsuffixed names are deprecated.
+- **Weights:** `regular` for interface icons ≥ 20px; `bold` for ≤ 16px icons inside buttons (keeps the stroke visible next to bold text); `light` for large decorative illustrations (≥ 40px); `fill`/`duotone` not used by default.
+- **Sizes:** 16px (`size-4`, inline in buttons), 20px (`size-5`, list/menu affordances), 24px (`size-6`, standalone UI), 32–40px (`size-8`/`size-10`, feature icons).
+- **Accessibility:** Phosphor does not hide icons automatically. Decorative icons must get `aria-hidden="true"`. Icon-only controls need an accessible name on the control (`aria-label`), not on the icon.
+- **Exception:** the mobile menu toggle is a custom two-line CSS glyph (ivory line + shorter gold line morphing into ×) because it animates between states. It is not a second icon set.
+
+## 5. Layout and spacing
+- **Spacing base:** Tailwind's 4px scale (`p-4` = 16px). Prefer steps 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24.
+- **Gutter:** `px-gutter` = 20 → 32px (fluid).
+- **Section rhythm:** `py-section` = 64 → 128px (fluid). Use it for top-level sections only.
+- **Containers:** `max-w-page` = 1280px (site frame), `max-w-prose` = 672px (long text).
+- **Breakpoints (mobile-first):** `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536, plus `nav` 1280 (desktop navigation, D-024).
+- **Section transitions:** prefer contrast changes (canvas → canvas-warm → inverse) and generous space over decorative dividers. Where a divider is needed, use a 1px `line` or the lane-marking motif. No wave shapes or gradients.
+
+## 6. Shape and elevation
+- **Radius:** `rounded-xs` 2px (buttons, inputs), `rounded-sm` 4px (cards, media), `rounded-md` 8px (dialogs only), `rounded-full` (status dots only). No pill buttons, no large card radii.
+- **Shadows** are olive-tinted and used rarely, with flat surfaces as the default: `shadow-sm` (subtle separation), `shadow-md` (floating elements, e.g. a sticky form summary), `shadow-lg` (menus, dialogs).
+
+## 7. Components
+
+### Buttons
+Classes in CSS (`@utility`), so they work on `<a>` and `<button>` without JavaScript: `btn` + a variant + a size.
+
+| Variant | Use |
+|---|---|
+| `btn-primary` | One main action per view (gold, olive text). Hover lighter, active darker. |
+| `btn-outline` | Secondary action; follows `currentColor`, so it works on light and dark. |
+
+Sizes: `btn-sm` 40px, `btn-md` 44px, `btn-lg` 56px (mobile full-width CTAs). The disabled state is handled for `:disabled` and `[aria-disabled="true"]`. A trailing arrow uses `group` + `nudge-icon` (moves 4px on hover).
+
+### Form fields
+`field` for inputs, selects and textareas: 48px minimum height, warm-white fill, `line-input` border, hover darkens, focus = dark-gold border plus a soft gold ring. `aria-invalid="true"` turns the border to `error`. Labels use `text-label`; hints and errors use `text-body-sm` (`text-error` for errors), linked with `aria-describedby`. Never rely on color alone: errors always have text.
 
 ### Navbar
 Implemented in `src/components/site-header/` (PROPOSED, D-017).
-- **Bar:** sticky, `olive-950`, hairline `gold/15` bottom border; height 64px mobile, 80px desktop.
-- **Logo:** `ribal-logo-transparent.webp` (ivory + gold, transparent) at 40px / 48px height; links to locale home.
-- **Desktop (≥ `nav`):** centered links in `ivory/75`, `ivory` on hover with dashed gold lane underline; right cluster with compact `EN · NL` switcher (active in gold with lane underline) and gold CTA "Request a quote" with arrow nudging right on hover.
-- **Tablet (`sm` to `nav`):** logo, CTA, menu button.
-- **Mobile (< `sm`):** logo and menu button. The menu button is a custom two-line glyph (ivory + shorter gold line) morphing into an ×.
-- **Mobile menu:** full-height `olive-950` panel under the bar; large links numbered `01–04` in gold (echoing the section numbering), full language names, full-width CTA at the bottom.
-- **Accessibility:** skip link (first tab stop), `nav` landmarks with labels, disclosure button with `aria-expanded`/`aria-controls`, Escape closes and returns focus, link click closes, page scroll locked while open, panel hidden from the a11y tree when closed (`visibility: hidden`), `hreflang`/`lang` on language links.
+- **Bar:** sticky `scheme-inverse` bar with a `line-inverse` bottom border; 64px mobile, 80px desktop. Logo `ribal-logo-dark-transparent.webp` at 40/48px height.
+- **Desktop (≥ `nav`):** centered `text-nav` links in `fg-inverse-muted`, `fg-inverse` with a lane underline on hover. Compact `EN / NL` switcher with a diagonal gold separator; the active language is gold with a lane underline. `btn-primary btn-md` CTA with a bold arrow.
+- **Tablet (`sm`–`nav`):** logo, CTA, menu toggle. **Mobile (< `sm`):** logo and toggle.
+- **Mobile menu:** full-height inverse panel; `heading-lg` links numbered `01–04` in gold eyebrow type with a nudging arrow. A visible "Language / Taal" label with full language names, and a full-width `btn-lg` CTA at the bottom.
+- **Accessibility:** skip link (first Tab stop, slides in on focus), labelled `nav` landmarks, disclosure button with `aria-expanded`/`aria-controls`, Escape closes and returns focus, link click closes, scroll lock while open, panel `visibility: hidden` when closed, `hreflang`/`lang` on language links, ≥ 44px targets.
 
-## Assets
-See [architecture.md](architecture.md#assets) for the inventory and known issues.
+## 8. Motion
+- **Durations:** `--duration-fast` 150ms (field focus), `--duration-base` 250ms (color changes), `--duration-slow` 400ms (underlines, menu, icon nudge). Use them as `duration-(--duration-base)`.
+- **Easing:** `ease-out` (`cubic-bezier(0.22, 1, 0.36, 1)`) for entering and moving; `ease-standard` (`cubic-bezier(0.2, 0, 0, 1)`) for color and state changes.
+- **What may move:** only `transform` and `opacity`, so nothing changes layout. Nothing autoplays. The vehicle entrance (later) runs only on click.
+- **Reduced motion:** `prefers-reduced-motion: reduce` disables smooth scrolling and collapses all transitions and animations globally.
+
+## 9. Accessibility standards
+- WCAG 2.2 AA: text ≥ 4.5:1 (large ≥ 3:1), UI boundaries and focus indicators ≥ 3:1. Ratios above are computed.
+- Visible `:focus-visible` ring everywhere (2px, 3px offset, context-aware color).
+- Touch targets ≥ 44×44px. Semantic landmarks, skip link, `lang` on `<html>` and on foreign-language links.
+- No meaning by color alone. Icons are decorative unless labelled.
+
+## 10. Responsive principles
+Mobile-first. Layouts must survive Dutch strings, which are often noticeably longer than English: no fixed-width text containers, no truncation of labels, and test at 360px and at the `nav` breakpoint. Fluid type and spacing (`clamp`) between 360 and 1280px avoid breakpoint jumps.

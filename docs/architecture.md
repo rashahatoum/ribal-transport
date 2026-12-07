@@ -3,14 +3,14 @@
 Decisions referenced by ID are in [decision-log.md](decision-log.md).
 
 ## Stack (APPROVED, D-020)
-Next.js 16.5.1 (App Router, Turbopack), React 19.3.1, TypeScript 5.9 (strict), Tailwind CSS 4.3 via `@tailwindcss/turbopack`, ESLint 10, npm. `next.config.ts` enables `cacheComponents` and `partialPrefetching` (from project setup). No additional runtime dependencies.
+Next.js 16.5.1 (App Router, Turbopack), React 19.3.1, TypeScript 5.9 (strict), Tailwind CSS 4.3 via `@tailwindcss/turbopack`, ESLint 10, npm. `next.config.ts` enables `cacheComponents` and `partialPrefetching` (from project setup). Additional runtime dependency: `@phosphor-icons/react` 2.1.10 (icons, D-016). It is imported per icon from `dist/ssr/*` in Server Components, so it ships no client JavaScript.
 
 ## Directory layout
 ```
 src/
   proxy.ts                      Locale redirect for paths without /en or /nl
   app/
-    globals.css                 Tailwind import, design tokens (@theme), base styles, utilities
+    globals.css                 Design tokens (primitives + semantic @theme), base styles, component utilities
     [lang]/
       layout.tsx                Root layout: <html lang>, font, SiteHeader, static params, metadata
       page.tsx                  Home page (placeholder content for now)

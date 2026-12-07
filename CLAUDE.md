@@ -37,6 +37,7 @@ Documentation is part of the definition of done, not an optional final step. A n
 - Prefer Server Components; isolate client interactivity at the smallest practical boundary. Never expose server secrets to the client.
 - Use reusable, typed components and clear feature boundaries. Avoid premature abstraction, duplicated logic and unnecessary dependencies.
 - Mobile-first, accessible semantic HTML, keyboard support, visible focus, adequate contrast and reduced-motion support.
+- Style only with the semantic tokens and component utilities in `src/app/globals.css` (see `docs/design-system.md`); never hardcode hex values in components. Icons: Phosphor only, imported per icon from `@phosphor-icons/react/dist/ssr/<Name>` in Server Components, decorative icons with `aria-hidden`.
 - Use centralized design tokens and localized message resources. Develop English first; prepare EN/NL routing and translations. Do not hardcode user-facing copy in components. Dutch is the primary launch-market language.
 - Use next/image, responsive sizes, reserved dimensions and optimized local assets. Avoid unnecessary eager loading, heavy animation libraries and layout shifts.
 - Validate input, handle failures gracefully, minimize personal data and avoid logging customer addresses or phone numbers unnecessarily.

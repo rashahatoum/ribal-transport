@@ -52,11 +52,11 @@ export function MobileMenu({ openLabel, closeLabel, children }: MobileMenuProps)
         aria-controls={panelId}
         aria-label={open ? closeLabel : openLabel}
         onClick={() => setOpen((value) => !value)}
-        className="group relative -mr-2 inline-flex size-11 items-center justify-center text-ivory"
+        className="group relative -mr-2 inline-flex size-11 items-center justify-center text-fg-inverse"
       >
         <span aria-hidden="true" className="relative block h-3 w-6">
-          <span className="absolute left-0 top-0 h-0.5 w-6 bg-current transition-transform duration-300 group-aria-expanded:translate-y-[5px] group-aria-expanded:rotate-45" />
-          <span className="absolute bottom-0 right-0 h-0.5 w-4 bg-gold transition-all duration-300 group-aria-expanded:w-6 group-aria-expanded:-translate-y-[5px] group-aria-expanded:-rotate-45 group-aria-expanded:bg-current" />
+          <span className="absolute left-0 top-0 h-0.5 w-6 bg-current transition-transform duration-(--duration-slow) ease-out group-aria-expanded:translate-y-[5px] group-aria-expanded:rotate-45" />
+          <span className="absolute bottom-0 right-0 h-0.5 w-4 bg-accent transition-all duration-(--duration-slow) ease-out group-aria-expanded:w-6 group-aria-expanded:-translate-y-[5px] group-aria-expanded:-rotate-45 group-aria-expanded:bg-current" />
         </span>
       </button>
 
@@ -67,7 +67,7 @@ export function MobileMenu({ openLabel, closeLabel, children }: MobileMenuProps)
         onClick={(event) => {
           if ((event.target as HTMLElement).closest("a")) setOpen(false);
         }}
-        className="invisible fixed inset-x-0 bottom-0 top-16 z-30 overflow-y-auto bg-olive-950 opacity-0 transition-[opacity,visibility] duration-300 data-[open=true]:visible data-[open=true]:opacity-100"
+        className="invisible fixed inset-x-0 bottom-0 top-16 z-30 overflow-y-auto bg-inverse opacity-0 transition-[opacity,visibility] duration-(--duration-slow) data-[open=true]:visible data-[open=true]:opacity-100"
       >
         {children}
       </div>

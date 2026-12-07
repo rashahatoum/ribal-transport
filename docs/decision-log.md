@@ -23,11 +23,13 @@ Requirements themselves live in [project-requirements.md](project-requirements.m
 | D-011 | Approved logo artwork must not be redesigned, distorted or modified. | APPROVED | 2026-12-07 | project-requirements §5 |
 | D-012 | Brand assets in `public/imgs/` with owner-supplied filenames. | SUPERSEDED by D-018 | 2026-12-07 | Interim layout |
 | D-018 | Corrected asset set in `public/images/brand/` and `public/images/vehicles/` (lossless WebP + traced SVG logos, branded Ford and Mercedes). Filenames match project-requirements §5. | APPROVED | 2026-12-07 | Supplied by the owner as the fix before pushing. See [architecture.md](architecture.md#assets) |
-| D-013 | Secondary color tokens (olive scale, ivory, sand, stone, gold scale) sampled from the logo. | PROPOSED | 2026-12-07 | [design-system.md](design-system.md#color) |
-| D-014 | UI/body font: Manrope via `next/font/google`. | PROPOSED | 2026-12-07 | Was a candidate in project-requirements §5 |
-| D-015 | Display font for large headings. | PENDING | 2026-12-07 | Options in [design-system.md](design-system.md#typography); decide with the hero |
-| D-016 | Icon library (Lucide / Phosphor candidates). Until decided, the few needed icons are inline SVG. | PENDING | 2026-12-07 | Adding a library needs approval |
-| D-017 | Navbar design: dark olive bar, ivory/gold reversed logo, dashed "lane-marking" hover/active underline, gold CTA, numbered full-screen mobile menu. | PROPOSED | 2026-12-07 | [design-system.md](design-system.md#navbar) |
+| D-013 | Secondary color tokens sampled from the logo (first pass). | SUPERSEDED by D-013b | 2026-12-07 | — |
+| D-013b | Two-layer color system: palette primitives in `:root` plus semantic tokens (`canvas`, `surface`, `inverse`, `fg-*`, `line-*`, `accent-*`, status, disabled) as the only utilities. Owner's brief palette refined for AA: accent = logo gold `#C59943` (brief `#C9AC72`), gold text `#7A5D24` (brief `#947438` fails AA), muted `#5C6459` (brief `#687065` fails AA on beige), input border `#8E877A` (sand too faint). | PROPOSED | 2026-12-07 | Alternatives and ratios in [design-system.md](design-system.md#2-color) |
+| D-014 | Single font family Manrope (variable, `next/font/google`). | PROPOSED | 2026-12-07 | Owner's preferred initial font. Alternatives evaluated: Plus Jakarta Sans (too common/soft), Sora (wide, techy, long Dutch words). [design-system.md](design-system.md#3-typography) |
+| D-015 | Separate display font for the hero. | PENDING | 2026-12-07 | Default is Manrope 800; revisit with the hero only if needed |
+| D-016 | Icon library: Phosphor Icons (`@phosphor-icons/react` 2.1.10), SSR deep imports, `regular` default / `bold` ≤ 16px. Installed as a runtime dependency. | PROPOSED | 2026-12-07 | Owner's preferred library, evaluated as suitable: transport icons, WhatsApp logo, weights, RSC build, 0 client JS. Alternative: Lucide (no brand icons). [design-system.md](design-system.md#4-icons) |
+| D-017 | Navbar design: dark olive bar, cream/gold logo, lane-marking hover/active underline, diagonal EN/NL separator, gold CTA, numbered full-screen mobile menu. | PROPOSED | 2026-12-07 | [design-system.md](design-system.md#navbar) |
+| D-019 | Component styles as CSS `@utility` classes (`btn*`, `field`, `scheme-inverse`, `lane-underline`, `nudge-icon`) instead of React wrapper components or a UI framework. | PROPOSED | 2026-12-07 | Works on `<a>` and `<button>`, zero JS, one source of truth. React components only when behavior is needed. |
 
 ## Technical
 

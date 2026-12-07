@@ -3,7 +3,7 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-Design system and navbar merged into `main`. Unmerged, stacked: `feat/vehicle-drive-in` → `feat/hero-section` (olive page, beige navbar, hero with the van and a static form placeholder). Next: owner review of the hero, then push/merge both branches in order. Other sections, the real quote form, Maps and WhatsApp handoff are not built.
+Design system, navbar, vehicle drive-in and hero (olive page, beige navbar, van + static form placeholder) are merged into `main` (fast-forward from `feat/vehicle-drive-in` → `feat/hero-section`, approved by the owner 2026-12-08); the task branches are deleted locally and on GitHub. Next: owner feedback on the hero, then the real multi-step quote form on a new branch from `main`. Other sections, Maps and WhatsApp handoff are not built.
 
 ---
 

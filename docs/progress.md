@@ -3,9 +3,9 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-Design system foundation and navbar done; both await owner review (PROPOSED). **Stop point:** do not start the Hero section until the owner has reviewed this. Landing-page sections, quote form, Maps, WhatsApp handoff and vehicle animation are not built.
+Design system foundation and navbar done and merged (accent and language dropdown APPROVED; other details PROPOSED). Next: the Hero section, after the owner gives the go-ahead. Landing-page sections, quote form, Maps, WhatsApp handoff and vehicle animation are not built.
 
-Unmerged branch stack (oldest first): `docs/git-workflow` → `feat/docs-and-navbar` → `feat/design-system` → `feat/navbar-refinements` → `feat/language-dropdown-shared-components`. Merge in that order. The first three are pushed.
+Git: all work so far is merged into `main` (fast-forward, `5df7a21`) and the task branches are deleted locally and on GitHub. `main` passed typecheck, lint and build after the merge. The next task (Hero section) starts on a new branch from `main`.
 
 ---
 

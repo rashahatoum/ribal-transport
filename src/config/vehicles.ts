@@ -32,6 +32,11 @@ export type VehicleConfig = {
   height: number;
   /** Rim rotation (deg) for a travel distance of one vehicle width: rolling without slip. */
   spinDegPerVehicleWidth: number;
+  /**
+   * Right edge of a front-only crop (mobile hero), as a percentage of the image
+   * width: just after the logo's R monogram and its gold arc.
+   */
+  cropEndPct?: number;
   wheels: readonly VehicleWheel[];
 };
 
@@ -41,6 +46,8 @@ export const vehicles = {
     width: 1153,
     height: 776,
     spinDegPerVehicleWidth: 612,
+    // R monogram + gold arc end at x ≈ 899 of 1153 px; the divider starts at 902.
+    cropEndPct: 78.1,
     wheels: [
       {
         position: "front",

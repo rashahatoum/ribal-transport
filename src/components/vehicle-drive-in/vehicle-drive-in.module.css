@@ -10,9 +10,13 @@
 /* Clips the entering van so it never causes horizontal scroll or layout shift.
    The padding keeps the focus ring and ground shadow inside the clip. */
 .stage {
+  padding: 0.75rem 0.5rem;
+}
+
+/* Default; a page can opt out and clip at a wider ancestor (e.g. the viewport). */
+.clip {
   overflow: hidden;
   overflow: clip;
-  padding: 0.75rem 0.5rem;
 }
 
 .van {
@@ -42,7 +46,8 @@
   display: block;
 }
 
-/* Soft ground shadow under the wheels; part of .body, so it drives in with the van. */
+/* Soft ground shadow under the wheels; part of .body, so it drives in with the van.
+   Dark contexts can override its color with --vehicle-shadow. */
 .body::before {
   content: "";
   position: absolute;
@@ -53,7 +58,7 @@
   z-index: -1;
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--olive-950) 28%, transparent),
+    var(--vehicle-shadow, color-mix(in srgb, var(--olive-950) 28%, transparent)),
     transparent
   );
 }

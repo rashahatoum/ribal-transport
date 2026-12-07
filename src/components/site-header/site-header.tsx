@@ -23,9 +23,9 @@ export async function SiteHeader() {
       </ButtonLink>
 
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4 nav:pt-4">
-        <div className="glass-inverse mx-auto flex h-16 max-w-page items-center gap-6 rounded-panel pl-4 pr-2 sm:pl-5 sm:pr-3 nav:h-[4.5rem] nav:gap-10 nav:pl-6">
+        <div className="glass-light mx-auto flex h-16 max-w-page items-center gap-6 rounded-panel pl-4 pr-2 sm:pl-5 sm:pr-3 nav:h-[4.5rem] nav:gap-10 nav:pl-6">
           <Link href={`/${locale}`} aria-label={t.homeLabel} className="shrink-0">
-            <Logo tone="dark" alt="" eager sizes="(min-width: 80rem) 151px, 123px" className="h-9 w-auto nav:h-11" />
+            <Logo tone="light" alt="" eager sizes="(min-width: 80rem) 151px, 123px" className="h-9 w-auto nav:h-11" />
           </Link>
 
           <nav aria-label={t.primaryNavLabel} className="hidden flex-1 justify-center nav:flex">
@@ -34,7 +34,7 @@ export async function SiteHeader() {
                 <li key={key}>
                   <a
                     href={href}
-                    className="lane-underline text-nav text-fg-inverse-muted transition-colors duration-(--duration-base) hover:text-fg-inverse"
+                    className="lane-underline text-nav text-fg-muted transition-colors duration-(--duration-base) hover:text-fg"
                   >
                     {t.nav[key]}
                   </a>

@@ -21,8 +21,29 @@
       "nl": "Nederlands"
     }
   },
-  "home": {
-    "placeholderTitle": "Ribal Transport"
+  "hero": {
+    "eyebrow": "Private & business transport",
+    "title": "Reliable transport, across the Netherlands and beyond",
+    "lead": "Furniture, goods, moves and business deliveries. Tell us what needs moving and receive a personal quote via WhatsApp."
+  },
+  "quoteForm": {
+    "title": "Request a quote",
+    "stepOf": "Step {current} of {total}",
+    "steps": {
+      "route": "Route",
+      "shipment": "Shipment",
+      "contact": "Contact & review"
+    },
+    "pickup": {
+      "label": "Pickup address",
+      "placeholder": "Street, number, city"
+    },
+    "delivery": {
+      "label": "Delivery address",
+      "placeholder": "Street, number, city"
+    },
+    "next": "Next",
+    "note": "You review everything before WhatsApp opens. Nothing is sent automatically."
   },
   "vehicleDriveIn": {
     "hint": "Tap the van to see it drive in",

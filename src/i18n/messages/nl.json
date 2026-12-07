@@ -21,8 +21,29 @@
       "nl": "Nederlands"
     }
   },
-  "home": {
-    "placeholderTitle": "Ribal Transport"
+  "hero": {
+    "eyebrow": "Particulier & zakelijk transport",
+    "title": "Betrouwbaar transport, in Nederland en daarbuiten",
+    "lead": "Meubels, goederen, verhuizingen en zakelijke leveringen. Vertel ons wat er vervoerd moet worden en ontvang een persoonlijke offerte via WhatsApp."
+  },
+  "quoteForm": {
+    "title": "Offerte aanvragen",
+    "stepOf": "Stap {current} van {total}",
+    "steps": {
+      "route": "Route",
+      "shipment": "Lading",
+      "contact": "Contact & controle"
+    },
+    "pickup": {
+      "label": "Ophaaladres",
+      "placeholder": "Straat, huisnummer, plaats"
+    },
+    "delivery": {
+      "label": "Afleveradres",
+      "placeholder": "Straat, huisnummer, plaats"
+    },
+    "next": "Volgende",
+    "note": "Je controleert alles voordat WhatsApp opent. Er wordt niets automatisch verstuurd."
   },
   "vehicleDriveIn": {
     "hint": "Tik op de bus en zie hem binnenrijden",

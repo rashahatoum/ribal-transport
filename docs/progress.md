@@ -3,7 +3,32 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-Design system and navbar merged. The vehicle drive-in component is built on branch `feat/vehicle-drive-in` (not yet pushed or merged) and tested on a temporary demo route. Next: owner review of the component, then the Hero section using it. Landing-page sections, quote form, Maps and WhatsApp handoff are not built.
+Design system and navbar merged into `main`. Unmerged, stacked: `feat/vehicle-drive-in` → `feat/hero-section` (olive page, beige navbar, hero with the van and a static form placeholder). Next: owner review of the hero, then push/merge both branches in order. Other sections, the real quote form, Maps and WhatsApp handoff are not built.
+
+---
+
+## 2026-12-08 — Olive theme, beige navbar, hero with van and form placeholder
+Branch `feat/hero-section`, stacked on `feat/vehicle-drive-in`.
+
+**Owner requests:** (1) beige navbar, olive site background; (2) one white van with the quote form on the other side, form as a rough first version; (3) on phones show only the front of the van, up to the end of the logo's R; (4) the drive-in should play when the site opens.
+
+**Done**
+- `globals.css`: `glass-inverse` replaced by beige `glass-light`; new `scheme-light`; `scheme-inverse` now also sets `--vehicle-shadow`. `<body>` uses `scheme-inverse` (D-029).
+- Navbar: green + gold logo, ink links, ink menu toggle; language dropdown restyled light; mobile menu panel stays olive.
+- `components/hero/hero.tsx` and `components/quote-form/quote-form-preview.tsx` (static placeholder, not a `<form>`, button does nothing). Home page renders the hero; the demo route is deleted (D-030).
+- Phones: van cropped at 78.1% of its width (after the R monogram + gold arc), bleeding off the right edge (D-031).
+- `VehicleDriveIn`: new `autoPlay` and `clip` props; the hero drives in once on load, silently (D-026b). Requirements §6 updated with the owner's change.
+- Messages: `hero.*`, `quoteForm.*` (EN + draft NL); `home.placeholderTitle` removed.
+
+**Validation (executed, production build, headless Chrome, `/nl`)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed.
+- 360 / 768 / 1024 / 1440px: no horizontal overflow at rest or mid-drive; autoplay starts on load and the button is released afterwards; click replays; no exceptions.
+- 360px: the visible van ends at x = 355 of 360 (just after the R). 768px: full van (crop limited to < 640px after the first screenshot showed an oversized van on tablets).
+- Screenshots checked: desktop layout, phone layout, open language dropdown, open mobile menu.
+- Contrast: muted nav text 4.64:1 on 94% beige over olive; gold eyebrow 6.48:1 and cream text 15.46:1 on olive.
+- Not tested: real devices, Safari/Firefox, slow networks (on a slow connection the van may start driving before its image has loaded).
+
+**Next recommended action:** owner review on `/nl`; then push and merge `feat/vehicle-drive-in` and `feat/hero-section`, and plan the real multi-step quote form.
 
 ---
 

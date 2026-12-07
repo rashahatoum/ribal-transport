@@ -1,11 +1,9 @@
-import { getDictionary } from "@/i18n/dictionaries";
+import { Hero } from "@/components/hero/hero";
 
-export default async function Home() {
-  const dict = await getDictionary();
-
+export default function Home() {
   return (
-    <main id="main" tabIndex={-1} className="flex flex-1 items-center justify-center p-6">
-      <h1 className="text-heading-xl">{dict.home.placeholderTitle}</h1>
+    <main id="main" tabIndex={-1} className="flex-1">
+      <Hero />
     </main>
   );
 }

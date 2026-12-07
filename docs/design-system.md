@@ -123,7 +123,7 @@ PROPOSED (D-016).
 ## 6. Shape and elevation
 - **Radius:** `rounded-xs` 2px (hairline details), `rounded-sm` 4px (media), `rounded-md` 8px (cards, dialogs), `rounded-control` 10px (buttons, fields, segmented controls; owner asked for softer buttons), `rounded-panel` 16px (floating navbar, large panels), `rounded-full` (status dots only). No pill buttons. Nested elements use a smaller radius than their container.
 - **Shadows** are olive-tinted and used rarely, with flat surfaces as the default: `shadow-sm` (subtle separation), `shadow-md` (floating elements: navbar, sticky form summary), `shadow-lg` (menus, dialogs).
-- **Glass** (`glass-inverse`): 90% olive with `blur(20px) saturate(140%)`, a 1px cream/10% edge and `shadow-md`. Only for elements floating over content (the navbar). The glass is painted on `::before` so fixed descendants still position against the viewport. Falls back to solid olive without `backdrop-filter` support. At 90% opacity muted text stays ≥ 4.5:1 even over the lightest background.
+- **Glass** (`glass-light`, D-029): 94% beige with `blur(20px) saturate(140%)`, a 1px cream/60% edge and `shadow-lg`. Only for elements floating over content (the navbar). The glass is painted on `::before` so fixed descendants still position against the viewport. Falls back to solid beige without `backdrop-filter` support. At 94% opacity muted text stays ≥ 4.5:1 (4.64) even over the olive page. (The earlier olive `glass-inverse` was removed.)
 
 ## 7. Components
 
@@ -137,22 +137,28 @@ Classes in CSS (`@utility`), so they work on `<a>` and `<button>` without JavaSc
 
 Sizes: `btn-sm` 40px, `btn-md` 44px, `btn-lg` 56px (mobile full-width CTAs). The disabled state is handled for `:disabled` and `[aria-disabled="true"]`. A trailing arrow uses `group` + `nudge-icon` (moves 4px on hover).
 
+### Page surfaces (D-029)
+The page is dark olive: `<body>` carries `scheme-inverse` (cream text, gold focus ring, darker vehicle ground shadow via `--vehicle-shadow`). Light islands such as the quote form card use `scheme-light` (ivory, ink text, dark-gold focus ring) with `rounded-panel` and `shadow-lg`.
+
+### Hero (D-030, D-031)
+Eyebrow in `fg-accent-inverse`, `heading-xl` title, `body-lg` lead in `fg-inverse-muted`. Desktop (`lg`): text and form card left, van right. Phones: van cropped after the logo's R, bleeding off the right edge, then a full-width `btn-lg` CTA to the form. The form card is a visual placeholder: step label, three-segment progress (gold = current), address fields with a map-pin icon, full-width primary "Next" and a WhatsApp note.
+
 ### Form fields
 `field` for inputs, selects and textareas: 48px minimum height, warm-white fill, `line-input` border, hover darkens, focus = dark-gold border plus a soft gold ring. `aria-invalid="true"` turns the border to `error`. Labels use `text-label`; hints and errors use `text-body-sm` (`text-error` for errors), linked with `aria-describedby`. Never rely on color alone: errors always have text.
 
 ### Navbar
 Implemented in `src/components/site-header/` (D-017b, D-017c) from shared components.
-- **Bar:** floating `glass-inverse` bar, `rounded-panel`, inset 12px (mobile) / 16px (desktop) from the viewport edges, sticky; 64px mobile, 72px desktop. Logo `ribal-logo-dark-transparent.webp` at 36/44px height. The CTA sits close to the right edge so its radius nests inside the bar's.
-- **Desktop (≥ `nav`):** centered `text-nav` links in `fg-inverse-muted`, `fg-inverse` with a lane underline on hover. **Language dropdown** (`LanguageDropdown`): a quiet button with globe icon, current code and a caret that flips when open; it opens a small `inverse-raised` panel (`rounded-control`, `shadow-lg`, hairline ring) with a "Taal / Language" eyebrow and the language names; the current one is cream with a gold check. Panel fades and rises 4px in. `ButtonLink` CTA (`btn-primary btn-md`, arrow).
+- **Bar:** floating beige `glass-light` bar (D-029: 94% beige, 20px blur, cream hairline, `shadow-lg`), `rounded-panel`, inset 12px (mobile) / 16px (desktop) from the viewport edges, sticky; 64px mobile, 72px desktop. Logo `ribal-logo.webp` (green + gold) at 36/44px height. Links `fg-muted` → `fg` on hover; menu toggle in ink with the short gold line. The CTA sits close to the right edge so its radius nests inside the bar's.
+- **Desktop (≥ `nav`):** centered `text-nav` links in `fg-inverse-muted`, `fg-inverse` with a lane underline on hover. **Language dropdown** (`LanguageDropdown`): a quiet button with globe icon, current code and a caret that flips when open; it opens a small light `surface` panel (`rounded-control`, `shadow-lg`, `line` ring) with a "Taal / Language" eyebrow and the language names; the current one is cream with a gold check. Panel fades and rises 4px in. `ButtonLink` CTA (`btn-primary btn-md`, arrow).
 - **Tablet (`sm`–`nav`):** logo, CTA, menu toggle. **Mobile (< `sm`):** logo and toggle.
-- **Mobile menu:** full-height inverse panel; `heading-lg` links numbered `01–04` in gold eyebrow type with a nudging arrow. A "Taal / Language" eyebrow above a stacked language list (`LanguageList`, same row rhythm as the links, gold check on the current one), and a full-width `btn-lg` CTA pinned at the bottom (phones only; from `sm` the CTA is already in the bar). The panel sits behind the floating bar.
+- **Mobile menu:** full-height olive panel (`scheme-inverse`) behind the beige bar; `heading-lg` links numbered `01–04` in gold eyebrow type with a nudging arrow. A "Taal / Language" eyebrow above a stacked language list (`LanguageList`, same row rhythm as the links, gold check on the current one), and a full-width `btn-lg` CTA pinned at the bottom (phones only; from `sm` the CTA is already in the bar). The panel sits behind the floating bar.
 - **Accessibility:** the language dropdown is a disclosure (`aria-expanded`/`aria-controls`, accessible name "Taal: Nederlands"), closing on Escape (focus returns), outside click, focus leaving or choosing; language entries are links with `aria-current` inside a labelled list; skip link (first Tab stop, slides in on focus), labelled `nav` landmarks, disclosure button with `aria-expanded`/`aria-controls`, Escape closes and returns focus, link click closes, scroll lock while open, panel `visibility: hidden` when closed, `hreflang`/`lang` on language links, ≥ 44px targets.
 
 ## 8. Motion
 - **Durations:** `--duration-fast` 150ms (field focus), `--duration-base` 250ms (color changes), `--duration-slow` 400ms (underlines, menu, icon nudge). Use them as `duration-(--duration-base)`.
 - **Easing:** `ease-out` (`cubic-bezier(0.22, 1, 0.36, 1)`) for entering and moving; `ease-standard` (`cubic-bezier(0.2, 0, 0, 1)`) for color and state changes.
-- **What may move:** only `transform` and `opacity`, so nothing changes layout. Nothing autoplays.
-- **Vehicle drive-in** (`VehicleDriveIn`, approved motion from `reference/drive-in-demo.html`): runs only on click/tap/Enter/Space. 2.2s, `cubic-bezier(0.33, 1, 0.68, 1)` shared by movement and wheel spin (rolling without slip); van enters from the right (110% of its width); rims visible 0–85% then fade out by 100%, spin blur 0–12% fading by 30%; subtle suspension bob and a slight forward dip on braking. Soft olive ground shadow (`--olive-950` at 28%). Focus ring uses the context-aware `--focus-ring` (dark gold on light, logo gold on dark) with a 6px offset. Details: [architecture.md](architecture.md#vehicle-drive-in).
+- **What may move:** only `transform` and `opacity`, so nothing changes layout. The only autoplaying motion is the hero van's single silent drive-in.
+- **Vehicle drive-in** (`VehicleDriveIn`, approved motion from `reference/drive-in-demo.html`): in the hero it runs once on page load without sound (D-026b) and replays with the horn on click/tap/Enter/Space. 2.2s, `cubic-bezier(0.33, 1, 0.68, 1)` shared by movement and wheel spin (rolling without slip); van enters from the right (110% of its width); rims visible 0–85% then fade out by 100%, spin blur 0–12% fading by 30%; subtle suspension bob and a slight forward dip on braking. Soft ground shadow (`--olive-950` at 28% on light, black at 55% on the olive page). Focus ring uses the context-aware `--focus-ring` (dark gold on light, logo gold on dark) with a 6px offset. Details: [architecture.md](architecture.md#vehicle-drive-in).
 - **Reduced motion:** `prefers-reduced-motion: reduce` disables smooth scrolling and collapses all transitions and animations globally.
 
 ## 9. Accessibility standards

@@ -41,7 +41,7 @@ Proposed stages (not final): Route; Shipment details; Contact & Review. Pickup l
 - Existing asset filenames: `ribal-logo.webp`, `ribal-logo-dark.webp`, `mercedes-sprinter-black.webp`, `ford-transit-white.webp`. Vehicle renders are illustrative and currently unbranded; inspect actual files before use. Final branded assets remain pending.
 
 ## 6. Hero and vehicle interaction (approved behavior)
-Desktop: realistic vehicle visual beside quote form. Mobile: vehicle with CTA scrolling to form below. Initial load shows a static image; no automatic motion or audio. On click/tap, replay a short driving entrance and play a horn once on arrival, subject to browser audio restrictions. No overlapping replays. Preserve accessibility, keyboard interaction, reduced-motion preferences and layout stability.
+Desktop: realistic vehicle visual beside quote form. Mobile: vehicle with CTA scrolling to form below. On page load the vehicle drives in once without sound (owner change 2026-12-07, D-026b; replaces "initial load shows a static image"). On click/tap, replay a short driving entrance and play a horn once on arrival, subject to browser audio restrictions. No overlapping replays. Preserve accessibility, keyboard interaction, reduced-motion preferences and layout stability.
 
 Proposed lightweight implementation: optimized transparent WebP, next/image, CSS transform/keyframes, a small client component, short audio loaded on interaction, no video, GIF, WebGL or animation dependency. Wheel rotation is optional only if suitable layers exist. Audio failures must not break interaction. Exact timing and assets remain pending.
 

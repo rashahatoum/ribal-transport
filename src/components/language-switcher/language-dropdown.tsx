@@ -21,7 +21,7 @@ type LanguageDropdownProps = {
 /**
  * Disclosure-pattern language picker: a button reveals a short list of language
  * links. Closes on Escape (focus returns to the button), outside click, focus
- * leaving the component, or choosing a language. For dark (inverse) surfaces.
+ * leaving the component, or choosing a language. For light surfaces (beige navbar).
  */
 export function LanguageDropdown({ locale, label, names, align = "end" }: LanguageDropdownProps) {
   const [open, setOpen] = useState(false);
@@ -65,7 +65,7 @@ export function LanguageDropdown({ locale, label, names, align = "end" }: Langua
         aria-controls={panelId}
         aria-label={`${label}: ${names[locale]}`}
         onClick={() => setOpen((value) => !value)}
-        className="group flex h-10 items-center gap-1.5 rounded-control px-2.5 text-fg-inverse-muted transition-colors duration-(--duration-base) hover:bg-fg-inverse/6 hover:text-fg-inverse aria-expanded:bg-fg-inverse/8 aria-expanded:text-fg-inverse"
+        className="group flex h-10 items-center gap-1.5 rounded-control px-2.5 text-fg-muted transition-colors duration-(--duration-base) hover:bg-fg/6 hover:text-fg aria-expanded:bg-fg/8 aria-expanded:text-fg"
       >
         <GlobeSimpleIcon aria-hidden="true" className="size-[1.125rem]" />
         <span className="text-eyebrow tracking-[0.14em]">{locale.toUpperCase()}</span>
@@ -80,11 +80,11 @@ export function LanguageDropdown({ locale, label, names, align = "end" }: Langua
         id={panelId}
         data-open={open}
         className={cx(
-          "invisible absolute top-[calc(100%+0.625rem)] z-10 min-w-48 translate-y-1 rounded-control bg-inverse-raised p-1.5 opacity-0 shadow-lg ring-1 ring-fg-inverse/10 transition-[opacity,transform,visibility] duration-(--duration-base) ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100",
+          "invisible absolute top-[calc(100%+0.625rem)] z-10 min-w-48 translate-y-1 rounded-control bg-surface p-1.5 opacity-0 shadow-lg ring-1 ring-line transition-[opacity,transform,visibility] duration-(--duration-base) ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100",
           align === "end" ? "right-0 origin-top-right" : "left-0 origin-top-left",
         )}
       >
-        <p aria-hidden="true" className="px-2.5 pb-1.5 pt-1 text-eyebrow text-fg-inverse-muted">
+        <p aria-hidden="true" className="px-2.5 pb-1.5 pt-1 text-eyebrow text-fg-muted">
           {label}
         </p>
         <ul aria-label={label}>
@@ -101,12 +101,12 @@ export function LanguageDropdown({ locale, label, names, align = "end" }: Langua
                   className={cx(
                     "flex h-10 items-center justify-between gap-6 rounded-sm px-2.5 text-label transition-colors duration-(--duration-fast)",
                     isCurrent
-                      ? "text-fg-inverse"
-                      : "text-fg-inverse-muted hover:bg-fg-inverse/6 hover:text-fg-inverse",
+                      ? "text-fg"
+                      : "text-fg-muted hover:bg-fg/6 hover:text-fg",
                   )}
                 >
                   {names[code]}
-                  {isCurrent && <CheckIcon aria-hidden="true" weight="bold" className="size-4 text-fg-accent-inverse" />}
+                  {isCurrent && <CheckIcon aria-hidden="true" weight="bold" className="size-4 text-fg-accent" />}
                 </Link>
               </li>
             );

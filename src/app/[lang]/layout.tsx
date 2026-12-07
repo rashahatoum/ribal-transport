@@ -24,7 +24,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
 
   return (
     <html lang={locale} className={`${manrope.variable} h-full antialiased`}>
-      <body className="flex min-h-full flex-col font-sans">
+      <body className="scheme-inverse flex min-h-full flex-col font-sans">
         <SiteHeader />
         {children}
       </body>

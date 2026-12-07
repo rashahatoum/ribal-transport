@@ -25,6 +25,14 @@ type VehicleDriveInProps = {
    * 640px), 45vw on large screens below that, near full width on phones.
    */
   sizes?: string;
+  /**
+   * Clip the entering van at the component's own edges (default). Pass false
+   * only when an ancestor clips horizontally (e.g. a full-width hero with
+   * `overflow-x: clip`), so the van enters from the viewport edge.
+   */
+  clip?: boolean;
+  /** Drive in once on page load (silent; reduced motion: stays static). */
+  autoPlay?: boolean;
   className?: string;
 };
 
@@ -40,6 +48,8 @@ export function VehicleDriveIn({
   priority = false,
   labels,
   sizes = defaultSizes,
+  clip = true,
+  autoPlay = false,
   className,
 }: VehicleDriveInProps) {
   const hintId = useId();
@@ -55,11 +65,12 @@ export function VehicleDriveIn({
 
   return (
     <div className={className}>
-      <div className={styles.stage}>
+      <div className={cx(styles.stage, clip && styles.clip)}>
         <DriveInButton
           label={labels.replay}
           describedBy={labels.hint ? hintId : undefined}
           style={motion}
+          autoPlay={autoPlay}
         >
           <Image
             src={config.src}

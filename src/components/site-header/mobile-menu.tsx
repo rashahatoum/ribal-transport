@@ -52,7 +52,7 @@ export function MobileMenu({ openLabel, closeLabel, children }: MobileMenuProps)
         aria-controls={panelId}
         aria-label={open ? closeLabel : openLabel}
         onClick={() => setOpen((value) => !value)}
-        className="group relative inline-flex size-11 items-center justify-center text-fg-inverse"
+        className="group relative inline-flex size-11 items-center justify-center text-fg"
       >
         <span aria-hidden="true" className="relative block h-3 w-6">
           <span className="absolute left-0 top-0 h-0.5 w-6 bg-current transition-transform duration-(--duration-slow) ease-out group-aria-expanded:translate-y-[5px] group-aria-expanded:rotate-45" />
@@ -68,7 +68,7 @@ export function MobileMenu({ openLabel, closeLabel, children }: MobileMenuProps)
         onClick={(event) => {
           if ((event.target as HTMLElement).closest("a")) setOpen(false);
         }}
-        className="invisible fixed inset-0 z-[-2] overflow-y-auto bg-inverse pt-20 opacity-0 transition-[opacity,visibility] duration-(--duration-slow) data-[open=true]:visible data-[open=true]:opacity-100"
+        className="scheme-inverse invisible fixed inset-0 z-[-2] overflow-y-auto pt-20 opacity-0 transition-[opacity,visibility] duration-(--duration-slow) data-[open=true]:visible data-[open=true]:opacity-100"
       >
         {children}
       </div>

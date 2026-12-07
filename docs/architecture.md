@@ -13,13 +13,15 @@ src/
     globals.css                 Design tokens (primitives + semantic @theme), base styles, component utilities
     [lang]/
       layout.tsx                Root layout: <html lang>, font, SiteHeader, static params, metadata
-      page.tsx                  Home page (placeholder content for now)
+      page.tsx                  Home page (hero only so far)
   components/
     ui/                         Shared generic primitives: ButtonLink, Container
     brand/                      Logo (light/dark tone)
     language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer)
     site-header/                Navbar composition (server) + MobileMenu (client)
     vehicle-drive-in/           VehicleDriveIn (server) + DriveInButton (client) + CSS module with the keyframes
+    quote-form/                 QuoteFormPreview: static visual placeholder of the form (no logic yet)
+    hero/                       Hero section composition (server)
   config/
     navigation.ts               Section ids, primary nav items, quote anchor (shared by header, sections, footer)
     vehicles.ts                 Vehicle photos, wheel-layer geometry, drive-in timing, horn (typed)
@@ -54,11 +56,13 @@ PROPOSED (D-022, D-023).
 Motion APPROVED (D-026); implementation PROPOSED (D-027, D-028). `VehicleDriveIn` ports the approved `reference/drive-in-demo.html` 1:1 (verified frame by frame, max difference 0.0004).
 - **Layers:** `button` → `.body` (drive-in `translateX`, ground shadow `::before`) → `.chassis` (suspension) → photo (`next/image`) + per wheel a rim layer (inner image rotates) and a blur layer. Each wheel layer is a square centred on the hub with `translate(-50%,-50%) rotate(planeRotateDeg) scaleX(planeScaleX)`, projecting the circular rim onto the wheel ellipse.
 - **Values:** geometry, duration, easing and travel come from `config/vehicles.ts` as CSS custom properties; keyframe percentages live in the CSS module. Rim spin = `spinDegPerVehicleWidth × travel`.
+- **Props:** `vehicle`, `priority` (preload), `labels`, `sizes`, `clip` (false when an ancestor clips, as in the hero), `autoPlay` (D-026b).
+- **Autoplay:** the `driving` class is server-rendered, so the drive starts as soon as CSS applies, before hydration (no static frame followed by a jump). After hydration an effect waits for the body's animation `finished` promise (it may already be done) and releases the busy state. No horn on load: there is no gesture, so no `AudioContext` exists yet.
 - **State:** a `driving` flag adds the class; activations while driving are ignored; it clears on the `animationend` of `.body` itself (target + its computed animation name, because module keyframe names are hashed). Removing the class after the end changes nothing visually, so replays restart cleanly.
 - **Horn:** `lib/audio-cue.ts`. On the click (inside the gesture) it creates/resumes one shared `AudioContext` and starts fetch + `decodeAudioData` once (cached per file). On `animationend` it plays the buffer once (gain 0.5); a cue never overlaps itself. Missing file, decode error or no Web Audio = silence (one `console.info` in development only). Nothing loads before the first interaction.
 - **Reduced motion:** no driving class (checked in JS) and wheel layers `display: none`; the horn still plays on activation.
 - **Images:** the photo uses `preload` when it is the hero LCP image; wheel layers are `next/image` `unoptimized` (small 2× masters), rendered only for the selected vehicle.
-- **Temporary demo route:** `src/app/[lang]/drive-in-demo/` (`/en/drive-in-demo`, noindex). Remove it by deleting that folder.
+- **Used in:** `components/hero/hero.tsx` (the temporary demo route was removed).
 
 ## Planned integrations
 None implemented yet.

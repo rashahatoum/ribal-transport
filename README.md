@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ribal Transport
 
-## Getting Started
+Website for Ribal Transport, a transport company in the Netherlands. The planned site is a fast, mobile-first landing page that turns visitors into quote requests via WhatsApp. It is built in English first, with Dutch (the primary launch language) added after.
 
-First, run the development server:
+## Tech stack
+
+- Next.js 16.5 (App Router, Turbopack)
+- React 19.3
+- TypeScript 5 (strict)
+- Tailwind CSS 4.3 (via `@tailwindcss/turbopack`)
+- ESLint 10 (`eslint-config-next`)
+- npm
+
+## Getting started
+
+Requires Node.js and npm.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The development server runs at http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Validation commands
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command             | Purpose                                                       |
+| ------------------- | ------------------------------------------------------------- |
+| `npm run typecheck` | Generates Next.js route types, then runs `tsc --noEmit`       |
+| `npm run lint`      | Runs ESLint                                                   |
+| `npm run build`     | Creates a production build                                    |
+| `npm run start`     | Serves the production build (run `npm run build` first)       |
 
-## Learn More
+## Project structure
 
-To learn more about Next.js, take a look at the following resources:
+```
+docs/                     Project documentation
+public/images/brand/      Logo assets
+public/images/vehicles/   Vehicle images
+public/audio/             Audio assets (none yet)
+src/app/                  App Router routes, root layout, global styles
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Documentation
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [CLAUDE.md](CLAUDE.md) — permanent project instructions and engineering standards
+- [docs/project-requirements.md](docs/project-requirements.md) — approved requirements and pending decisions
+- [AGENTS.md](AGENTS.md) — Next.js agent notes, managed by `next dev`
 
-## Deploy on Vercel
+## Status
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Project setup and cleanup. The default starter content has been removed. The home page is a placeholder that shows only the company name. No features have been built yet. They will be added one at a time once their requirements and designs are approved.

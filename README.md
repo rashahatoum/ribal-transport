@@ -20,7 +20,7 @@ npm install
 npm run dev
 ```
 
-The development server runs at http://localhost:3000.
+The development server runs at http://localhost:3000. Visiting `/` redirects to `/nl` or `/en` based on the browser language.
 
 ## Validation commands
 
@@ -38,13 +38,23 @@ docs/                     Project documentation
 public/imgs/brand/        Logo assets
 public/imgs/vehicles/     Vehicle images
 public/audio/             Audio assets (none yet)
-src/app/                  App Router routes, root layout, global styles
+src/app/[lang]/            Localized routes (en, nl) and root layout
+src/app/globals.css       Design tokens and global styles
+src/components/           UI components grouped by feature
+src/i18n/                 Locale config, dictionaries and message files
+src/proxy.ts              Redirects unprefixed paths to a locale
 ```
 
 ## Documentation
 
-- [CLAUDE.md](CLAUDE.md) — permanent project instructions and engineering standards
+- [CLAUDE.md](CLAUDE.md) — permanent project instructions, documentation and Git workflow
+- [docs/progress.md](docs/progress.md) — latest checkpoint and next action (start here)
 - [docs/project-requirements.md](docs/project-requirements.md) — approved requirements and pending decisions
+- [docs/decision-log.md](docs/decision-log.md) — decisions with APPROVED / PROPOSED / PENDING / SUPERSEDED status
+- [docs/design-system.md](docs/design-system.md) — tokens, typography, components
+- [docs/architecture.md](docs/architecture.md) — structure, rendering, localization, integrations, assets
+- [docs/user-flow.md](docs/user-flow.md) — page structure and quote flow
+- [docs/content.md](docs/content.md) — confirmed business information and copy status
 - [AGENTS.md](AGENTS.md) — Next.js agent notes, managed by `next dev`
 
 ## Git workflow
@@ -53,4 +63,4 @@ Each task is done on a temporary branch from `main` with descriptive commit mess
 
 ## Status
 
-Project setup and cleanup. The default starter content has been removed. The home page is a placeholder that shows only the company name. No features have been built yet. They will be added one at a time once their requirements and designs are approved.
+Foundation stage. The EN/NL routing and the navbar are in place, with the navbar design still awaiting approval. The rest of the landing page, the quote form and the integrations are not built yet. See [docs/progress.md](docs/progress.md).

@@ -1,0 +1,37 @@
+# Content
+
+Source of truth for copy status. The live strings are in `src/i18n/messages/{en,nl}.json`; this file records what is confirmed and what is not. Never publish unconfirmed facts.
+
+## Confirmed business information
+From the client's card. **Verify all of it before production.**
+
+| Item | Value | Status |
+|---|---|---|
+| Company | Ribal Transport | APPROVED |
+| WhatsApp | +31 6 85 00 64 33 (`https://wa.me/31685006433`) | APPROVED |
+| KvK | 42051632 | To verify |
+| Coverage | National and international; private and business customers | Exact coverage to confirm |
+| Response time | Aims to reply within 15–30 minutes | Hours/conditions to confirm before public promise |
+| Values | Reliable, punctual, safe, flexible, tailored, professional | APPROVED (no supporting statistics) |
+| Fleet | Black Mercedes van, white Ford van | Models, capacities and payloads unconfirmed |
+
+Do not invent reviews, ratings, certifications, insurance, statistics or years of experience.
+
+## Services
+APPROVED (D-002).
+
+| English | Dutch |
+|---|---|
+| Furniture Transport | Meubeltransport |
+| Goods Transport | Goederenvervoer |
+| Pickup & Delivery | Ophalen & bezorgen |
+| Moving Services | Verhuizingen |
+| Business Transport | Zakelijk transport |
+
+## UI copy status
+| Area | English | Dutch |
+|---|---|---|
+| Navbar (links, CTA, menu labels, skip link, language names) | PROPOSED | Draft translation, needs native review |
+| Section copy, SEO metadata | Not written | Not written |
+
+Dutch translations other than the approved service names are drafts. Do not describe the Dutch version as complete until reviewed.

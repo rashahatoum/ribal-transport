@@ -22,6 +22,8 @@ Branch `feat/hero-refinements` from `main` (`1ed0d3a`).
 - 360 / 768 / 1024 / 1440px: no horizontal overflow at rest or mid-drive; autoplay and replay work; no exceptions. Screenshots: hero at 1440 / 1024 / 360, quote section at 1440.
 - Contrast: muted nav text 5.54:1.
 
+**Trial (owner request):** navbar back to beige as a "parchment" gradient with a gold hairline (D-029c), separate commit so it can be reverted. Screenshots checked at 1440 and 390px.
+
 **Next recommended action:** owner review; merge; then decide the quote-form details (step contents, required fields, size options) and build the real form.
 
 ---

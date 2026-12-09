@@ -244,10 +244,11 @@
 }
 
 /*
- * Frosted warm-white glass (floating navbar, D-029b). The glass is painted on
+ * "Parchment" navbar glass (D-029c): a cream → beige gradient with a faint gold
+ * glow behind the logo, a gold hairline frame and a light top edge. Painted on
  * ::before so that `backdrop-filter` does not become the containing block of
- * fixed descendants (e.g. the mobile menu panel). At 97% muted text is 5.54:1
- * even over the darkest page background (olive-950).
+ * fixed descendants (e.g. the mobile menu panel). Stops stay at 97%, so the
+ * olive page cannot grey the beige: muted text ≥ 4.92:1 at the darkest point.
  */
 @utility glass-light {
   --focus-ring: var(--gold-ink);
@@ -261,16 +262,28 @@
     inset: 0;
     z-index: -1;
     border-radius: inherit;
-    border: 1px solid color-mix(in oklab, var(--white-warm) 70%, transparent);
-    background-color: color-mix(in oklab, var(--ivory) 97%, transparent);
-    box-shadow: var(--shadow-lg);
+    border: 1px solid color-mix(in oklab, var(--gold-500) 35%, transparent);
+    background-image:
+      radial-gradient(
+        ellipse 28% 140% at 0% 50%,
+        color-mix(in oklab, var(--gold-400) 14%, transparent),
+        transparent
+      ),
+      linear-gradient(
+        100deg,
+        color-mix(in oklab, var(--cream) 97%, transparent) 0%,
+        color-mix(in oklab, var(--beige) 97%, transparent) 65%
+      );
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--white-warm) 80%, transparent),
+      var(--shadow-lg);
     backdrop-filter: blur(20px) saturate(140%);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
   }
 
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     &::before {
-      background-color: var(--ivory);
+      background-color: var(--beige);
     }
   }
 }

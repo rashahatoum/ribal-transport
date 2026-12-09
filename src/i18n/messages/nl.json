@@ -81,7 +81,7 @@
     },
     "dimensions": {
       "label": "Afmetingen (ongeveer)",
-      "hint": "Lengte × breedte × hoogte in cm. Bij meerdere items: geef het grootste en beschrijf de rest hierboven.",
+      "hint": "Lengte × breedte × hoogte in cm. Bij meerdere stukken: geef het grootste op en beschrijf de rest hierboven.",
       "length": "Lengte",
       "width": "Breedte",
       "height": "Hoogte"
@@ -91,11 +91,11 @@
       "hint": "In kg. Een schatting is prima."
     },
     "unsure": "Weet ik niet zeker",
-    "unsureHint": "We hebben dit nodig voor de prijs; weet je het niet zeker, dan vragen we het in WhatsApp.",
+    "unsureHint": "Dit hebben we nodig voor de prijs. Weet je het niet zeker? Dan vragen we het via WhatsApp na.",
     "handoff": {
       "send": "Versturen via WhatsApp",
-      "openedTitle": "WhatsApp zou nu open moeten zijn",
-      "openedBody": "Verstuur daar het klaargezette bericht om je aanvraag af te ronden. We reageren in WhatsApp met een persoonlijke offerte.",
+      "openedTitle": "WhatsApp wordt geopend",
+      "openedBody": "Verstuur daar het klaargezette bericht om je aanvraag af te ronden. We reageren via WhatsApp met een persoonlijke offerte.",
       "reopen": "WhatsApp opnieuw openen"
     },
     "errors": {
@@ -143,7 +143,7 @@
       },
       "moving": {
         "title": "Verhuizingen",
-        "text": "Verhuis je een heel huis of één kamer? Wij brengen je spullen van deur tot deur."
+        "text": "Verhuis je je hele woning of maar één kamer? Wij brengen je spullen van deur tot deur."
       },
       "business": {
         "title": "Zakelijk transport",
@@ -167,17 +167,17 @@
       },
       "quote": {
         "title": "Ontvang je offerte",
-        "text": "We reageren in WhatsApp met een persoonlijke offerte op basis van je route en lading, en vragen na wat nog onduidelijk is."
+        "text": "We reageren via WhatsApp met een persoonlijke offerte op basis van je route en lading, en vragen na wat nog onduidelijk is."
       },
       "confirm": {
-        "title": "Bevestig en wij rijden",
-        "text": "Akkoord met de offerte? Spreek een datum en tijd af en wij zorgen voor het transport."
+        "title": "Jij bevestigt, wij rijden",
+        "text": "Akkoord met de offerte? We spreken samen een datum en tijd af en wij zorgen voor het transport."
       }
     }
   },
   "whyUs": {
     "eyebrow": "Waarom Ribal Transport",
-    "titleLead": "Uw transport.",
+    "titleLead": "Jouw transport.",
     "titleAccent": "Onze verantwoordelijkheid.",
     "lead": "Wat je van ons mag verwachten, van het eerste bericht tot de levering.",
     "values": {
@@ -212,12 +212,12 @@
     "titleLead": "Meer dan transport.",
     "titleAccent": "Een belofte van zorg.",
     "paragraphs": [
-      "Bij Ribal Transport geloven we dat elke levering meer vervoert dan alleen goederen: ze draagt vertrouwen.",
+      "Bij Ribal Transport geloven we dat we bij elke levering meer vervoeren dan alleen goederen: we vervoeren vertrouwen.",
       "We bieden betrouwbare, flexibele en professionele transportoplossingen voor particulieren en bedrijven, zowel binnen Nederland als internationaal.",
       "Van één meubelstuk tot een complete verhuizing: we benaderen elk transport met zorg, oog voor detail en persoonlijke aandacht voor jouw wensen.",
       "Ons doel is eenvoudig: transport moeiteloos maken, van het eerste gesprek tot de eindbestemming."
     ],
-    "closing": "Uw spullen. Onze verantwoordelijkheid.",
+    "closing": "Jouw spullen. Onze verantwoordelijkheid.",
     "imageAlt": "Een chauffeur van Ribal Transport draagt een doos naar een open voordeur, met de zwarte en de witte Ribal-bus geparkeerd achter hem"
   },
   "faq": {
@@ -238,7 +238,7 @@
       },
       {
         "q": "Wat als ik de afmetingen of het gewicht niet precies weet?",
-        "a": "Geen probleem. Vink 'Weet ik niet zeker' aan, dan vragen we het in WhatsApp na. Foto's van de spullen helpen ook."
+        "a": "Geen probleem. Vink „Weet ik niet zeker” aan, dan vragen we het via WhatsApp na. Foto's van de spullen helpen ook."
       },
       {
         "q": "Moet ik foto's meesturen?",
@@ -283,7 +283,7 @@
       "text": "Vraag in een paar stappen een offerte aan, of stuur ons direct een WhatsApp-bericht.",
       "whatsapp": "WhatsApp ons"
     },
-    "sloganLead": "Uw transport.",
+    "sloganLead": "Jouw transport.",
     "sloganAccent": "Onze verantwoordelijkheid.",
     "coverage": "Transport binnen Nederland en internationaal.",
     "siteTitle": "Website",
@@ -326,7 +326,7 @@
       {
         "title": "Hoe lang wij je gegevens bewaren",
         "paragraphs": [
-          "Wij bewaren je gegevens niet langer dan nodig is voor de doelen hierboven. Gegevens die wij voor de belastingdienst moeten bewaren, bewaren wij zeven jaar."
+          "Wij bewaren je gegevens niet langer dan nodig is voor de doelen hierboven. Gegevens die wij voor de Belastingdienst moeten bewaren, bewaren wij zeven jaar."
         ]
       },
       {
@@ -350,6 +350,6 @@
         ]
       }
     ],
-    "back": "Terug naar home"
+    "back": "Terug naar de homepage"
   }
 }

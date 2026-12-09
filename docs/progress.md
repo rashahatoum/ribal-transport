@@ -3,7 +3,20 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). About and FAQ merged (owner-approved). All landing sections up to the FAQ are built. Footer and draft privacy page merged (`55e4202`, owner-approved). Favicon, SEO metadata and share image on `feat/seo-metadata` (awaiting review). Next: launch checks. Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). About and FAQ merged (owner-approved). All landing sections up to the FAQ are built. Footer and draft privacy page merged (`55e4202`, owner-approved). Favicon, SEO metadata and share image merged (`8cfd892`). Copy proofread on `fix/copy-proofread`. Next: launch preparation (hosting, domain, real WhatsApp number). Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+
+---
+
+## 2026-12-09 — Copy proofread (EN + NL)
+Branch `fix/copy-proofread` from `main` (`8cfd892`, after merging `feat/seo-metadata` with owner approval). Domain deferred until it is registered (D-061).
+
+**Done** (`src/i18n/messages/en.json`, `nl.json`, D-062)
+- EN: "on WhatsApp" instead of "in WhatsApp"; more natural FAQ wording (contractions, "Do you also work outside the Netherlands?"); "You confirm, we drive"; consistent curly quotes for “Not sure”.
+- NL: consistent *je/jouw* (slogans were *Uw*); "Jij bevestigt, wij rijden"; smoother About first sentence, moving and form hints; "via WhatsApp"; consistent „…” quotes; "Belastingdienst" capitalised; "Terug naar de homepage".
+
+**Validation:** `tsc --noEmit`, `npm run lint`, `npm run build` passed.
+
+**Open items:** native Dutch review; owner to confirm the *je* form for the slogans.
 
 ---
 

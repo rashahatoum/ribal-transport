@@ -45,7 +45,7 @@
     },
     "headings": {
       "contact": "Your details",
-      "route": "Where to and from?",
+      "route": "Where from, and where to?",
       "shipment": "What needs moving?"
     },
     "name": {
@@ -91,11 +91,11 @@
       "hint": "In kg. An estimate is fine."
     },
     "unsure": "Not sure",
-    "unsureHint": "We need these to price the job; if you are not sure, we will ask in WhatsApp.",
+    "unsureHint": "We need these to price the job. Not sure? We will ask you on WhatsApp.",
     "handoff": {
       "send": "Send via WhatsApp",
       "openedTitle": "WhatsApp should now be open",
-      "openedBody": "Send the prepared message there to complete your request. We reply in WhatsApp with a personal quote.",
+      "openedBody": "Send the prepared message there to complete your request. We will reply on WhatsApp with a personal quote.",
       "reopen": "Open WhatsApp again"
     },
     "errors": {
@@ -167,11 +167,11 @@
       },
       "quote": {
         "title": "Receive your quote",
-        "text": "We reply in WhatsApp with a personal quote based on your route and load, and ask about anything that is unclear."
+        "text": "We reply on WhatsApp with a personal quote based on your route and load, and ask about anything that is unclear."
       },
       "confirm": {
-        "title": "Confirm and we drive",
-        "text": "Happy with the quote? Agree on a date and time, and we take care of the transport."
+        "title": "You confirm, we drive",
+        "text": "Happy with the quote? We agree on a date and time together, and we take care of the transport."
       }
     }
   },
@@ -223,7 +223,7 @@
   "faq": {
     "eyebrow": "FAQ",
     "title": "Good to know",
-    "lead": "Is your question not listed? Ask it in your request or in the WhatsApp chat.",
+    "lead": "Can't find your question? Ask it in your request or in the WhatsApp chat.",
     "region": "Frequently asked questions",
     "prev": "Previous question",
     "next": "Next question",
@@ -237,8 +237,8 @@
         "a": "That depends on the route, the type of load, its dimensions and weight. That is why you always receive a personal quote via WhatsApp."
       },
       {
-        "q": "What if I do not know the exact dimensions or weight?",
-        "a": "No problem. Tick \"Not sure\" and we will ask about it in WhatsApp. Photos of the items help as well."
+        "q": "What if I don't know the exact dimensions or weight?",
+        "a": "No problem. Tick “Not sure” and we will ask you about it on WhatsApp. Photos of the items help as well."
       },
       {
         "q": "Should I send photos?",
@@ -257,8 +257,8 @@
         "a": "Yes. We drive for private and business customers, for one-off deliveries or regular transport."
       },
       {
-        "q": "Do you also transport outside the Netherlands?",
-        "a": "Yes. We transport within the Netherlands and internationally. Mention both addresses in your request and you will receive a personal quote."
+        "q": "Do you also work outside the Netherlands?",
+        "a": "Yes. We work within the Netherlands and internationally. Enter both addresses in your request and you will receive a personal quote."
       },
       {
         "q": "When is my transport confirmed?",

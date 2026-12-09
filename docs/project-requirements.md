@@ -7,7 +7,7 @@ A simple, premium, fast, mobile-first transport company landing page for the Net
 ## 2. Client-provided business information
 - Company: Ribal Transport.
 - WhatsApp: +31 6 85 00 64 33; destination https://wa.me/31685006433.
-- KvK: 42051632 (from supplied card; verify before publication).
+- KvK: 42051632 (confirmed by the owner, D-053).
 - Advertised coverage: national and international; private and business customers. Exact coverage and availability require confirmation.
 - Client intends to calculate quotes manually and reply within 15–30 minutes. Confirm operating hours and conditions before presenting this as a public promise.
 - Brand values from supplied card: reliable, punctual, safe, flexible, tailored and professional service. Do not invent supporting statistics or reviews.

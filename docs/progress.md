@@ -3,7 +3,27 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). About and FAQ merged (owner-approved). All landing sections up to the FAQ are built. Next: footer (plan in the 2026-12-09 footer entry once approved), then the privacy page and launch checks. Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). About and FAQ merged (owner-approved). All landing sections up to the FAQ are built. Footer and draft privacy page built on `feat/footer-privacy` (awaiting review). Next: favicon, SEO metadata and launch checks. Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+
+---
+
+## 2026-12-09 — Footer and privacy statement
+Branch `feat/footer-privacy` from `main` (`31fb34b`).
+
+**Owner answers:** KvK 42051632 correct (D-053); the form stays on the test number, the footer uses the card number (D-054); no email/address/hours/socials; privacy statement drafted for the client to review (D-056).
+
+**Done**
+- `config/contact.ts`: `company` (name, KvK), `businessPhone` (card number), `quoteWhatsapp` (temporary test number); `quote-section.tsx` uses `quoteWhatsapp`.
+- `config/navigation.ts`: `homeAnchor()`; header links/CTAs use it (D-057).
+- `components/site-footer/site-footer.tsx` added to `app/[lang]/layout.tsx` (D-055); `app/[lang]/privacy/page.tsx` with metadata; messages `footer.*` and `privacy.*` (EN + NL draft).
+
+**Validation (executed, production build, headless Chrome)**
+- `tsc --noEmit`, `npm run lint`, `npm run build` passed; `/en/privacy` and `/nl/privacy` prerendered static.
+- Footer at 1440 / 768 / 390 and privacy at 1440 (NL) / 390 (EN): no horizontal overflow, logo loads when scrolled into view.
+
+**Open items:** client review of the privacy text (and ideally a legal check); retention term for requests without an assignment; update `COPYRIGHT_YEAR` yearly.
+
+**Next recommended action:** owner review of footer + privacy; then push/merge; then favicon, SEO metadata/OG image and launch checks (restore the business number in the form, D-038).
 
 ---
 

@@ -18,8 +18,8 @@ PROPOSED (D-004), open to refinement. Section anchors are used by the navbar.
 | 05 | Why choose us | — | Reliability, safe handling, flexibility, punctuality, personal service. No invented certifications, insurance, stats, ratings or years. Card slogan + six values (D-044). | Yes |
 | 06 | About us | `#about` | Owner's photo + owner's About text (D-048) | Yes |
 | 07 | FAQ | `#faq` | Answers backed by confirmed company information only; slider of van-shaped cards (D-046, D-047) | Yes |
-| 08 | Final CTA | — | Invitation to request a quote / contact | No |
-| 09 | Footer | — | Branding, contact, links, KvK, privacy, legal | No |
+| 08 | Final CTA | — | CTA band at the top of the footer: request a quote / WhatsApp (D-055) | Yes |
+| 09 | Footer | — | Logo + slogan, site links, services, WhatsApp/phone (card number), KvK, privacy link, ENG/NL (D-054, D-055); privacy statement at `/[lang]/privacy` (draft, D-056) | Yes |
 
 The quote form must not be duplicated unnecessarily. CTAs scroll to `#quote`.
 

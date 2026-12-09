@@ -19,3 +19,11 @@ export const primaryNav = [
 ] as const;
 
 export const quoteHref = `#${sectionIds.quote}`;
+
+/**
+ * Absolute link to a home-page anchor, for places that also render on other
+ * pages (header, footer). `/nl#faq` only scrolls when already on `/nl`.
+ */
+export function homeAnchor(locale: string, hash: string): string {
+  return `/${locale}${hash}`;
+}

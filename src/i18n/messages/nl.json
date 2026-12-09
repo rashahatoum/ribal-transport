@@ -273,5 +273,80 @@
       "alt": "Zwarte Mercedes-Benz Sprinter-bestelbus met het logo van Ribal Transport",
       "replay": "Speel de animatie af waarin de zwarte bus van Ribal Transport binnenrijdt"
     }
+  },
+  "footer": {
+    "cta": {
+      "title": "Klaar om iets te laten vervoeren?",
+      "text": "Vraag in een paar stappen een offerte aan, of stuur ons direct een WhatsApp-bericht.",
+      "whatsapp": "WhatsApp ons"
+    },
+    "sloganLead": "Uw transport.",
+    "sloganAccent": "Onze verantwoordelijkheid.",
+    "coverage": "Transport binnen Nederland en internationaal.",
+    "siteTitle": "Website",
+    "servicesTitle": "Diensten",
+    "contactTitle": "Contact",
+    "whatsappLabel": "WhatsApp",
+    "phoneLabel": "Telefoon",
+    "privacy": "Privacy"
+  },
+  "privacy": {
+    "metaTitle": "Privacyverklaring",
+    "metaDescription": "Hoe Ribal Transport omgaat met persoonsgegevens wanneer je via deze website en WhatsApp een offerte aanvraagt.",
+    "eyebrow": "Privacy",
+    "title": "Privacyverklaring",
+    "updated": "Laatst bijgewerkt: 9 december 2026",
+    "intro": "Ribal Transport respecteert je privacy. In deze verklaring lees je welke persoonsgegevens wij verwerken wanneer je deze website gebruikt of contact met ons opneemt, waarom we dat doen en welke rechten je hebt.",
+    "sections": [
+      {
+        "title": "Wie wij zijn",
+        "paragraphs": [
+          "Ribal Transport, ingeschreven bij de Kamer van Koophandel onder nummer {kvk}, is verantwoordelijk voor de verwerking van persoonsgegevens zoals beschreven in deze verklaring.",
+          "Voor vragen over privacy kun je ons bellen of een WhatsApp-bericht sturen via {phone}."
+        ]
+      },
+      {
+        "title": "Een offerte aanvragen",
+        "paragraphs": [
+          "Het offerteformulier op deze website werkt volledig in je browser. De gegevens die je invult worden niet naar ons verstuurd en niet door ons opgeslagen; ze worden alleen gebruikt om een WhatsApp-bericht voor je klaar te zetten.",
+          "Wij ontvangen je gegevens pas wanneer je dat bericht zelf via WhatsApp verstuurt. Het gaat om de gegevens die je zelf deelt, zoals je naam, telefoonnummer, ophaal- en afleveradres en een omschrijving van wat er vervoerd moet worden.",
+          "WhatsApp is een dienst van WhatsApp Ireland Ltd. (Meta). Op het gebruik van WhatsApp is het eigen privacybeleid van WhatsApp van toepassing."
+        ]
+      },
+      {
+        "title": "Waarvoor wij je gegevens gebruiken",
+        "paragraphs": [
+          "Wij gebruiken je gegevens om je aanvraag te beantwoorden, een offerte op te stellen en, als je ons de opdracht geeft, het transport uit te voeren. De grondslag is het nemen van maatregelen op jouw verzoek vóór het sluiten van een overeenkomst en het uitvoeren van die overeenkomst (artikel 6 lid 1 sub b AVG).",
+          "Als een opdracht tot een factuur leidt, bewaren wij de bijbehorende administratie zeven jaar, zoals de Nederlandse belastingwet voorschrijft (artikel 6 lid 1 sub c AVG)."
+        ]
+      },
+      {
+        "title": "Hoe lang wij je gegevens bewaren",
+        "paragraphs": [
+          "Wij bewaren je gegevens niet langer dan nodig is voor de doelen hierboven. Gegevens die wij voor de belastingdienst moeten bewaren, bewaren wij zeven jaar."
+        ]
+      },
+      {
+        "title": "Cookies en websitebezoek",
+        "paragraphs": [
+          "Deze website gebruikt geen cookies, analyse- of trackingtools, en lettertypen worden vanaf onze eigen website geladen. De taalinstelling van je browser wordt alleen gebruikt om de site in de juiste taal te tonen.",
+          "Zoals bij elke website kan onze hostingprovider technische gegevens, zoals IP-adressen in serverlogs, verwerken om de site te leveren en te beveiligen."
+        ]
+      },
+      {
+        "title": "Delen van gegevens",
+        "paragraphs": [
+          "Wij verkopen je persoonsgegevens niet. Wij delen ze alleen als dat nodig is om je opdracht uit te voeren of als wij daartoe wettelijk verplicht zijn."
+        ]
+      },
+      {
+        "title": "Jouw rechten",
+        "paragraphs": [
+          "Je hebt het recht om je persoonsgegevens in te zien, te laten corrigeren of verwijderen, de verwerking te laten beperken of er bezwaar tegen te maken, en het recht op gegevensoverdraagbaarheid. Neem contact met ons op om deze rechten uit te oefenen.",
+          "Ben je niet tevreden over hoe wij met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens."
+        ]
+      }
+    ],
+    "back": "Terug naar home"
   }
 }

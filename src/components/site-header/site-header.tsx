@@ -5,7 +5,7 @@ import { LanguageDropdown } from "@/components/language-switcher/language-dropdo
 import { LanguageList } from "@/components/language-switcher/language-list";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { primaryNav, quoteHref } from "@/config/navigation";
+import { homeAnchor, primaryNav, quoteHref } from "@/config/navigation";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { MobileMenu } from "./mobile-menu";
 
@@ -33,7 +33,7 @@ export async function SiteHeader() {
               {primaryNav.map(({ key, href }) => (
                 <li key={key}>
                   <a
-                    href={href}
+                    href={homeAnchor(locale, href)}
                     className="lane-underline text-nav text-fg-muted transition-colors duration-(--duration-base) hover:text-fg"
                   >
                     {t.nav[key]}
@@ -48,7 +48,7 @@ export async function SiteHeader() {
               <LanguageDropdown locale={locale} label={t.languageLabel} names={t.languages} />
             </div>
 
-            <ButtonLink href={quoteHref} variant="inverse" arrow className="hidden sm:inline-flex">
+            <ButtonLink href={homeAnchor(locale, quoteHref)} variant="inverse" arrow className="hidden sm:inline-flex">
               {t.cta}
             </ButtonLink>
 
@@ -58,7 +58,7 @@ export async function SiteHeader() {
                   <ol className="border-t border-line-inverse">
                     {primaryNav.map(({ key, href }, index) => (
                       <li key={key} className="border-b border-line-inverse">
-                        <a href={href} className="group flex min-h-16 items-center gap-5 py-4">
+                        <a href={homeAnchor(locale, href)} className="group flex min-h-16 items-center gap-5 py-4">
                           <span aria-hidden="true" className="w-6 text-eyebrow tracking-[0.15em] text-fg-accent-inverse">
                             {String(index + 1).padStart(2, "0")}
                           </span>
@@ -77,7 +77,7 @@ export async function SiteHeader() {
                   <LanguageList locale={locale} label={t.languageLabel} names={t.languages} />
                 </div>
 
-                <ButtonLink href={quoteHref} size="lg" arrow className="mt-auto w-full sm:hidden">
+                <ButtonLink href={homeAnchor(locale, quoteHref)} size="lg" arrow className="mt-auto w-full sm:hidden">
                   {t.cta}
                 </ButtonLink>
               </Container>

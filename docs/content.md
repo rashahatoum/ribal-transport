@@ -9,7 +9,7 @@ From the client's card. **Verify all of it before production.**
 |---|---|---|
 | Company | Ribal Transport | APPROVED |
 | WhatsApp | +31 6 85 00 64 33 (`https://wa.me/31685006433`) | APPROVED (the form temporarily targets a test number, D-038) |
-| KvK | 42051632 | To verify |
+| KvK | 42051632 | APPROVED (owner, D-053) |
 | Coverage | Within the Netherlands and internationally; private and business customers | APPROVED (owner's About text, 2026-12-09); exact countries/regions not specified |
 | Response time | Aims to reply within 15–30 minutes | Hours/conditions to confirm before public promise |
 | Values | Reliable, punctual, safe, flexible, tailored, professional | APPROVED (no supporting statistics) |

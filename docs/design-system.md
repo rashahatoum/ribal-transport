@@ -162,6 +162,9 @@ Desktop: two equal columns, intro left (heading: slogan with the second half in 
 ### How it works and StepTimeline (D-043, APPROVED)
 Same section intro pattern. `StepTimeline` (shared, `components/ui`): an ordered list; each step has the 56px icon badge (`inverse-raised` fill, gold hairline ring, gold icon), a gold `01`–`04` eyebrow (decorative), `heading-sm` title and `body-sm` muted text. A 2px dashed gold line (55% opacity) joins the badges: vertical on the left on phones and tablets, horizontal through the badge centers from `lg` (one column per step). `btn-lg` CTA to `#quote` below.
 
+### Footer (D-055, PROPOSED)
+On the olive page with a faint `inverse-raised` tint and the dashed gold road line on top. CTA band (heading-lg, gold primary + outline WhatsApp button), then four columns (1 → 2 → 4) with gold eyebrow headings and muted links, then the bottom bar. Privacy page: one `scheme-light` article card (max-w-3xl).
+
 ### Form fields
 `field` for inputs, selects and textareas: 48px minimum height, warm-white fill, `line-input` border, hover darkens, focus = dark-gold border plus a soft gold ring. `aria-invalid="true"` turns the border to `error`. Labels use `text-label`; hints and errors use `text-body-sm` (`text-error` for errors), linked with `aria-describedby`. Never rely on color alone: errors always have text.
 

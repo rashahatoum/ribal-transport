@@ -273,5 +273,80 @@
       "alt": "Black Mercedes-Benz Sprinter van with the Ribal Transport logo",
       "replay": "Play the drive-in animation of the black Ribal Transport van"
     }
+  },
+  "footer": {
+    "cta": {
+      "title": "Ready to have something moved?",
+      "text": "Request a quote in a few steps, or send us a WhatsApp message directly.",
+      "whatsapp": "WhatsApp us"
+    },
+    "sloganLead": "Your transport.",
+    "sloganAccent": "Our responsibility.",
+    "coverage": "Transport within the Netherlands and internationally.",
+    "siteTitle": "Site",
+    "servicesTitle": "Services",
+    "contactTitle": "Contact",
+    "whatsappLabel": "WhatsApp",
+    "phoneLabel": "Phone",
+    "privacy": "Privacy"
+  },
+  "privacy": {
+    "metaTitle": "Privacy statement",
+    "metaDescription": "How Ribal Transport handles personal data when you request a quote via this website and WhatsApp.",
+    "eyebrow": "Privacy",
+    "title": "Privacy statement",
+    "updated": "Last updated: 9 December 2026",
+    "intro": "Ribal Transport respects your privacy. This statement explains which personal data we process when you use this website or contact us, why we do so and what your rights are.",
+    "sections": [
+      {
+        "title": "Who we are",
+        "paragraphs": [
+          "Ribal Transport, registered with the Netherlands Chamber of Commerce (KvK) under number {kvk}, is responsible for the processing of personal data described in this statement.",
+          "For questions about privacy you can contact us by phone or WhatsApp on {phone}."
+        ]
+      },
+      {
+        "title": "Requesting a quote",
+        "paragraphs": [
+          "The quote form on this website runs entirely in your browser. The details you enter are not sent to us or stored by us; they are only used to prepare a WhatsApp message for you.",
+          "We only receive your details when you send that message yourself via WhatsApp. These are the details you choose to share, such as your name, phone number, pickup and delivery addresses and a description of what needs moving.",
+          "WhatsApp is a service of WhatsApp Ireland Ltd. (Meta). Its own privacy policy applies to the use of WhatsApp."
+        ]
+      },
+      {
+        "title": "Why we use your data",
+        "paragraphs": [
+          "We use your details to answer your request, prepare a quote and, if you give us the assignment, to carry out the transport. The legal basis is taking steps at your request before entering into a contract and performing that contract (Article 6(1)(b) GDPR).",
+          "If an assignment leads to an invoice, we keep the related records for seven years, as required by Dutch tax law (Article 6(1)(c) GDPR)."
+        ]
+      },
+      {
+        "title": "How long we keep your data",
+        "paragraphs": [
+          "We do not keep your details longer than necessary for the purposes above. Records we must keep for tax purposes are kept for seven years."
+        ]
+      },
+      {
+        "title": "Cookies and website visits",
+        "paragraphs": [
+          "This website does not use cookies, analytics or tracking tools, and fonts are served from our own website. Your browser's language setting is only used to show the site in the right language.",
+          "Like any website, our hosting provider may process technical data such as IP addresses in server logs to deliver the site and keep it secure."
+        ]
+      },
+      {
+        "title": "Sharing your data",
+        "paragraphs": [
+          "We do not sell your personal data. We only share it when this is necessary to carry out your assignment or when we are legally required to do so."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "paragraphs": [
+          "You have the right to access, correct or delete your personal data, to restrict or object to its processing and to data portability. Contact us to exercise these rights.",
+          "If you are not satisfied with how we handle your data, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."
+        ]
+      }
+    ],
+    "back": "Back to home"
   }
 }

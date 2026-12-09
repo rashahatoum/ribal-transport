@@ -24,6 +24,7 @@ src/
     brand/                      Logo (light/dark tone); VanCard (van-shaped card + CSS module: cab, wheels, bob)
     language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer)
     site-header/                Navbar composition (server) + MobileMenu (client)
+    site-footer/                Footer: CTA band, link columns, contact, KvK, privacy, language (server)
     vehicle-drive-in/           VehicleDriveIn (server) + DriveInButton (client) + CSS module with the keyframes
     quote-form/                 QuoteForm (client): steps, validation display, review, WhatsApp handoff
     hero/                       Hero section composition (server)

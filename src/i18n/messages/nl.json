@@ -232,6 +232,48 @@
       }
     }
   },
+  "faq": {
+    "eyebrow": "Veelgestelde vragen",
+    "title": "Goed om te weten",
+    "lead": "Staat je vraag er niet bij? Stel hem gerust in je aanvraag of in de WhatsApp-chat.",
+    "region": "Veelgestelde vragen",
+    "prev": "Vorige vraag",
+    "next": "Volgende vraag",
+    "items": [
+      {
+        "q": "Hoe vraag ik een offerte aan?",
+        "a": "Vul het formulier op deze pagina in: je gegevens, de route en wat er vervoerd moet worden. Daarna opent WhatsApp met je aanvraag klaar om te versturen."
+      },
+      {
+        "q": "Wat kost een transport?",
+        "a": "Dat hangt af van de route, het type lading, de afmetingen en het gewicht. Daarom ontvang je altijd een persoonlijke offerte via WhatsApp."
+      },
+      {
+        "q": "Wat als ik de afmetingen of het gewicht niet precies weet?",
+        "a": "Geen probleem. Vink 'Weet ik niet zeker' aan, dan vragen we het in WhatsApp na. Foto's van de spullen helpen ook."
+      },
+      {
+        "q": "Moet ik foto's meesturen?",
+        "a": "Het is niet verplicht, maar met foto's kunnen we een nauwkeurigere offerte maken. Je stuurt ze in dezelfde WhatsApp-chat."
+      },
+      {
+        "q": "Wordt mijn aanvraag automatisch verstuurd?",
+        "a": "Nee. WhatsApp opent met een klaargezet bericht en jij verstuurt het zelf. Deze website slaat je gegevens niet op."
+      },
+      {
+        "q": "Vervoeren jullie ook losse meubelstukken?",
+        "a": "Ja. Van één bank of kast tot een complete verhuizing."
+      },
+      {
+        "q": "Werken jullie ook voor bedrijven?",
+        "a": "Ja. We rijden voor particulieren en bedrijven, voor eenmalige leveringen of regelmatig transport."
+      },
+      {
+        "q": "Wanneer staat mijn transport vast?",
+        "a": "Pas als je akkoord gaat met de offerte en we samen een datum en tijd hebben afgesproken."
+      }
+    ]
+  },
   "vehicleDriveIn": {
     "hint": "Tik op de bus en zie hem binnenrijden",
     "transit": {

@@ -1,4 +1,5 @@
 import { AboutSection } from "@/components/about-section/about-section";
+import { FaqSection } from "@/components/faq-section/faq-section";
 import { Hero } from "@/components/hero/hero";
 import { HowItWorksSection } from "@/components/how-it-works-section/how-it-works-section";
 import { QuoteSection } from "@/components/quote-section/quote-section";
@@ -14,6 +15,7 @@ export default function Home() {
       <HowItWorksSection />
       <WhyUsSection />
       <AboutSection />
+      <FaqSection />
     </main>
   );
 }

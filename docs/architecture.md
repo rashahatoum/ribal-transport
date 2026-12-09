@@ -19,8 +19,9 @@ src/
     how-it-works-section/       HowItWorksSection (#how-it-works): intro, four-step timeline, CTA
     why-us-section/             WhyUsSection: card slogan, six brand values (IconCard plain)
     about-section/              AboutSection (#about): approach, commitments (CheckList), fleet panel
+    faq-section/                FaqSection (#faq, server) + FaqSlider (client: scroll-snap track, buttons, counter, wheel roll)
     ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress, IconCard, StepTimeline, CheckList
-    brand/                      Logo (light/dark tone)
+    brand/                      Logo (light/dark tone); VanCard (van-shaped card + CSS module: cab, wheels, bob)
     language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer)
     site-header/                Navbar composition (server) + MobileMenu (client)
     vehicle-drive-in/           VehicleDriveIn (server) + DriveInButton (client) + CSS module with the keyframes

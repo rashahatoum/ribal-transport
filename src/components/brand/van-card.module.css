@@ -1,0 +1,38 @@
+/*
+ * Van-shaped card (FAQ slider). Shapes and motion only; colours come from
+ * Tailwind token classes in van-card.tsx. Animates `transform` only.
+ *   --roll       wheel rotation, set by the slider from its scroll position
+ *   --bob-delay  per-card offset so the vans do not bob in sync
+ */
+
+/* Cab with a sloped windscreen towards the front (right). */
+.cab {
+  clip-path: polygon(0 0, 46% 0, 100% 52%, 100% 100%, 0 100%);
+}
+
+.window {
+  clip-path: polygon(0 0, 58% 0, 100% 72%, 100% 100%, 0 100%);
+}
+
+.wheel {
+  transform: rotate(var(--roll, 0deg));
+  will-change: transform;
+}
+
+/* Gentle idle suspension: the body floats a few pixels above the wheels. */
+@media (prefers-reduced-motion: no-preference) {
+  .body {
+    animation: bob 3.2s ease-in-out infinite;
+    animation-delay: var(--bob-delay, 0s);
+  }
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}

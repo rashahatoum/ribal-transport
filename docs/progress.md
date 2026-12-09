@@ -7,6 +7,23 @@ Latest checkpoint first. Each entry: what was done, files, validation, open item
 
 ---
 
+## 2026-12-09 — FAQ slider with van-shaped cards
+Branch `feat/faq-section`, stacked on `feat/about-section` (`7e6a96c`).
+
+**Owner request:** the FAQ as a slider with van-shaped cards that move gently (D-046).
+
+**Done**
+- `components/brand/van-card.tsx` + `van-card.module.css`; `components/faq-section/{faq-section,faq-slider}.tsx` after About; messages `faq.*` (EN + draft NL), eight questions (D-047, PROPOSED). No dependencies.
+
+**Validation (executed, production build, headless Chrome, `/nl`)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed.
+- 1440 / 768 / 390: no horizontal overflow, no exceptions; all cards equal height; Next/Previous move one card (408px desktop, 320px phone) and update the counter; wheels' `--roll` follows the scroll distance; buttons disabled at the ends; bob animation active. First run showed "06 / 08" at the end on desktop (three cards visible); fixed to "08 / 08", and Previous from the end steps back correctly.
+- Not tested: real touch devices, Safari/Firefox, screen readers.
+
+**Next recommended action:** owner review of About and FAQ; answers for the open FAQ topics (D-047); then merge, final CTA and footer (KvK after verification).
+
+---
+
 ## 2026-12-09 — About & fleet section
 Branch `feat/about-section` from `main` (`68a4e4c`, after merging `feat/why-choose-us` with owner approval).
 

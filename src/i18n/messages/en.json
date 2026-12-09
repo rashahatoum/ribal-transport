@@ -232,6 +232,48 @@
       }
     }
   },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Good to know",
+    "lead": "Is your question not listed? Ask it in your request or in the WhatsApp chat.",
+    "region": "Frequently asked questions",
+    "prev": "Previous question",
+    "next": "Next question",
+    "items": [
+      {
+        "q": "How do I request a quote?",
+        "a": "Fill in the form on this page: your details, the route and what needs moving. WhatsApp then opens with your request ready to send."
+      },
+      {
+        "q": "What does transport cost?",
+        "a": "That depends on the route, the type of load, its dimensions and weight. That is why you always receive a personal quote via WhatsApp."
+      },
+      {
+        "q": "What if I do not know the exact dimensions or weight?",
+        "a": "No problem. Tick \"Not sure\" and we will ask about it in WhatsApp. Photos of the items help as well."
+      },
+      {
+        "q": "Should I send photos?",
+        "a": "It is not required, but photos help us prepare an accurate quote. You can send them in the same WhatsApp chat."
+      },
+      {
+        "q": "Is my request sent automatically?",
+        "a": "No. WhatsApp opens with a prepared message and you send it yourself. This website does not store your details."
+      },
+      {
+        "q": "Do you also move single pieces of furniture?",
+        "a": "Yes. From one sofa or cabinet to a complete move."
+      },
+      {
+        "q": "Do you work for businesses?",
+        "a": "Yes. We drive for private and business customers, for one-off deliveries or regular transport."
+      },
+      {
+        "q": "When is my transport confirmed?",
+        "a": "Only once you accept the quote and we have agreed on a date and time together."
+      }
+    ]
+  },
   "vehicleDriveIn": {
     "hint": "Tap the van to see it drive in",
     "transit": {

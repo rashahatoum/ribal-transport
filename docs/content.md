@@ -35,7 +35,8 @@ APPROVED (D-002).
 | Hero (eyebrow, title, lead), quote section intro, quote form (labels, hints, errors, goods types, WhatsApp message template), van alt/replay labels | PROPOSED | Draft translation, needs native review |
 | Services section (eyebrow, title, lead, one line per service, closing line); "How it works" (intro, four steps) | APPROVED (owner) |
 | "Why choose us" (slogan from the card, lead, one line per value) | APPROVED (owner) |
-| About & fleet (heading, two paragraphs, four commitments, fleet captions) | PROPOSED | Draft translation, needs native review |
+| About & fleet (heading, two paragraphs, four commitments, fleet captions) | PROPOSED |
+| FAQ (intro, eight questions and answers, slider labels) | PROPOSED | Draft translation, needs native review |
 | Other section copy, SEO metadata | Not written | Not written |
 
 Dutch translations other than the approved service names are drafts. Do not describe the Dutch version as complete until reviewed.

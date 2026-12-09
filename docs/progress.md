@@ -3,7 +3,7 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). Unpushed stack: `feat/about-section` → `feat/faq-section`. Next: owner review, merge, then final CTA and footer. Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). About and FAQ merged (owner-approved). All landing sections up to the FAQ are built. Next: footer (plan in the 2026-12-09 footer entry once approved), then the privacy page and launch checks. Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
 
 ---
 
@@ -22,7 +22,9 @@ On `feat/faq-section`.
 
 **Follow-up:** the owner noticed the FAQ vans seemed to drive backwards; they now face left with anticlockwise wheels (D-051). Re-checked at 1440 and 390 (roll negative after Next, end counter "08 / 08", no overflow, no exceptions).
 
-**Open items:** nav label "Over ons & wagenpark" now points to a section without a fleet block (rename to "Over ons"?); FAQ open topics (D-047); KvK and van models to confirm.
+**Follow-up (owner, D-052):** nav label renamed to "Over ons / About us"; FAQ question about transport outside the Netherlands added (9 questions, counter "09 / 09" re-checked at 1440 and 390). Typecheck, lint, build passed.
+
+**Open items:** FAQ open topics (D-047: response time, carrying help, assembly, insurance, payment, cancellation); KvK and van models to confirm.
 
 ---
 

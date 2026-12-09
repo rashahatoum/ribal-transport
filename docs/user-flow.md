@@ -16,7 +16,7 @@ PROPOSED (D-004), open to refinement. Section anchors are used by the navbar.
 | 03 | Services | `#services` | Five confirmed services as icon cards + CTA to `#quote` (D-041, D-042) | Yes |
 | 04 | How it works | `#how-it-works` | Four steps: request → send via WhatsApp (with photos) → personal quote → confirm date and transport (D-043). No implied instant pricing. | Yes |
 | 05 | Why choose us | — | Reliability, safe handling, flexibility, punctuality, personal service. No invented certifications, insurance, stats, ratings or years. Card slogan + six values (D-044). | Yes |
-| 06 | About & fleet | `#about` | Owner's photo + owner's About text (D-048) | Yes |
+| 06 | About us | `#about` | Owner's photo + owner's About text (D-048) | Yes |
 | 07 | FAQ | `#faq` | Answers backed by confirmed company information only; slider of van-shaped cards (D-046, D-047) | Yes |
 | 08 | Final CTA | — | Invitation to request a quote / contact | No |
 | 09 | Footer | — | Branding, contact, links, KvK, privacy, legal | No |

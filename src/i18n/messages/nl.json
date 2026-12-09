@@ -9,7 +9,7 @@
     "nav": {
       "services": "Diensten",
       "howItWorks": "Zo werkt het",
-      "about": "Over ons & wagenpark",
+      "about": "Over ons",
       "faq": "Veelgestelde vragen"
     },
     "cta": "Offerte aanvragen",
@@ -252,6 +252,10 @@
       {
         "q": "Werken jullie ook voor bedrijven?",
         "a": "Ja. We rijden voor particulieren en bedrijven, voor eenmalige leveringen of regelmatig transport."
+      },
+      {
+        "q": "Rijden jullie ook buiten Nederland?",
+        "a": "Ja. We vervoeren binnen Nederland en internationaal. Vul beide adressen in je aanvraag in, dan ontvang je een persoonlijke offerte."
       },
       {
         "q": "Wanneer staat mijn transport vast?",

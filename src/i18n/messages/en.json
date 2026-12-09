@@ -9,7 +9,7 @@
     "nav": {
       "services": "Services",
       "howItWorks": "How it works",
-      "about": "About & fleet",
+      "about": "About us",
       "faq": "FAQ"
     },
     "cta": "Request a quote",
@@ -252,6 +252,10 @@
       {
         "q": "Do you work for businesses?",
         "a": "Yes. We drive for private and business customers, for one-off deliveries or regular transport."
+      },
+      {
+        "q": "Do you also transport outside the Netherlands?",
+        "a": "Yes. We transport within the Netherlands and internationally. Mention both addresses in your request and you will receive a personal quote."
       },
       {
         "q": "When is my transport confirmed?",

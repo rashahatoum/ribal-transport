@@ -29,7 +29,7 @@
   "quoteSection": {
     "eyebrow": "Jouw offerte",
     "title": "Vertel ons wat er vervoerd moet worden",
-    "lead": "Laat je gegevens, de route en de lading achter. Je controleert alles, stuurt het zelf via WhatsApp naar ons en wij reageren met een persoonlijke offerte."
+    "lead": "Laat je gegevens, de route en de lading achter. Daarna opent WhatsApp met je aanvraag klaar om te versturen, en wij reageren met een persoonlijke offerte."
   },
   "quoteForm": {
     "title": "Offerte aanvragen",
@@ -38,14 +38,12 @@
     "steps": {
       "contact": "Gegevens",
       "route": "Route",
-      "shipment": "Lading",
-      "review": "Controle"
+      "shipment": "Lading"
     },
     "headings": {
       "contact": "Jouw gegevens",
       "route": "Van waar naar waar?",
-      "shipment": "Wat moet er vervoerd worden?",
-      "review": "Controleer je aanvraag"
+      "shipment": "Wat moet er vervoerd worden?"
     },
     "name": {
       "label": "Naam"
@@ -91,17 +89,11 @@
     },
     "unsure": "Weet ik niet zeker",
     "unsureHint": "We hebben dit nodig voor de prijs; weet je het niet zeker, dan vragen we het in WhatsApp.",
-    "review": {
-      "intro": "WhatsApp opent met dit bericht. Je verstuurt het zelf; er wordt niets automatisch verstuurd.",
-      "edit": "Wijzigen",
-      "send": "WhatsApp openen",
+    "handoff": {
+      "send": "Versturen via WhatsApp",
       "openedTitle": "WhatsApp zou nu open moeten zijn",
-      "openedBody": "Verstuur het bericht daar om je aanvraag af te ronden. We reageren in WhatsApp met een persoonlijke offerte.",
-      "reopen": "WhatsApp opnieuw openen",
-      "fallback": "Opende WhatsApp niet? Kopieer het bericht en stuur het naar {phone}.",
-      "copy": "Bericht kopiëren",
-      "copied": "Bericht gekopieerd",
-      "messageLabel": "Je bericht"
+      "openedBody": "Verstuur daar het klaargezette bericht om je aanvraag af te ronden. We reageren in WhatsApp met een persoonlijke offerte.",
+      "reopen": "WhatsApp opnieuw openen"
     },
     "errors": {
       "summary": "Controleer de gemarkeerde velden.",
@@ -114,7 +106,7 @@
     },
     "back": "Terug",
     "next": "Volgende",
-    "note": "Je controleert alles voordat WhatsApp opent. Er wordt niets automatisch verstuurd.",
+    "note": "WhatsApp opent met je aanvraag klaar om te versturen. Er wordt niets automatisch verstuurd.",
     "message": {
       "title": "Offerteaanvraag – Ribal Transport",
       "name": "Naam",

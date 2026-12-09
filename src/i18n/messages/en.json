@@ -29,7 +29,7 @@
   "quoteSection": {
     "eyebrow": "Your quote",
     "title": "Tell us what needs moving",
-    "lead": "Leave your details, the route and what needs moving. You check everything, send it to us yourself via WhatsApp, and we reply with a personal quote."
+    "lead": "Leave your details, the route and what needs moving. WhatsApp then opens with your request ready to send, and we reply with a personal quote."
   },
   "quoteForm": {
     "title": "Request a quote",
@@ -38,14 +38,12 @@
     "steps": {
       "contact": "Details",
       "route": "Route",
-      "shipment": "Shipment",
-      "review": "Review"
+      "shipment": "Shipment"
     },
     "headings": {
       "contact": "Your details",
       "route": "Where to and from?",
-      "shipment": "What needs moving?",
-      "review": "Check your request"
+      "shipment": "What needs moving?"
     },
     "name": {
       "label": "Name"
@@ -91,17 +89,11 @@
     },
     "unsure": "Not sure",
     "unsureHint": "We need these to price the job; if you are not sure, we will ask in WhatsApp.",
-    "review": {
-      "intro": "WhatsApp opens with this message. You send it yourself; nothing is sent automatically.",
-      "edit": "Edit",
-      "send": "Open WhatsApp",
+    "handoff": {
+      "send": "Send via WhatsApp",
       "openedTitle": "WhatsApp should now be open",
-      "openedBody": "Send the message there to complete your request. We reply in WhatsApp with a personal quote.",
-      "reopen": "Open WhatsApp again",
-      "fallback": "WhatsApp did not open? Copy the message and send it to {phone}.",
-      "copy": "Copy message",
-      "copied": "Message copied",
-      "messageLabel": "Your message"
+      "openedBody": "Send the prepared message there to complete your request. We reply in WhatsApp with a personal quote.",
+      "reopen": "Open WhatsApp again"
     },
     "errors": {
       "summary": "Please check the highlighted fields.",
@@ -114,7 +106,7 @@
     },
     "back": "Back",
     "next": "Next",
-    "note": "You review everything before WhatsApp opens. Nothing is sent automatically.",
+    "note": "WhatsApp opens with your request ready to send. Nothing is sent automatically.",
     "message": {
       "title": "Quote request – Ribal Transport",
       "name": "Name",

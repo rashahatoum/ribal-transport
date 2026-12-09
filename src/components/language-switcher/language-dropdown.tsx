@@ -5,7 +5,7 @@ import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check";
 import { GlobeSimpleIcon } from "@phosphor-icons/react/dist/csr/GlobeSimple";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
-import { locales, type Locale } from "@/i18n/config";
+import { localeCodes, locales, type Locale } from "@/i18n/config";
 import { cx } from "@/lib/cx";
 
 type LanguageDropdownProps = {
@@ -63,12 +63,12 @@ export function LanguageDropdown({ locale, label, names, align = "end" }: Langua
         type="button"
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={`${label}: ${names[locale]}`}
+        aria-label={`${label}: ${localeCodes[locale]} (${names[locale]})`}
         onClick={() => setOpen((value) => !value)}
         className="group flex h-10 items-center gap-1.5 rounded-control px-2.5 text-fg-muted transition-colors duration-(--duration-base) hover:bg-fg/6 hover:text-fg aria-expanded:bg-fg/8 aria-expanded:text-fg"
       >
         <GlobeSimpleIcon aria-hidden="true" className="size-[1.125rem]" />
-        <span className="text-eyebrow tracking-[0.14em]">{locale.toUpperCase()}</span>
+        <span className="text-eyebrow tracking-[0.14em]">{localeCodes[locale]}</span>
         <CaretDownIcon
           aria-hidden="true"
           weight="bold"
@@ -80,7 +80,7 @@ export function LanguageDropdown({ locale, label, names, align = "end" }: Langua
         id={panelId}
         data-open={open}
         className={cx(
-          "invisible absolute top-[calc(100%+0.625rem)] z-10 min-w-48 translate-y-1 rounded-control bg-surface p-1.5 opacity-0 shadow-lg ring-1 ring-line transition-[opacity,transform,visibility] duration-(--duration-base) ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100",
+          "invisible absolute top-[calc(100%+0.625rem)] z-10 min-w-36translate-y-1 rounded-control bg-surface p-1.5 opacity-0 shadow-lg ring-1 ring-line transition-[opacity,transform,visibility] duration-(--duration-base) ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100",
           align === "end" ? "right-0 origin-top-right" : "left-0 origin-top-left",
         )}
       >
@@ -105,7 +105,10 @@ export function LanguageDropdown({ locale, label, names, align = "end" }: Langua
                       : "text-fg-muted hover:bg-fg/6 hover:text-fg",
                   )}
                 >
-                  {names[code]}
+                  <span>
+                    <span className="tracking-[0.08em]">{localeCodes[code]}</span>
+                    <span className="sr-only"> ({names[code]})</span>
+                  </span>
                   {isCurrent && <CheckIcon aria-hidden="true" weight="bold" className="size-4 text-fg-accent" />}
                 </Link>
               </li>

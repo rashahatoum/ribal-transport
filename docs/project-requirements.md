@@ -23,7 +23,7 @@ A simple, premium, fast, mobile-first transport company landing page for the Net
 | Business Transport | Zakelijk transport |
 
 ## 4. Quote experience (approved direction)
-Use a multi-step form with a visible progress indicator, back navigation and preserved entered values. Required business information: pickup address (Van), delivery address (Naar), goods type (Type goederen), dimensions (Afmetingen), approximate weight (Gewicht), customer name (Naam), telephone number (Telefoonnummer). Decided 2026-12-09 (D-032–D-035): steps Details → Route → Shipment → Review; dimensions and weight required with a "Not sure" option; no size cards; manual addresses for now.
+Use a multi-step form with a visible progress indicator, back navigation and preserved entered values. Required business information: pickup address (Van), delivery address (Naar), goods type (Type goederen), dimensions (Afmetingen), approximate weight (Gewicht), customer name (Naam), telephone number (Telefoonnummer). Decided 2026-12-09 (D-033–D-035, D-039): steps Details → Route → Shipment, then WhatsApp opens directly (no review step; the customer checks the message in WhatsApp); dimensions and weight required with a "Not sure" option; no size cards; manual addresses for now.
 
 Photos are optional and sent manually inside WhatsApp, not uploaded through the website. Include a localized reminder in the prefilled WhatsApp message to attach photos if available. No photo storage or upload backend is required.
 
@@ -31,7 +31,7 @@ Open WhatsApp with a URL-encoded, structured message containing the entered deta
 
 Google Maps address selection and automatic road-distance calculation are requested. Proposed implementation: Places API (New) for autocomplete and Routes API for driving distance, with protected server-side credentials for server requests, restricted browser keys if needed, billing/quota controls and manual address fallback. Map display, driving-time display, provider configuration, international routing and data-use terms remain to be decided. Never fabricate distance on failure. Review GDPR and Google Maps terms before launch.
 
-Stages and field rules: see [decision-log.md](decision-log.md) D-032–D-036. Size cards were declined (D-034).
+Stages and field rules: see [decision-log.md](decision-log.md) D-033–D-036, D-039. Size cards were declined (D-034).
 
 ## 5. Approved visual direction
 - Full freedom to redesign identity granted by client.

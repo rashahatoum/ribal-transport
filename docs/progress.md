@@ -3,7 +3,29 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` has the design system, navbar, vehicle drive-in and hero. Unpushed stack: `feat/hero-refinements` (ledger navbar, larger hero van, separate quote section) → `feat/quote-form` (working multi-step quote form with WhatsApp handoff). Next: owner review, push and merge both. Other sections and Maps are not built.
+`main` has the design system, navbar, vehicle drive-in and hero. Unpushed stack: `feat/hero-refinements` (ledger navbar, larger hero van, separate quote section) → `feat/quote-form` (multi-step quote form) → `feat/form-and-nav-tweaks` (3 steps, direct WhatsApp, NL/ENG codes). Next: owner tests with the test number, then push and merge the stack. Other sections and Maps are not built. **Before launch:** restore the business WhatsApp number (D-038).
+
+---
+
+## 2026-12-09 — Form without review step, test number, short language codes
+Branch `feat/form-and-nav-tweaks`, stacked on `feat/quote-form` (`91cdb43`).
+
+**Owner requests:** (1) the form was not steady next to the section intro; (2) no review of the message in the form, go straight to WhatsApp, using test number +31 6 11 95 47 09; (3) language switcher shows NL / ENG instead of full names.
+
+**Done**
+- Review step removed (D-039): 3 steps; the last button "Send via WhatsApp" validates and opens WhatsApp (`window.open`), then a status panel with a reopen link replaces the note. Copy box, Edit links and `ReviewStep` removed; `quoteForm.review` → `quoteForm.handoff`; `quoteSection.lead` and `note` reworded (EN + NL).
+- `config/contact.ts`: test number (D-038, comment says to restore before launch).
+- Quote section (D-040): intro no longer sticky, intro and card top-aligned; `grid-cols-1` on mobile fixes content that was wider than the phone screen (it was clipped, so the earlier overflow check missed it). A fixed card height across steps was tried and dropped (≈400px empty gap in short steps).
+- `localeCodes` in `i18n/config.ts`; dropdown trigger, dropdown items and mobile list show NL / ENG; the full name stays for screen readers (D-037).
+
+**Validation (executed, production build, headless Chrome, `/nl`, 390 and 1440px)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed.
+- Empty step 1 → 2 errors, focus on Naam; step changes focus the heading; empty step 3 → 5 invalid fields and WhatsApp not opened; valid step 3 → one `window.open` call to `wa.me/31611954709` with the correct decoded message; status shown; reopen link has the same URL; Back keeps values.
+- Card top stays at the same position on every step (124px at 1440, 346px at 390); no element wider than the viewport; no exceptions.
+- Language: trigger "NL", accessible name "Taal: NL (Nederlands)", items "ENG" / "NL".
+- Not tested: real WhatsApp on a phone (owner to test with the test number), Safari/Firefox.
+
+**Next recommended action:** owner tests the form on a phone; then push and merge the three stacked branches; then the next sections.
 
 ---
 

@@ -5,7 +5,7 @@
  * sends personal data; the customer sends the message from WhatsApp.
  */
 
-export const quoteSteps = ["contact", "route", "shipment", "review"] as const;
+export const quoteSteps = ["contact", "route", "shipment"] as const;
 export type QuoteStep = (typeof quoteSteps)[number];
 
 export const goodsTypes = ["furniture", "moving", "boxes", "appliances", "business", "other"] as const;
@@ -93,8 +93,6 @@ export function validateStep(step: QuoteStep, data: QuoteRequest): QuoteErrors {
       }
       break;
     }
-    case "review":
-      break;
   }
   return errors;
 }
@@ -120,7 +118,7 @@ export type QuoteMessageLabels = {
 
 const clean = (value: string) => value.trim().replace(/\s+/g, " ");
 
-/** Human-readable dimensions/weight, shared by the review step and the message. */
+/** Human-readable dimensions/weight for the message. */
 export function formatDimensions(data: QuoteRequest, notSure: string): string {
   if (data.dimensionsUnsure) return notSure;
   return `${[data.length, data.width, data.height].map(clean).join(" × ")} cm`;

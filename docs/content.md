@@ -8,7 +8,7 @@ From the client's card. **Verify all of it before production.**
 | Item | Value | Status |
 |---|---|---|
 | Company | Ribal Transport | APPROVED |
-| WhatsApp | +31 6 85 00 64 33 (`https://wa.me/31685006433`) | APPROVED |
+| WhatsApp | +31 6 85 00 64 33 (`https://wa.me/31685006433`) | APPROVED (the form temporarily targets a test number, D-038) |
 | KvK | 42051632 | To verify |
 | Coverage | National and international; private and business customers | Exact coverage to confirm |
 | Response time | Aims to reply within 15–30 minutes | Hours/conditions to confirm before public promise |

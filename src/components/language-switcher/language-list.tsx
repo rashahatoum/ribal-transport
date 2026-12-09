@@ -1,6 +1,6 @@
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import Link from "next/link";
-import { locales, type Locale } from "@/i18n/config";
+import { localeCodes, locales, type Locale } from "@/i18n/config";
 import { cx } from "@/lib/cx";
 
 type LanguageListProps = {
@@ -33,7 +33,10 @@ export function LanguageList({ locale, label, names }: LanguageListProps) {
                   isCurrent ? "text-fg-inverse" : "text-fg-inverse-muted hover:text-fg-inverse",
                 )}
               >
-                {names[code]}
+                <span>
+                  <span className="tracking-[0.08em]">{localeCodes[code]}</span>
+                  <span className="sr-only"> ({names[code]})</span>
+                </span>
                 {isCurrent && <CheckIcon aria-hidden="true" weight="bold" className="size-5 text-fg-accent-inverse" />}
               </Link>
             </li>

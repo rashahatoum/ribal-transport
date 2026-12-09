@@ -26,7 +26,7 @@ src/
   config/
     navigation.ts               Section ids, primary nav items, quote anchor (shared by header, sections, footer)
     vehicles.ts                 Vehicle photos, wheel-layer geometry, drive-in timing, horn (typed)
-    contact.ts                  WhatsApp number (wa.me format and display)
+    contact.ts                  WhatsApp number (wa.me format and display); currently the owner's test number (D-038)
   lib/
     cx.ts                       Class-name joiner
     audio-cue.ts                Shared Web Audio context: unlock in a gesture, play later, fail silently
@@ -68,7 +68,7 @@ Motion APPROVED (D-026); implementation PROPOSED (D-027, D-028). `VehicleDriveIn
 - **Used in:** `components/hero/hero.tsx` (the temporary demo route was removed).
 
 ## Quote form and WhatsApp handoff
-Implemented (D-036), client-side only: no API route, no storage, no analytics, no logging of personal data. `QuoteForm` holds the values in React state; `lib/quote-request.ts` validates each step and builds the message; the handoff is a plain `wa.me` link (`target=_blank`, `noopener`), so pop-up blockers do not interfere. Fallback: the message in a read-only field with a copy button (Clipboard API, otherwise the text is selected) and the number. Maps can later replace `AddressField` and add a distance line to the message.
+Implemented (D-036), client-side only: no API route, no storage, no analytics, no logging of personal data. `QuoteForm` holds the values in React state; `lib/quote-request.ts` validates each step and builds the message; the last step's submit opens the `wa.me` URL with `window.open` (`noopener`) inside the user gesture. Fallback: a normal "Open WhatsApp again" link in the status panel. Maps can later replace `AddressField` and add a distance line to the message.
 
 ## Planned integrations
 - **Google Maps (PENDING, D-006):** proposed Places API (New) autocomplete + Routes API driving distance through a server Route Handler with a server-side key. Restricted browser key only if needed. Billing/quota limits; manual address fallback. Never fabricate distance on failure. GDPR and Google terms review before launch.

@@ -5,6 +5,8 @@ import styles from "./van-card.module.css";
 type VanCardProps = {
   /** `light` = the white van, `dark` = the black van (as in the fleet). */
   tone: "light" | "dark";
+  /** Driving direction (cab side). Match it to the direction the card moves in. */
+  facing?: "left" | "right";
   /** Small label above the content, e.g. "01". Decorative. */
   label?: string;
   children: ReactNode;
@@ -19,14 +21,21 @@ type VanCardProps = {
  * inherited `--roll` custom property; the body bobs gently unless the user
  * prefers reduced motion. Purely presentational; content comes as children.
  */
-export function VanCard({ tone, label, children, bobDelay, className }: VanCardProps) {
+export function VanCard({ tone, facing = "right", label, children, bobDelay, className }: VanCardProps) {
   const light = tone === "light";
+  const left = facing === "left";
   const paint = light ? "bg-surface text-fg" : "bg-inverse-raised text-fg-inverse ring-1 ring-line-inverse";
 
   return (
     <div className={cx("relative pb-6", className)} style={{ "--bob-delay": bobDelay } as CSSProperties}>
-      <div className={cx(styles.body, "relative h-full pr-[4.5rem]")}>
-        <div className={cx("relative h-full rounded-l-panel rounded-tr-md px-6 pb-9 pt-6", paint)}>
+      <div className={cx(styles.body, "relative h-full", left ? "pl-[4.5rem]" : "pr-[4.5rem]")}>
+        <div
+          className={cx(
+            "relative h-full px-6 pb-9 pt-6",
+            left ? "rounded-r-panel rounded-tl-md" : "rounded-l-panel rounded-tr-md",
+            paint,
+          )}
+        >
           {label ? (
             <p aria-hidden="true" className={cx("text-eyebrow", light ? "text-fg-accent" : "text-fg-accent-inverse")}>
               {label}
@@ -37,14 +46,30 @@ export function VanCard({ tone, label, children, bobDelay, className }: VanCardP
           <span aria-hidden="true" className="absolute inset-x-6 bottom-4 h-1 rounded-full bg-fg-accent-inverse" />
         </div>
 
-        <div aria-hidden="true" className={cx(styles.cab, "absolute bottom-0 right-0 top-[38%] w-[4.5rem]", light ? "bg-surface" : "bg-inverse-raised")}>
-          <span className={cx(styles.window, "absolute left-[10%] top-[12%] h-[34%] w-[70%]", light ? "bg-inverse/85" : "bg-fg-inverse/15")} />
-          <span className="absolute bottom-[22%] right-1 h-1.5 w-2.5 rounded-full bg-fg-accent-inverse" />
+        <div
+          aria-hidden="true"
+          className={cx(
+            left ? styles.cabLeft : styles.cab,
+            "absolute bottom-0 top-[38%] w-[4.5rem]",
+            left ? "left-0" : "right-0",
+            light ? "bg-surface" : "bg-inverse-raised",
+          )}
+        >
+          <span
+            className={cx(
+              left ? styles.windowLeft : styles.window,
+              "absolute top-[12%] h-[34%] w-[70%]",
+              left ? "right-[10%]" : "left-[10%]",
+              light ? "bg-inverse/85" : "bg-fg-inverse/15",
+            )}
+          />
+          <span className={cx("absolute bottom-[22%] h-1.5 w-2.5 rounded-full bg-fg-accent-inverse", left ? "left-1" : "right-1")} />
         </div>
       </div>
 
-      <Wheel className="left-[16%]" />
-      <Wheel className="right-3" />
+      {/* Front wheel under the cab, rear wheel under the cargo box. */}
+      <Wheel className={left ? "right-[16%]" : "left-[16%]"} />
+      <Wheel className={left ? "left-3" : "right-3"} />
     </div>
   );
 }

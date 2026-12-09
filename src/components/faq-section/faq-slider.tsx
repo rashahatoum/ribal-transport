@@ -41,7 +41,8 @@ export function FaqSlider({ items, labels }: FaqSliderProps) {
     if (!track) return;
     const step = stepOf(track);
     const max = track.scrollWidth - track.clientWidth;
-    track.style.setProperty("--roll", `${(track.scrollLeft / WHEEL_CIRCUMFERENCE) * 360}deg`);
+    // Advancing moves the vans to the left, so they face left and the wheels roll anticlockwise.
+    track.style.setProperty("--roll", `${(-track.scrollLeft / WHEEL_CIRCUMFERENCE) * 360}deg`);
     const end = track.scrollLeft >= max - 1;
     // At the end several cards can be visible at once: count the last one as current.
     setIndex(end ? items.length - 1 : Math.min(items.length - 1, Math.round(track.scrollLeft / step)));
@@ -90,7 +91,7 @@ export function FaqSlider({ items, labels }: FaqSliderProps) {
         {items.map((item, i) => (
           // Exactly 1 / 2 / 3 vans per view (phone / tablet / desktop), aligned to the container.
           <li key={item.q} className="flex w-full shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
-            <VanCard tone={i % 2 === 0 ? "light" : "dark"} label={String(i + 1).padStart(2, "0")} bobDelay={`${-0.8 * i}s`} className="w-full">
+            <VanCard tone={i % 2 === 0 ? "light" : "dark"} facing="left" label={String(i + 1).padStart(2, "0")} bobDelay={`${-0.8 * i}s`} className="w-full">
               <h3 className="text-heading-sm">{item.q}</h3>
               <p className={i % 2 === 0 ? "mt-3 text-body-sm text-fg-muted" : "mt-3 text-body-sm text-fg-inverse-muted"}>{item.a}</p>
             </VanCard>

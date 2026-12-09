@@ -20,6 +20,8 @@ On `feat/faq-section`.
 - `npm run typecheck`, `npm run lint`, `npm run build` passed.
 - About at 1440 and 390 checked by screenshot. FAQ at 1440 / 768 / 390: three / two / one van visible, first card aligned with the container, Next moves one card, end counter "08 / 08", no overflow, no exceptions.
 
+**Follow-up:** the owner noticed the FAQ vans seemed to drive backwards; they now face left with anticlockwise wheels (D-051). Re-checked at 1440 and 390 (roll negative after Next, end counter "08 / 08", no overflow, no exceptions).
+
 **Open items:** nav label "Over ons & wagenpark" now points to a section without a fleet block (rename to "Over ons"?); FAQ open topics (D-047); KvK and van models to confirm.
 
 ---

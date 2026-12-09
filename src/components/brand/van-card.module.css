@@ -14,6 +14,15 @@
   clip-path: polygon(0 0, 58% 0, 100% 72%, 100% 100%, 0 100%);
 }
 
+/* Mirrored for a van facing left. */
+.cabLeft {
+  clip-path: polygon(54% 0, 100% 0, 100% 100%, 0 100%, 0 52%);
+}
+
+.windowLeft {
+  clip-path: polygon(42% 0, 100% 0, 100% 100%, 0 100%, 0 72%);
+}
+
 .wheel {
   transform: rotate(var(--roll, 0deg));
   will-change: transform;

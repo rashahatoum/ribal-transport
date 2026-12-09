@@ -29,26 +29,105 @@
   "quoteSection": {
     "eyebrow": "Jouw offerte",
     "title": "Vertel ons wat er vervoerd moet worden",
-    "lead": "Vul de route en de details van je lading in. Je controleert alles, stuurt het zelf via WhatsApp naar ons en wij reageren met een persoonlijke offerte."
+    "lead": "Laat je gegevens, de route en de lading achter. Je controleert alles, stuurt het zelf via WhatsApp naar ons en wij reageren met een persoonlijke offerte."
   },
   "quoteForm": {
     "title": "Offerte aanvragen",
     "stepOf": "Stap {current} van {total}",
+    "progressLabel": "Voortgang",
     "steps": {
+      "contact": "Gegevens",
       "route": "Route",
       "shipment": "Lading",
-      "contact": "Contact & controle"
+      "review": "Controle"
+    },
+    "headings": {
+      "contact": "Jouw gegevens",
+      "route": "Van waar naar waar?",
+      "shipment": "Wat moet er vervoerd worden?",
+      "review": "Controleer je aanvraag"
+    },
+    "name": {
+      "label": "Naam"
+    },
+    "phone": {
+      "label": "Telefoonnummer",
+      "hint": "Vermeld de landcode als het geen Nederlands nummer is."
     },
     "pickup": {
       "label": "Ophaaladres",
-      "placeholder": "Straat, huisnummer, plaats"
+      "placeholder": "Straat, huisnummer, postcode, plaats"
     },
     "delivery": {
       "label": "Afleveradres",
-      "placeholder": "Straat, huisnummer, plaats"
+      "placeholder": "Straat, huisnummer, postcode, plaats"
     },
+    "goodsType": {
+      "label": "Type goederen",
+      "placeholder": "Kies een type",
+      "options": {
+        "furniture": "Meubels",
+        "moving": "Verhuizing",
+        "boxes": "Dozen & pakketten",
+        "appliances": "Witgoed & apparaten",
+        "business": "Zakelijke goederen",
+        "other": "Anders"
+      }
+    },
+    "description": {
+      "label": "Omschrijving (optioneel)",
+      "placeholder": "Bijvoorbeeld: een driezitsbank en 10 dozen"
+    },
+    "dimensions": {
+      "label": "Afmetingen (ongeveer)",
+      "hint": "Lengte × breedte × hoogte in cm. Bij meerdere items: geef het grootste en beschrijf de rest hierboven.",
+      "length": "Lengte",
+      "width": "Breedte",
+      "height": "Hoogte"
+    },
+    "weight": {
+      "label": "Totaalgewicht (ongeveer)",
+      "hint": "In kg. Een schatting is prima."
+    },
+    "unsure": "Weet ik niet zeker",
+    "unsureHint": "We hebben dit nodig voor de prijs; weet je het niet zeker, dan vragen we het in WhatsApp.",
+    "review": {
+      "intro": "WhatsApp opent met dit bericht. Je verstuurt het zelf; er wordt niets automatisch verstuurd.",
+      "edit": "Wijzigen",
+      "send": "WhatsApp openen",
+      "openedTitle": "WhatsApp zou nu open moeten zijn",
+      "openedBody": "Verstuur het bericht daar om je aanvraag af te ronden. We reageren in WhatsApp met een persoonlijke offerte.",
+      "reopen": "WhatsApp opnieuw openen",
+      "fallback": "Opende WhatsApp niet? Kopieer het bericht en stuur het naar {phone}.",
+      "copy": "Bericht kopiëren",
+      "copied": "Bericht gekopieerd",
+      "messageLabel": "Je bericht"
+    },
+    "errors": {
+      "summary": "Controleer de gemarkeerde velden.",
+      "name": "Vul je naam in.",
+      "phone": "Vul een geldig telefoonnummer in, bijvoorbeeld 06 12345678.",
+      "address": "Vul het volledige adres in: straat, huisnummer en plaats.",
+      "goodsType": "Kies het type goederen.",
+      "dimensions": "Vul alle drie de afmetingen in cm in, of vink „Weet ik niet zeker” aan.",
+      "weight": "Vul het gewicht in kg in, of vink „Weet ik niet zeker” aan."
+    },
+    "back": "Terug",
     "next": "Volgende",
-    "note": "Je controleert alles voordat WhatsApp opent. Er wordt niets automatisch verstuurd."
+    "note": "Je controleert alles voordat WhatsApp opent. Er wordt niets automatisch verstuurd.",
+    "message": {
+      "title": "Offerteaanvraag – Ribal Transport",
+      "name": "Naam",
+      "phone": "Telefoon",
+      "pickup": "Van",
+      "delivery": "Naar",
+      "goodsType": "Goederen",
+      "description": "Omschrijving",
+      "dimensions": "Afmetingen (L × B × H)",
+      "weight": "Gewicht",
+      "notSure": "weet ik niet zeker",
+      "photos": "Foto's van de spullen stuur ik mee in deze chat (indien beschikbaar)."
+    }
   },
   "vehicleDriveIn": {
     "hint": "Tik op de bus en zie hem binnenrijden",

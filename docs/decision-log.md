@@ -13,7 +13,12 @@ Requirements themselves live in [project-requirements.md](project-requirements.m
 | D-003 | Photos are not uploaded; the WhatsApp message reminds the customer to attach them in WhatsApp. | APPROVED | 2026-12-07 | project-requirements §4 |
 | D-004 | Landing page structure 01–09 (Navbar → Footer). | PROPOSED | 2026-12-07 | Owner brief; open to refinement. See [user-flow.md](user-flow.md#landing-page-structure) |
 | D-005 | Quote form fields, multi-step with progress indicator, review step before opening WhatsApp. | APPROVED | 2026-12-07 | project-requirements §4; validation rules PENDING |
-| D-006 | Google Maps Places autocomplete + Routes distance. | PENDING | 2026-12-07 | Requested; billing, keys, privacy and terms undecided. See [architecture.md](architecture.md#planned-integrations) |
+| D-006 | Google Maps Places autocomplete + Routes distance. | PENDING (deferred by D-035) | 2026-12-07 | Requested; billing, keys, privacy and terms undecided. See [architecture.md](architecture.md#planned-integrations) |
+| D-032 | Quote steps: 1 Details (name, phone) → 2 Route (pickup, delivery) → 3 Shipment (type, description, dimensions, weight) → 4 Review → WhatsApp. | APPROVED | 2026-12-09 | Owner: contact first |
+| D-033 | Dimensions and weight are required (needed for pricing), with a "Not sure" option per group. | APPROVED | 2026-12-09 | Owner |
+| D-034 | No ready-made size cards; manual dimensions only. | APPROVED | 2026-12-09 | Owner |
+| D-035 | Addresses are entered manually (single line each) for now; Maps autocomplete and distance can replace the address input later. | APPROVED | 2026-12-09 | Owner. `AddressField` is the single swap point |
+| D-036 | Quote form implementation: client component with in-memory state (no storage, no server), validation in `lib/quote-request.ts` (no form/validation library), shared `TextField`/`SelectField`/`TextAreaField`/`StepProgress`. Goods types: furniture, household move, boxes & parcels, appliances, business goods, other. Limits: dimensions ≤ 2000 cm, weight ≤ 20 000 kg, decimal comma accepted; phone 8–15 digits with optional `+`; address ≥ 5 characters. WhatsApp opens via a normal link (`target=_blank`); afterwards the page says WhatsApp *should* be open and offers the message to copy plus the number. | PROPOSED | 2026-12-09 | Goods-type list and copy await owner review |
 
 ## Brand and design
 

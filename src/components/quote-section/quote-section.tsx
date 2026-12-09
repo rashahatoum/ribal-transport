@@ -1,11 +1,12 @@
-import { QuoteFormPreview } from "@/components/quote-form/quote-form-preview";
+import { QuoteForm } from "@/components/quote-form/quote-form";
 import { Container } from "@/components/ui/container";
+import { whatsapp } from "@/config/contact";
 import { sectionIds } from "@/config/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
 
 /**
  * Quote section (`#quote`), directly after the hero. Intro on the left, the
- * form card on the right (desktop); stacked on smaller screens.
+ * multi-step form card on the right (desktop); stacked on smaller screens.
  */
 export async function QuoteSection() {
   const dict = await getDictionary();
@@ -26,7 +27,7 @@ export async function QuoteSection() {
           <p className="mt-5 max-w-prose text-body-lg text-fg-inverse-muted">{t.lead}</p>
         </div>
 
-        <QuoteFormPreview labels={dict.quoteForm} />
+        <QuoteForm labels={dict.quoteForm} whatsappNumber={whatsapp.number} whatsappDisplay={whatsapp.display} />
       </Container>
     </section>
   );

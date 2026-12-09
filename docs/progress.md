@@ -3,7 +3,31 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` has the design system, navbar, vehicle drive-in and hero. Branch `feat/hero-refinements` (not yet pushed) has the warm-white navbar, a larger hero van and the quote form in its own section. Next: owner review, merge, then the real multi-step quote form (structure and validation decisions first). Other sections, Maps and WhatsApp handoff are not built.
+`main` has the design system, navbar, vehicle drive-in and hero. Unpushed stack: `feat/hero-refinements` (ledger navbar, larger hero van, separate quote section) → `feat/quote-form` (working multi-step quote form with WhatsApp handoff). Next: owner review, push and merge both. Other sections and Maps are not built.
+
+---
+
+## 2026-12-09 — Multi-step quote form with WhatsApp handoff
+Branch `feat/quote-form`, stacked on `feat/hero-refinements` (`de4aa78`).
+
+**Owner decisions (APPROVED):** name and phone first (D-032); dimensions and weight required with a "Not sure" option (D-033); no size cards (D-034); manual addresses for now, extensible to Maps later (D-035).
+
+**Done**
+- `lib/quote-request.ts`: steps, fields, per-step validation, message builder, `wa.me` URL (pure functions).
+- `config/contact.ts`: WhatsApp number.
+- Shared `components/ui/form-field.tsx` (`TextField`, `SelectField`, `TextAreaField`) and `components/ui/step-progress.tsx`.
+- `components/quote-form/quote-form.tsx` (client) replaces the static `quote-form-preview.tsx`: four steps, error summary + inline errors, focus management, review with Edit links, WhatsApp link, copy fallback.
+- Messages `quoteForm.*` restructured (EN + draft NL), `quoteSection.lead` updated. Implementation details proposed in D-036. No dependencies added.
+
+**Validation (executed, production build, headless Chrome, `/nl`, 390 and 1440px)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed (also after the final wording edits).
+- Empty step 1 → 2 errors, focus on the name field; invalid phone → focus on phone; step change focuses the heading; empty shipment step → 5 invalid fields; "Not sure" disables and skips the weight check.
+- Review shows all values; Edit returns to the step with values kept; decoded `wa.me` message correct; status panel appears after clicking; no overflow, no exceptions.
+- Not re-run in the browser after the last small wording change (message text and review terms only). Not tested: real WhatsApp on iOS/Android, Safari/Firefox, screen readers.
+
+**Open items:** goods-type list and form copy (D-036, Dutch native review); horn file; real-device testing.
+
+**Next recommended action:** owner review on `/nl#quote`; then push and merge `feat/hero-refinements` and `feat/quote-form`; then the next sections (services, how it works).
 
 ---
 

@@ -15,20 +15,22 @@ src/
       layout.tsx                Root layout: <html lang>, font, SiteHeader, static params, metadata
       page.tsx                  Home page (hero + quote section so far)
   components/
-    ui/                         Shared generic primitives: ButtonLink, Container
+    ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress
     brand/                      Logo (light/dark tone)
     language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer)
     site-header/                Navbar composition (server) + MobileMenu (client)
     vehicle-drive-in/           VehicleDriveIn (server) + DriveInButton (client) + CSS module with the keyframes
-    quote-form/                 QuoteFormPreview: static visual placeholder of the form (no logic yet)
+    quote-form/                 QuoteForm (client): steps, validation display, review, WhatsApp handoff
     hero/                       Hero section composition (server)
     quote-section/              Quote section (#quote): intro + form card (server)
   config/
     navigation.ts               Section ids, primary nav items, quote anchor (shared by header, sections, footer)
     vehicles.ts                 Vehicle photos, wheel-layer geometry, drive-in timing, horn (typed)
+    contact.ts                  WhatsApp number (wa.me format and display)
   lib/
     cx.ts                       Class-name joiner
     audio-cue.ts                Shared Web Audio context: unlock in a gesture, play later, fail silently
+    quote-request.ts            Quote model: steps, validation, WhatsApp message and URL (pure functions)
   i18n/
     config.ts                   locales, defaultLocale, hasLocale (safe for client and server)
     dictionaries.ts             getLocale / getDictionary (server only, via next/root-params)
@@ -65,9 +67,10 @@ Motion APPROVED (D-026); implementation PROPOSED (D-027, D-028). `VehicleDriveIn
 - **Images:** the photo uses `preload` when it is the hero LCP image; wheel layers are `next/image` `unoptimized` (small 2× masters), rendered only for the selected vehicle.
 - **Used in:** `components/hero/hero.tsx` (the temporary demo route was removed).
 
+## Quote form and WhatsApp handoff
+Implemented (D-036), client-side only: no API route, no storage, no analytics, no logging of personal data. `QuoteForm` holds the values in React state; `lib/quote-request.ts` validates each step and builds the message; the handoff is a plain `wa.me` link (`target=_blank`, `noopener`), so pop-up blockers do not interfere. Fallback: the message in a read-only field with a copy button (Clipboard API, otherwise the text is selected) and the number. Maps can later replace `AddressField` and add a distance line to the message.
+
 ## Planned integrations
-None implemented yet.
-- **WhatsApp handoff (APPROVED direction):** build a URL-encoded structured message → `https://wa.me/31685006433?text=…`; review step before opening; graceful fallback if WhatsApp cannot open; never claim the message was sent.
 - **Google Maps (PENDING, D-006):** proposed Places API (New) autocomplete + Routes API driving distance through a server Route Handler with a server-side key. Restricted browser key only if needed. Billing/quota limits; manual address fallback. Never fabricate distance on failure. GDPR and Google terms review before launch.
 
 ## Assets

@@ -29,10 +29,11 @@ The quote form must not be duplicated unnecessarily. CTAs scroll to `#quote`.
 - The language switcher goes to the other locale's home.
 
 ## Quote flow
-Implementation PENDING. Fields APPROVED (D-005); validation rules and stages PENDING.
-1. **Route:** pickup address (Van), delivery address (Naar). Distance shown only if calculated successfully (D-006 PENDING).
-2. **Shipment details:** goods type, dimensions, approximate weight. Candidates: pickup location type, approximate size cards, custom dimensions, "unsure" option.
-3. **Contact & review:** name, phone, full summary with edit/back.
-4. **Handoff:** open WhatsApp with the structured message plus a reminder to attach photos. Offer a fallback (copy message / show number) if WhatsApp does not open.
+Implemented (D-032–D-036) in `components/quote-form/quote-form.tsx`.
+1. **Details:** name, phone (8–15 digits, optional country code).
+2. **Route:** pickup and delivery address, manual single line (D-035). No distance yet (D-006 deferred).
+3. **Shipment:** goods type (required), description (optional), dimensions L × W × H in cm and total weight in kg; each required unless "Not sure" is ticked (D-033).
+4. **Review:** all values grouped per step with "Edit" links back to that step.
+5. **Handoff:** "Open WhatsApp" opens `wa.me/31685006433` with the structured, localized message (ends with a note that photos follow in the chat). The page then says WhatsApp *should* be open (never "sent") and always shows the message to copy plus the number as fallback.
 
-Back navigation preserves entered values. A progress indicator is visible throughout.
+"Next" validates the current step; errors are listed in an alert, shown under each field, and focus moves to the first invalid field. Moving between steps focuses the step heading. Back and Edit keep all values. Values exist only in memory and are lost on reload (no storage).

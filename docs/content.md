@@ -32,7 +32,7 @@ APPROVED (D-002).
 | Area | English | Dutch |
 |---|---|---|
 | Navbar (links, CTA, menu labels, skip link, language names) | PROPOSED | Draft translation, needs native review |
-| Hero (eyebrow, title, lead), quote section intro, form placeholder labels, van alt/replay labels | PROPOSED | Draft translation, needs native review |
+| Hero (eyebrow, title, lead), quote section intro, quote form (labels, hints, errors, goods types, WhatsApp message template), van alt/replay labels | PROPOSED | Draft translation, needs native review |
 | Other section copy, SEO metadata | Not written | Not written |
 
 Dutch translations other than the approved service names are drafts. Do not describe the Dutch version as complete until reviewed.

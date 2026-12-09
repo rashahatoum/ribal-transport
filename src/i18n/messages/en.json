@@ -29,26 +29,105 @@
   "quoteSection": {
     "eyebrow": "Your quote",
     "title": "Tell us what needs moving",
-    "lead": "Fill in the route and the details of your shipment. You check everything, send it to us yourself via WhatsApp, and we reply with a personal quote."
+    "lead": "Leave your details, the route and what needs moving. You check everything, send it to us yourself via WhatsApp, and we reply with a personal quote."
   },
   "quoteForm": {
     "title": "Request a quote",
     "stepOf": "Step {current} of {total}",
+    "progressLabel": "Progress",
     "steps": {
+      "contact": "Details",
       "route": "Route",
       "shipment": "Shipment",
-      "contact": "Contact & review"
+      "review": "Review"
+    },
+    "headings": {
+      "contact": "Your details",
+      "route": "Where to and from?",
+      "shipment": "What needs moving?",
+      "review": "Check your request"
+    },
+    "name": {
+      "label": "Name"
+    },
+    "phone": {
+      "label": "Phone number",
+      "hint": "Include the country code if it is not a Dutch number."
     },
     "pickup": {
       "label": "Pickup address",
-      "placeholder": "Street, number, city"
+      "placeholder": "Street, number, postcode, city"
     },
     "delivery": {
       "label": "Delivery address",
-      "placeholder": "Street, number, city"
+      "placeholder": "Street, number, postcode, city"
     },
+    "goodsType": {
+      "label": "Type of goods",
+      "placeholder": "Choose a type",
+      "options": {
+        "furniture": "Furniture",
+        "moving": "Household move",
+        "boxes": "Boxes & parcels",
+        "appliances": "Appliances",
+        "business": "Business goods",
+        "other": "Other"
+      }
+    },
+    "description": {
+      "label": "Describe the items (optional)",
+      "placeholder": "For example: a 3-seater sofa and 10 boxes"
+    },
+    "dimensions": {
+      "label": "Approximate dimensions",
+      "hint": "Length × width × height in cm. For several items, give the largest one and describe the rest above.",
+      "length": "Length",
+      "width": "Width",
+      "height": "Height"
+    },
+    "weight": {
+      "label": "Approximate total weight",
+      "hint": "In kg. An estimate is fine."
+    },
+    "unsure": "Not sure",
+    "unsureHint": "We need these to price the job; if you are not sure, we will ask in WhatsApp.",
+    "review": {
+      "intro": "WhatsApp opens with this message. You send it yourself; nothing is sent automatically.",
+      "edit": "Edit",
+      "send": "Open WhatsApp",
+      "openedTitle": "WhatsApp should now be open",
+      "openedBody": "Send the message there to complete your request. We reply in WhatsApp with a personal quote.",
+      "reopen": "Open WhatsApp again",
+      "fallback": "WhatsApp did not open? Copy the message and send it to {phone}.",
+      "copy": "Copy message",
+      "copied": "Message copied",
+      "messageLabel": "Your message"
+    },
+    "errors": {
+      "summary": "Please check the highlighted fields.",
+      "name": "Enter your name.",
+      "phone": "Enter a valid phone number, for example +31 6 12345678.",
+      "address": "Enter the full address: street, number and city.",
+      "goodsType": "Choose the type of goods.",
+      "dimensions": "Enter all three dimensions in cm, or tick “Not sure”.",
+      "weight": "Enter the weight in kg, or tick “Not sure”."
+    },
+    "back": "Back",
     "next": "Next",
-    "note": "You review everything before WhatsApp opens. Nothing is sent automatically."
+    "note": "You review everything before WhatsApp opens. Nothing is sent automatically.",
+    "message": {
+      "title": "Quote request – Ribal Transport",
+      "name": "Name",
+      "phone": "Phone",
+      "pickup": "From",
+      "delivery": "To",
+      "goodsType": "Goods",
+      "description": "Description",
+      "dimensions": "Dimensions (L × W × H)",
+      "weight": "Weight",
+      "notSure": "not sure",
+      "photos": "I will add photos of the items in this chat (if available)."
+    }
   },
   "vehicleDriveIn": {
     "hint": "Tap the van to see it drive in",

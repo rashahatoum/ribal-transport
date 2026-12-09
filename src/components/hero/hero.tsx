@@ -25,7 +25,7 @@ export async function Hero() {
 
   return (
     <section aria-labelledby="hero-title" className="overflow-x-clip pb-section pt-10 lg:pb-20 lg:pt-6">
-      <Container className="grid gap-x-10 gap-y-8 lg:min-h-[calc(100svh-6rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:content-center lg:items-center">
+      <Container className="grid gap-x-10 gap-y-8 lg:min-h-[calc(100svh-5rem)] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:content-center lg:items-center">
         <div className="lg:col-start-1 lg:row-start-1 lg:self-end">
           <p className="text-eyebrow text-fg-accent-inverse">{t.eyebrow}</p>
           <h1 id="hero-title" className="mt-4 text-heading-xl">

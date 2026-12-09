@@ -63,7 +63,7 @@ export function MobileMenu({ openLabel, closeLabel, children }: MobileMenuProps)
       <div
         id={panelId}
         data-open={open}
-        // Full-screen panel behind the floating bar: z-[-2] sits under the bar's glass (::before, z -1)
+        // Full-screen panel behind the bar: z-[-2] sits under the bar's surface (::before, z -1)
         // inside its isolated stacking context. Closes after a link is chosen (in-page anchors).
         onClick={(event) => {
           if ((event.target as HTMLElement).closest("a")) setOpen(false);

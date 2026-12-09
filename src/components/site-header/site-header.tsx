@@ -22,10 +22,10 @@ export async function SiteHeader() {
         {t.skipToContent}
       </ButtonLink>
 
-      <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4 nav:pt-4">
-        <div className="glass-light mx-auto flex h-16 max-w-page items-center gap-6 rounded-panel pl-4 pr-2 sm:pl-5 sm:pr-3 nav:h-[4.5rem] nav:gap-10 nav:pl-6">
+      <header className="bar-ledger sticky top-0 z-40">
+        <Container className="flex h-16 items-center gap-6 nav:h-20 nav:gap-10">
           <Link href={`/${locale}`} aria-label={t.homeLabel} className="shrink-0">
-            <Logo tone="light" alt="" eager sizes="(min-width: 80rem) 151px, 123px" className="h-9 w-auto nav:h-11" />
+            <Logo tone="light" alt="" eager sizes="(min-width: 80rem) 164px, 137px" className="h-10 w-auto nav:h-12" />
           </Link>
 
           <nav aria-label={t.primaryNavLabel} className="hidden flex-1 justify-center nav:flex">
@@ -48,7 +48,7 @@ export async function SiteHeader() {
               <LanguageDropdown locale={locale} label={t.languageLabel} names={t.languages} />
             </div>
 
-            <ButtonLink href={quoteHref} arrow className="hidden sm:inline-flex">
+            <ButtonLink href={quoteHref} variant="inverse" arrow className="hidden sm:inline-flex">
               {t.cta}
             </ButtonLink>
 
@@ -83,7 +83,7 @@ export async function SiteHeader() {
               </Container>
             </MobileMenu>
           </div>
-        </div>
+        </Container>
       </header>
     </>
   );

@@ -164,7 +164,7 @@
   --radius-sm: 4px;
   --radius-md: 8px;
   --radius-control: 10px; /* buttons, fields, segmented controls */
-  --radius-panel: 16px; /* floating navbar, larger panels */
+  --radius-panel: 16px; /* form card, larger panels */
   --radius-full: 9999px;
 
   --shadow-*: initial;
@@ -244,13 +244,13 @@
 }
 
 /*
- * "Parchment" navbar glass (D-029c): a cream → beige gradient with a faint gold
- * glow behind the logo, a gold hairline frame and a light top edge. Painted on
- * ::before so that `backdrop-filter` does not become the containing block of
- * fixed descendants (e.g. the mobile menu panel). Stops stay at 97%, so the
- * olive page cannot grey the beige: muted text ≥ 4.92:1 at the darkest point.
+ * "Ledger" navbar (D-029d): a full-width, solid cream → beige bar with a gold
+ * dashed road-marking line along its bottom edge (from the lane markings in
+ * the logo). The surface is painted on ::before (z-index -1 inside an isolated
+ * context) so the fixed mobile menu panel (z-index -2) sits underneath it.
+ * Solid colors: muted text 5.20:1 on beige, ink 13.9:1.
  */
-@utility glass-light {
+@utility bar-ledger {
   --focus-ring: var(--gold-ink);
   position: relative;
   isolation: isolate;
@@ -261,30 +261,22 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    border-radius: inherit;
-    border: 1px solid color-mix(in oklab, var(--gold-500) 35%, transparent);
-    background-image:
-      radial-gradient(
-        ellipse 28% 140% at 0% 50%,
-        color-mix(in oklab, var(--gold-400) 14%, transparent),
-        transparent
-      ),
-      linear-gradient(
-        100deg,
-        color-mix(in oklab, var(--cream) 97%, transparent) 0%,
-        color-mix(in oklab, var(--beige) 97%, transparent) 65%
-      );
-    box-shadow:
-      inset 0 1px 0 color-mix(in oklab, var(--white-warm) 80%, transparent),
-      var(--shadow-lg);
-    backdrop-filter: blur(20px) saturate(140%);
-    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    background-image: linear-gradient(180deg, var(--cream), var(--beige));
+    box-shadow: var(--shadow-lg);
   }
 
-  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    &::before {
-      background-color: var(--beige);
-    }
+  &::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 3px;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      to right,
+      var(--gold-500) 0 1.25rem,
+      transparent 1.25rem 2rem
+    );
   }
 }
 
@@ -323,6 +315,20 @@
 
   &:active:not(:disabled, [aria-disabled="true"]) {
     background-color: var(--color-accent-active);
+  }
+}
+
+/* Olive button for light surfaces (navbar CTA). Cream on olive: 15.46:1. */
+@utility btn-inverse {
+  background-color: var(--color-inverse);
+  color: var(--color-fg-inverse);
+
+  &:hover:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--color-inverse-hover);
+  }
+
+  &:active:not(:disabled, [aria-disabled="true"]) {
+    background-color: var(--color-inverse-raised);
   }
 }
 

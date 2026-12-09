@@ -121,9 +121,9 @@ PROPOSED (D-016).
 - **Section transitions:** prefer contrast changes (canvas → canvas-warm → inverse) and generous space over decorative dividers. Where a divider is needed, use a 1px `line` or the lane-marking motif. No wave shapes or gradients.
 
 ## 6. Shape and elevation
-- **Radius:** `rounded-xs` 2px (hairline details), `rounded-sm` 4px (media), `rounded-md` 8px (cards, dialogs), `rounded-control` 10px (buttons, fields, segmented controls; owner asked for softer buttons), `rounded-panel` 16px (floating navbar, large panels), `rounded-full` (status dots only). No pill buttons. Nested elements use a smaller radius than their container.
+- **Radius:** `rounded-xs` 2px (hairline details), `rounded-sm` 4px (media), `rounded-md` 8px (cards, dialogs), `rounded-control` 10px (buttons, fields, segmented controls; owner asked for softer buttons), `rounded-panel` 16px (form card, large panels), `rounded-full` (status dots only). No pill buttons. Nested elements use a smaller radius than their container.
 - **Shadows** are olive-tinted and used rarely, with flat surfaces as the default: `shadow-sm` (subtle separation), `shadow-md` (floating elements: navbar, sticky form summary), `shadow-lg` (menus, dialogs).
-- **Glass** (`glass-light`, D-029c, on trial): "parchment" — cream → beige gradient at 97%, a faint gold glow behind the logo, a 1px gold/35% hairline frame, a light inner top edge, `blur(20px) saturate(140%)` and `shadow-lg`. Only for elements floating over content (the navbar). The glass is painted on `::before` so fixed descendants still position against the viewport. Falls back to solid beige without `backdrop-filter` support. Muted text ≥ 4.92:1 at the darkest point over the olive page. (The earlier olive `glass-inverse` was removed.)
+- **Ledger bar** (`bar-ledger`, D-029d): solid vertical cream → beige gradient with `shadow-lg`, and a 3px gold dashed road-marking line (20px dash, 12px gap) on the bottom edge. The surface is painted on `::before` (z −1 in an isolated context) so the fixed mobile menu panel (z −2) sits beneath it. Muted text 5.20:1, ink 13.9:1. (The earlier olive `glass-inverse` was removed.)
 
 ## 7. Components
 
@@ -133,6 +133,7 @@ Classes in CSS (`@utility`), so they work on `<a>` and `<button>` without JavaSc
 | Variant | Use |
 |---|---|
 | `btn-primary` | One main action per view (gold, olive text). Hover lighter, active darker. |
+| `btn-inverse` | Olive button with cream text and a gold arrow, for light surfaces (navbar CTA). Hover `inverse-hover`. |
 | `btn-outline` | Secondary action; follows `currentColor`, so it works on light and dark. |
 
 Sizes: `btn-sm` 40px, `btn-md` 44px, `btn-lg` 56px (mobile full-width CTAs). The disabled state is handled for `:disabled` and `[aria-disabled="true"]`. A trailing arrow uses `group` + `nudge-icon` (moves 4px on hover).
@@ -151,10 +152,10 @@ Own section after the hero, separated by a `line-inverse` hairline. Desktop: int
 
 ### Navbar
 Implemented in `src/components/site-header/` (D-017b, D-017c) from shared components.
-- **Bar:** floating "parchment" `glass-light` bar (D-029c: cream → beige gradient, gold hairline frame), `rounded-panel`, inset 12px (mobile) / 16px (desktop) from the viewport edges, sticky; 64px mobile, 72px desktop. Logo `ribal-logo.webp` (green + gold) at 36/44px height. Links `fg-muted` → `fg` on hover; menu toggle in ink with the short gold line. The CTA sits close to the right edge so its radius nests inside the bar's.
+- **Bar:** full-width sticky `bar-ledger` (D-029d) with the content in the page container; 64px mobile, 80px desktop. Logo `ribal-logo.webp` (green + gold) at 40/48px height. CTA is the olive `btn-inverse` with a gold arrow (gold stays the hero's primary action). Links `fg-muted` → `fg` on hover; menu toggle in ink with the short gold line. The CTA sits close to the right edge so its radius nests inside the bar's.
 - **Desktop (≥ `nav`):** centered `text-nav` links in `fg-inverse-muted`, `fg-inverse` with a lane underline on hover. **Language dropdown** (`LanguageDropdown`): a quiet button with globe icon, current code and a caret that flips when open; it opens a small light `surface` panel (`rounded-control`, `shadow-lg`, `line` ring) with a "Taal / Language" eyebrow and the language names; the current one is cream with a gold check. Panel fades and rises 4px in. `ButtonLink` CTA (`btn-primary btn-md`, arrow).
 - **Tablet (`sm`–`nav`):** logo, CTA, menu toggle. **Mobile (< `sm`):** logo and toggle.
-- **Mobile menu:** full-height olive panel (`scheme-inverse`) behind the beige bar; `heading-lg` links numbered `01–04` in gold eyebrow type with a nudging arrow. A "Taal / Language" eyebrow above a stacked language list (`LanguageList`, same row rhythm as the links, gold check on the current one), and a full-width `btn-lg` CTA pinned at the bottom (phones only; from `sm` the CTA is already in the bar). The panel sits behind the floating bar.
+- **Mobile menu:** full-height olive panel (`scheme-inverse`) behind the beige bar; `heading-lg` links numbered `01–04` in gold eyebrow type with a nudging arrow. A "Taal / Language" eyebrow above a stacked language list (`LanguageList`, same row rhythm as the links, gold check on the current one), and a full-width `btn-lg` CTA pinned at the bottom (phones only; from `sm` the CTA is already in the bar). The panel sits behind the bar.
 - **Accessibility:** the language dropdown is a disclosure (`aria-expanded`/`aria-controls`, accessible name "Taal: Nederlands"), closing on Escape (focus returns), outside click, focus leaving or choosing; language entries are links with `aria-current` inside a labelled list; skip link (first Tab stop, slides in on focus), labelled `nav` landmarks, disclosure button with `aria-expanded`/`aria-controls`, Escape closes and returns focus, link click closes, scroll lock while open, panel `visibility: hidden` when closed, `hreflang`/`lang` on language links, ≥ 44px targets.
 
 ## 8. Motion

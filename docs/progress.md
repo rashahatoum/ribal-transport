@@ -3,7 +3,26 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Next: the next landing-page section (services). Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Branch `feat/services-section` (not pushed) adds the services section. Next: owner review, merge, then "How it works". Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+
+---
+
+## 2026-12-09 — Services section
+Branch `feat/services-section` from `main` (`5505d97`).
+
+**Owner request:** start the services section, icons instead of photos, services as on the company card (D-041).
+
+**Done**
+- `config/services.ts` (keys + icon names), shared `components/ui/icon-card.tsx`, `components/services-section/services-section.tsx`; rendered after the quote section in `app/[lang]/page.tsx`.
+- Messages `services.*` (EN + draft NL): eyebrow, title, lead, one line per service, closing line. No claims on coverage, prices, speed or insurance (D-042, PROPOSED).
+- No dependencies added (Phosphor icons already installed).
+
+**Validation (executed, production build, headless Chrome)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed.
+- `/nl` at 390, 768, 1440 and `/en` at 1280: no horizontal overflow; cards 1 / 2 (+ full-width fifth) / 5 columns with equal heights; screenshots at 1440 and 390 checked.
+- Not tested: Safari/Firefox, real devices.
+
+**Next recommended action:** owner review of the copy and icons; merge; then "How it works".
 
 ---
 

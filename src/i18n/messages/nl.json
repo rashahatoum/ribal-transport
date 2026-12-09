@@ -121,6 +121,34 @@
       "photos": "Foto's van de spullen stuur ik mee in deze chat (indien beschikbaar)."
     }
   },
+  "services": {
+    "eyebrow": "Onze diensten",
+    "title": "Vervoer voor elke lading",
+    "lead": "Van één meubelstuk tot een complete verhuizing, voor particulieren en bedrijven.",
+    "items": {
+      "furniture": {
+        "title": "Meubeltransport",
+        "text": "Banken, kasten, bedden en losse meubels, zorgvuldig ingeladen en vastgezet."
+      },
+      "goods": {
+        "title": "Goederenvervoer",
+        "text": "Dozen, pakketten en andere goederen, van één stuk tot een volle bus."
+      },
+      "pickupDelivery": {
+        "title": "Ophalen & bezorgen",
+        "text": "Wij halen je aankoop op bij een winkel, verkoper of magazijn en bezorgen hem bij je thuis."
+      },
+      "moving": {
+        "title": "Verhuizingen",
+        "text": "Verhuis je een heel huis of één kamer? Wij brengen je spullen van deur tot deur."
+      },
+      "business": {
+        "title": "Zakelijk transport",
+        "text": "Leveringen en transport voor bedrijven, eenmalig of op regelmatige basis."
+      }
+    },
+    "closing": "Twijfel je welke dienst past? Beschrijf je lading en wij denken met je mee."
+  },
   "vehicleDriveIn": {
     "hint": "Tik op de bus en zie hem binnenrijden",
     "transit": {

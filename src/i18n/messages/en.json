@@ -121,6 +121,34 @@
       "photos": "I will add photos of the items in this chat (if available)."
     }
   },
+  "services": {
+    "eyebrow": "Our services",
+    "title": "Transport for every load",
+    "lead": "From a single piece of furniture to a complete move, for private and business customers.",
+    "items": {
+      "furniture": {
+        "title": "Furniture Transport",
+        "text": "Sofas, cabinets, beds and single pieces, loaded and strapped with care."
+      },
+      "goods": {
+        "title": "Goods Transport",
+        "text": "Boxes, parcels and other goods, from one item to a full van."
+      },
+      "pickupDelivery": {
+        "title": "Pickup & Delivery",
+        "text": "We collect your purchase from a shop, seller or warehouse and deliver it to your door."
+      },
+      "moving": {
+        "title": "Moving Services",
+        "text": "Moving house or just a room? We take your belongings from door to door."
+      },
+      "business": {
+        "title": "Business Transport",
+        "text": "Deliveries and transport for companies, one-off or on a regular basis."
+      }
+    },
+    "closing": "Not sure which service fits? Describe your load and we will think along with you."
+  },
   "vehicleDriveIn": {
     "hint": "Tap the van to see it drive in",
     "transit": {

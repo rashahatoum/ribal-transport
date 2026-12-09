@@ -15,7 +15,8 @@ src/
       layout.tsx                Root layout: <html lang>, font, SiteHeader, static params, metadata
       page.tsx                  Home page (hero + quote section so far)
   components/
-    ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress
+    services-section/           ServicesSection (#services): intro, service cards, CTA
+    ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress, IconCard
     brand/                      Logo (light/dark tone)
     language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer)
     site-header/                Navbar composition (server) + MobileMenu (client)
@@ -26,6 +27,7 @@ src/
   config/
     navigation.ts               Section ids, primary nav items, quote anchor (shared by header, sections, footer)
     vehicles.ts                 Vehicle photos, wheel-layer geometry, drive-in timing, horn (typed)
+    services.ts                 The five services: message key + Phosphor icon name, in card order
     contact.ts                  WhatsApp number (wa.me format and display); currently the owner's test number (D-038)
   lib/
     cx.ts                       Class-name joiner

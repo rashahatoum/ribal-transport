@@ -18,7 +18,8 @@ src/
     services-section/           ServicesSection (#services): intro, service cards, CTA
     how-it-works-section/       HowItWorksSection (#how-it-works): intro, four-step timeline, CTA
     why-us-section/             WhyUsSection: card slogan, six brand values (IconCard plain)
-    ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress, IconCard, StepTimeline
+    about-section/              AboutSection (#about): approach, commitments (CheckList), fleet panel
+    ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress, IconCard, StepTimeline, CheckList
     brand/                      Logo (light/dark tone)
     language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer)
     site-header/                Navbar composition (server) + MobileMenu (client)

@@ -3,7 +3,23 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services and "How it works" merged (`967c9c6`, owner-approved). Branch `feat/why-choose-us` (not pushed) adds "Why choose us". Next: owner review, merge, then "About & fleet". Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). Unpushed stack: `feat/about-section` → `feat/faq-section`. Next: owner review, merge, then final CTA and footer. Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+
+---
+
+## 2026-12-09 — About & fleet section
+Branch `feat/about-section` from `main` (`68a4e4c`, after merging `feat/why-choose-us` with owner approval).
+
+**Owner request:** a professional About section with content that conveys reliability.
+
+**Done**
+- Shared `components/ui/check-list.tsx`; `components/about-section/about-section.tsx` (`#about`) after "Why choose us"; messages `about.*` (EN + draft NL). Content only restates confirmed facts (services, private/business, WhatsApp process, values, the two branded vans) (D-045, PROPOSED). No dependencies.
+
+**Validation (executed, production build, headless Chrome)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed.
+- `/nl` 390 and 1440, `/en` 768: no horizontal overflow. First screenshots: vans on different baselines and stacked on phones; fixed with equal 3:2 bottom-aligned boxes, two columns at every width; re-checked.
+
+**Open items:** confirm the van models; KvK left out of the section until verified (planned for the footer).
 
 ---
 

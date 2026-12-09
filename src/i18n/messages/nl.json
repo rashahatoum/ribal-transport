@@ -204,6 +204,34 @@
       }
     }
   },
+  "about": {
+    "eyebrow": "Over ons & wagenpark",
+    "title": "Persoonlijk vervoer waar je op kunt rekenen",
+    "paragraphs": [
+      "Ribal Transport vervoert meubels, goederen en verhuisspullen voor particulieren en bedrijven. Elke opdracht begint met een duidelijke afspraak en is pas klaar als alles goed is afgeleverd.",
+      "We werken persoonlijk en overzichtelijk: je hebt direct contact via WhatsApp, krijgt vooraf een offerte op maat en weet precies wanneer we komen."
+    ],
+    "commitments": [
+      "Vooraf een offerte op maat; jij beslist",
+      "Direct contact via WhatsApp, van aanvraag tot levering",
+      "Datum en tijd in overleg",
+      "Elke lading zorgvuldig behandeld, ingeladen en vastgezet"
+    ],
+    "fleet": {
+      "title": "Ons wagenpark",
+      "text": "Twee bestelbussen in Ribal-kleuren, voor meubels, verhuizingen en zakelijke ritten.",
+      "vehicles": {
+        "sprinter": {
+          "name": "Mercedes-Benz Sprinter",
+          "detail": "Zwart"
+        },
+        "transit": {
+          "name": "Ford Transit",
+          "detail": "Wit"
+        }
+      }
+    }
+  },
   "vehicleDriveIn": {
     "hint": "Tik op de bus en zie hem binnenrijden",
     "transit": {

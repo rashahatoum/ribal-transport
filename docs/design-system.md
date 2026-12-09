@@ -150,7 +150,10 @@ Own section after the hero, separated by a `line-inverse` hairline. Desktop: int
 ### Services section and IconCard (D-042, APPROVED)
 Section after the quote section, same hairline divider and intro pattern (eyebrow, `heading-xl`, lead, max 42rem). `IconCard` (shared, `components/ui`): `inverse-raised` fill, `rounded-panel`, `line-inverse` ring; a 56px round badge with a gold hairline ring and a 28px gold Phosphor icon; `heading-sm` title and `body-sm` muted text. Hover: ring turns gold and the card rises 2px (no rise with reduced motion). Layout: phones 1 column (icon left of the text), tablets 2 columns with the fifth card full width, desktop 5 columns (icon above the text). Closing row: muted line + `btn-lg` CTA to `#quote`, above a hairline.
 
-### Why choose us (D-044, PROPOSED)
+### About & fleet (D-045, PROPOSED)
+Two equal columns (stacked on phones). Left: section intro, two `body-lg` paragraphs, `CheckList` (shared: 24px round gold-tinted badge with a bold check, cream `body` text). Right: fleet panel (`inverse-raised`, `rounded-panel`, `line-inverse` ring): gold eyebrow heading, short text, both vans side by side at every width in equal 3:2 boxes (`object-contain object-bottom`), standing on a 2px dashed gold road line; name in `label`, colour in muted `body-sm`.
+
+### Why choose us (D-044, APPROVED)
 Desktop: two equal columns, intro left (heading: slogan with the second half in gold on its own line, so the long Dutch word never splits from its period), values right in 2 columns. `IconCard variant="plain"`: no panel, `line-inverse` hairline on top, 48px badge beside the text. Phones: 1 column, tablets: 2.
 
 ### How it works and StepTimeline (D-043, APPROVED)

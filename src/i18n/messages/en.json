@@ -204,6 +204,34 @@
       }
     }
   },
+  "about": {
+    "eyebrow": "About & fleet",
+    "title": "Personal transport you can count on",
+    "paragraphs": [
+      "Ribal Transport moves furniture, goods and household belongings for private and business customers. Every job starts with a clear agreement and only ends when everything has been delivered properly.",
+      "We keep it personal and simple: you have direct contact via WhatsApp, receive a tailored quote in advance and know exactly when we will arrive."
+    ],
+    "commitments": [
+      "A tailored quote in advance; you decide",
+      "Direct contact via WhatsApp, from request to delivery",
+      "Date and time arranged together",
+      "Every load handled, loaded and strapped with care"
+    ],
+    "fleet": {
+      "title": "Our fleet",
+      "text": "Two vans in Ribal colours, for furniture, moves and business runs.",
+      "vehicles": {
+        "sprinter": {
+          "name": "Mercedes-Benz Sprinter",
+          "detail": "Black"
+        },
+        "transit": {
+          "name": "Ford Transit",
+          "detail": "White"
+        }
+      }
+    }
+  },
   "vehicleDriveIn": {
     "hint": "Tap the van to see it drive in",
     "transit": {

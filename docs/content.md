@@ -10,7 +10,7 @@ From the client's card. **Verify all of it before production.**
 | Company | Ribal Transport | APPROVED |
 | WhatsApp | +31 6 85 00 64 33 (`https://wa.me/31685006433`) | APPROVED (the form temporarily targets a test number, D-038) |
 | KvK | 42051632 | To verify |
-| Coverage | National and international; private and business customers | Exact coverage to confirm |
+| Coverage | Within the Netherlands and internationally; private and business customers | APPROVED (owner's About text, 2026-12-09); exact countries/regions not specified |
 | Response time | Aims to reply within 15–30 minutes | Hours/conditions to confirm before public promise |
 | Values | Reliable, punctual, safe, flexible, tailored, professional | APPROVED (no supporting statistics) |
 | Fleet | Black Mercedes van, white Ford van | Models, capacities and payloads unconfirmed |
@@ -35,7 +35,7 @@ APPROVED (D-002).
 | Hero (eyebrow, title, lead), quote section intro, quote form (labels, hints, errors, goods types, WhatsApp message template), van alt/replay labels | PROPOSED | Draft translation, needs native review |
 | Services section (eyebrow, title, lead, one line per service, closing line); "How it works" (intro, four steps) | APPROVED (owner) |
 | "Why choose us" (slogan from the card, lead, one line per value) | APPROVED (owner) |
-| About & fleet (heading, two paragraphs, four commitments, fleet captions) | PROPOSED |
+| About (owner-supplied text, D-048) | APPROVED (EN from the owner) |
 | FAQ (intro, eight questions and answers, slider labels) | PROPOSED | Draft translation, needs native review |
 | Other section copy, SEO metadata | Not written | Not written |
 

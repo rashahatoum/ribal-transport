@@ -18,9 +18,9 @@ src/
     services-section/           ServicesSection (#services): intro, service cards, CTA
     how-it-works-section/       HowItWorksSection (#how-it-works): intro, four-step timeline, CTA
     why-us-section/             WhyUsSection: card slogan, six brand values (IconCard plain)
-    about-section/              AboutSection (#about): approach, commitments (CheckList), fleet panel
+    about-section/              AboutSection (#about): owner photo + owner text
     faq-section/                FaqSection (#faq, server) + FaqSlider (client: scroll-snap track, buttons, counter, wheel roll)
-    ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress, IconCard, StepTimeline, CheckList
+    ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress, IconCard, StepTimeline
     brand/                      Logo (light/dark tone); VanCard (van-shaped card + CSS module: cab, wheels, bob)
     language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer)
     site-header/                Navbar composition (server) + MobileMenu (client)
@@ -41,7 +41,7 @@ src/
     config.ts                   locales, defaultLocale, hasLocale (safe for client and server)
     dictionaries.ts             getLocale / getDictionary (server only, via next/root-params)
     messages/en.json, nl.json   UI copy per locale
-public/images/brand/, public/images/vehicles/(wheels/), public/audio/
+public/images/brand/, public/images/vehicles/(wheels/), public/images/about/ (owner photo, WebP), public/audio/
 reference/                      Owner-supplied motion reference: drive-in-demo.html, vehicle-wheels.json, ASSETS.md
 docs/
 ```

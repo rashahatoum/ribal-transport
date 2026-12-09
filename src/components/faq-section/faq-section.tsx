@@ -12,7 +12,7 @@ export async function FaqSection() {
   const t = dict.faq;
 
   return (
-    <section id={sectionIds.faq} aria-labelledby="faq-title" className="overflow-x-clip border-t border-line-inverse py-section">
+    <section id={sectionIds.faq} aria-labelledby="faq-title" className="border-t border-line-inverse py-section">
       <Container>
         <div className="max-w-2xl">
           <p className="text-eyebrow text-fg-accent-inverse">{t.eyebrow}</p>

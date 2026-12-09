@@ -7,6 +7,23 @@ Latest checkpoint first. Each entry: what was done, files, validation, open item
 
 ---
 
+## 2026-12-09 — About replaced with owner photo and text; FAQ 3 / 2 / 1
+On `feat/faq-section`.
+
+**Owner requests:** (1) did not like the About section: use the supplied photo with the supplied text; (2) FAQ: 3 vans centred on large screens, 2 on tablets, 1 on phones.
+
+**Done**
+- `public/images/about/ribal-delivery-doorstep.webp` (owner photo, converted from PNG with Next's bundled `sharp`, 236 KB). About rewritten (D-048, D-049); messages `about.*` replaced (EN verbatim from the owner, NL draft). `CheckList` removed (no longer used). Coverage "Netherlands and international" now confirmed in content.md.
+- FAQ cards sized to exactly 1 / 2 / 3 per view inside the container (D-050).
+
+**Validation (executed, production build, headless Chrome, `/nl`)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed.
+- About at 1440 and 390 checked by screenshot. FAQ at 1440 / 768 / 390: three / two / one van visible, first card aligned with the container, Next moves one card, end counter "08 / 08", no overflow, no exceptions.
+
+**Open items:** nav label "Over ons & wagenpark" now points to a section without a fleet block (rename to "Over ons"?); FAQ open topics (D-047); KvK and van models to confirm.
+
+---
+
 ## 2026-12-09 — FAQ slider with van-shaped cards
 Branch `feat/faq-section`, stacked on `feat/about-section` (`7e6a96c`).
 

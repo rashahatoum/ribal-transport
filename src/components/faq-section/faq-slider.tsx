@@ -85,10 +85,11 @@ export function FaqSlider({ items, labels }: FaqSliderProps) {
         tabIndex={0}
         aria-label={labels.region}
         onScroll={onScroll}
-        className="relative -mx-gutter flex snap-x snap-mandatory gap-5 overflow-x-auto border-b-2 border-dashed border-fg-accent-inverse/45 px-gutter pt-3 scroll-px-gutter [scrollbar-width:none] sm:gap-6 [&::-webkit-scrollbar]:hidden"
+        className="relative flex snap-x snap-mandatory gap-6 overflow-x-auto border-b-2 border-dashed border-fg-accent-inverse/45 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {items.map((item, i) => (
-          <li key={item.q} className="flex w-[86%] shrink-0 snap-start sm:w-[22rem] lg:w-[24rem]">
+          // Exactly 1 / 2 / 3 vans per view (phone / tablet / desktop), aligned to the container.
+          <li key={item.q} className="flex w-full shrink-0 snap-start sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]">
             <VanCard tone={i % 2 === 0 ? "light" : "dark"} label={String(i + 1).padStart(2, "0")} bobDelay={`${-0.8 * i}s`} className="w-full">
               <h3 className="text-heading-sm">{item.q}</h3>
               <p className={i % 2 === 0 ? "mt-3 text-body-sm text-fg-muted" : "mt-3 text-body-sm text-fg-inverse-muted"}>{item.a}</p>

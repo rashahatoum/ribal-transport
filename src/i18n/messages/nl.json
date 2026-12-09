@@ -205,32 +205,17 @@
     }
   },
   "about": {
-    "eyebrow": "Over ons & wagenpark",
-    "title": "Persoonlijk vervoer waar je op kunt rekenen",
+    "eyebrow": "Over Ribal Transport",
+    "titleLead": "Meer dan transport.",
+    "titleAccent": "Een belofte van zorg.",
     "paragraphs": [
-      "Ribal Transport vervoert meubels, goederen en verhuisspullen voor particulieren en bedrijven. Elke opdracht begint met een duidelijke afspraak en is pas klaar als alles goed is afgeleverd.",
-      "We werken persoonlijk en overzichtelijk: je hebt direct contact via WhatsApp, krijgt vooraf een offerte op maat en weet precies wanneer we komen."
+      "Bij Ribal Transport geloven we dat elke levering meer vervoert dan alleen goederen: ze draagt vertrouwen.",
+      "We bieden betrouwbare, flexibele en professionele transportoplossingen voor particulieren en bedrijven, zowel binnen Nederland als internationaal.",
+      "Van één meubelstuk tot een complete verhuizing: we benaderen elk transport met zorg, oog voor detail en persoonlijke aandacht voor jouw wensen.",
+      "Ons doel is eenvoudig: transport moeiteloos maken, van het eerste gesprek tot de eindbestemming."
     ],
-    "commitments": [
-      "Vooraf een offerte op maat; jij beslist",
-      "Direct contact via WhatsApp, van aanvraag tot levering",
-      "Datum en tijd in overleg",
-      "Elke lading zorgvuldig behandeld, ingeladen en vastgezet"
-    ],
-    "fleet": {
-      "title": "Ons wagenpark",
-      "text": "Twee bestelbussen in Ribal-kleuren, voor meubels, verhuizingen en zakelijke ritten.",
-      "vehicles": {
-        "sprinter": {
-          "name": "Mercedes-Benz Sprinter",
-          "detail": "Zwart"
-        },
-        "transit": {
-          "name": "Ford Transit",
-          "detail": "Wit"
-        }
-      }
-    }
+    "closing": "Uw spullen. Onze verantwoordelijkheid.",
+    "imageAlt": "Een chauffeur van Ribal Transport draagt een doos naar een open voordeur, met de zwarte en de witte Ribal-bus geparkeerd achter hem"
   },
   "faq": {
     "eyebrow": "Veelgestelde vragen",

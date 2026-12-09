@@ -1,17 +1,13 @@
 import Image from "next/image";
-import { CheckList } from "@/components/ui/check-list";
 import { Container } from "@/components/ui/container";
 import { sectionIds } from "@/config/navigation";
-import { vehicles } from "@/config/vehicles";
 import { getDictionary } from "@/i18n/dictionaries";
 
-/** Fleet order in the panel: the black van first, as on the company card. */
-const fleet = ["sprinter", "transit"] as const;
-
 /**
- * About & fleet (`#about`): who we are and how we work (left), and the two
- * vans on a dashed "road" line (right). Only confirmed facts: no founding
- * year, team size, statistics, capacities or certifications.
+ * About (`#about`): the owner's photo (driver delivering at the door, both
+ * vans behind) beside the owner-supplied text, closing with the brand line.
+ * Phones: photo above the text in its full 16:9 frame. Desktop: photo fills
+ * the column height, cropped towards the driver and the door.
  */
 export async function AboutSection() {
   const dict = await getDictionary();
@@ -19,53 +15,28 @@ export async function AboutSection() {
 
   return (
     <section id={sectionIds.about} aria-labelledby="about-title" className="border-t border-line-inverse py-section">
-      <Container className="grid grid-cols-1 items-center gap-x-16 gap-y-12 lg:grid-cols-2">
-        <div>
+      <Container className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-2 lg:items-stretch">
+        <div className="relative aspect-video overflow-hidden rounded-panel shadow-lg ring-1 ring-line-inverse lg:aspect-auto lg:min-h-[32rem]">
+          <Image
+            src="/images/about/ribal-delivery-doorstep.webp"
+            alt={t.imageAlt}
+            fill
+            sizes="(min-width: 80rem) 600px, (min-width: 64rem) 46vw, 92vw"
+            className="object-cover object-[62%_center]"
+          />
+        </div>
+
+        <div className="lg:py-4">
           <p className="text-eyebrow text-fg-accent-inverse">{t.eyebrow}</p>
           <h2 id="about-title" className="mt-4 text-heading-xl">
-            {t.title}
+            {t.titleLead} <span className="text-fg-accent-inverse">{t.titleAccent}</span>
           </h2>
-          <div className="mt-5 max-w-prose space-y-4 text-body-lg text-fg-inverse-muted">
+          <div className="mt-6 max-w-prose space-y-4 text-body-lg text-fg-inverse-muted">
             {t.paragraphs.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}
           </div>
-          <CheckList items={t.commitments} className="mt-8" />
-        </div>
-
-        <div className="rounded-panel bg-inverse-raised p-6 ring-1 ring-line-inverse sm:p-8">
-          <h3 className="text-eyebrow text-fg-accent-inverse">{t.fleet.title}</h3>
-          <p className="mt-3 text-body text-fg-inverse-muted">{t.fleet.text}</p>
-
-          <ul className="mt-8 grid grid-cols-2 gap-4 sm:gap-6">
-            {fleet.map((key) => {
-              const vehicle = vehicles[key];
-              const item = t.fleet.vehicles[key];
-              return (
-                <li key={key}>
-                  {/* Same box for both photos, aligned to the bottom, so both vans stand on one road line. */}
-                  <div className="relative aspect-3/2 px-1 sm:px-2">
-                    <div className="relative z-10 size-full">
-                      <Image
-                        src={vehicle.src}
-                        fill
-                        alt={dict.vehicleDriveIn[key].alt}
-                        sizes="(min-width: 64rem) 260px, 45vw"
-                        className="object-contain object-bottom"
-                      />
-                    </div>
-                    {/* Road under the wheels, echoing the navbar's dashed line. */}
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 bottom-0.5 border-t-2 border-dashed border-fg-accent-inverse/55"
-                    />
-                  </div>
-                  <p className="mt-4 text-label text-fg-inverse">{item.name}</p>
-                  <p className="text-body-sm text-fg-inverse-muted">{item.detail}</p>
-                </li>
-              );
-            })}
-          </ul>
+          <p className="mt-8 border-l-2 border-fg-accent-inverse pl-5 text-heading-sm text-fg-inverse">{t.closing}</p>
         </div>
       </Container>
     </section>

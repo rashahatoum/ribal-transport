@@ -4,12 +4,20 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { businessPhone, company } from "@/config/contact";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { pageMetadata } from "@/lib/metadata";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const dict = await getDictionary();
+  const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
+  const { metaTitle, metaDescription } = dict.privacy;
   return {
-    title: `${dict.privacy.metaTitle} | ${dict.metadata.title}`,
-    description: dict.privacy.metaDescription,
+    title: metaTitle,
+    ...pageMetadata({
+      locale,
+      dict,
+      path: "/privacy",
+      title: `${metaTitle} | ${dict.metadata.title}`,
+      description: metaDescription,
+    }),
   };
 }
 

@@ -3,6 +3,7 @@ import { FaqSection } from "@/components/faq-section/faq-section";
 import { Hero } from "@/components/hero/hero";
 import { HowItWorksSection } from "@/components/how-it-works-section/how-it-works-section";
 import { QuoteSection } from "@/components/quote-section/quote-section";
+import { BusinessJsonLd } from "@/components/seo/business-json-ld";
 import { ServicesSection } from "@/components/services-section/services-section";
 import { WhyUsSection } from "@/components/why-us-section/why-us-section";
 
@@ -16,6 +17,7 @@ export default function Home() {
       <WhyUsSection />
       <AboutSection />
       <FaqSection />
+      <BusinessJsonLd />
     </main>
   );
 }

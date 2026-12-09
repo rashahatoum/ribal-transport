@@ -3,7 +3,25 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). About and FAQ merged (owner-approved). All landing sections up to the FAQ are built. Footer and draft privacy page built on `feat/footer-privacy` (awaiting review). Next: favicon, SEO metadata and launch checks. Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). About and FAQ merged (owner-approved). All landing sections up to the FAQ are built. Footer and draft privacy page merged (`55e4202`, owner-approved). Favicon, SEO metadata and share image on `feat/seo-metadata` (awaiting review). Next: launch checks. Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+
+---
+
+## 2026-12-09 — Favicon, SEO metadata and share image
+Branch `feat/seo-metadata` from `main` (`55e4202`, after merging `feat/footer-privacy` with owner approval).
+
+**Done**
+- Icons from the logo monogram: `src/app/icon.svg`, `favicon.ico`, `apple-icon.png` (D-058). Share image `public/images/og/ribal-transport-og.jpg` (D-059).
+- `config/site.ts` (`siteUrl` from `SITE_URL`, `ogImage`), `lib/metadata.ts` (`pageMetadata()`), layout + privacy metadata, `app/sitemap.ts`, `app/robots.ts`, `components/seo/business-json-ld.tsx` on the home page; messages `metadata.{tagline,description,ogImageAlt}` (D-060).
+
+**Validation (executed, production build with `SITE_URL=https://example.test`)**
+- `tsc --noEmit`, `npm run lint`, `npm run build` passed; icons, robots and sitemap prerendered static.
+- curl: `/favicon.ico`, `/icon.svg`, `/apple-icon.png`, OG image, `/robots.txt`, `/sitemap.xml` return 200 with correct types; `/nl/privacy` and `/en` heads contain the localized title, description, canonical, hreflang (en, nl, x-default), Open Graph and Twitter tags and the icon links; JSON-LD valid JSON.
+- Not tested: real social previews (needs a public URL), Google Rich Results test.
+
+**Open items:** production domain (D-061, set `SITE_URL`); native Dutch review of the meta copy.
+
+**Next recommended action:** owner review; then launch checks (restore the business WhatsApp number in the form, D-038; domain; hosting).
 
 ---
 

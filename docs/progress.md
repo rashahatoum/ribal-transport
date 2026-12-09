@@ -3,7 +3,7 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` has the design system, navbar, vehicle drive-in and hero. Unpushed stack: `feat/hero-refinements` (ledger navbar, larger hero van, separate quote section) → `feat/quote-form` (multi-step quote form) → `feat/form-and-nav-tweaks` (3 steps, direct WhatsApp, NL/ENG codes). Next: owner tests with the test number, then push and merge the stack. Other sections and Maps are not built. **Before launch:** restore the business WhatsApp number (D-038).
+`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Next: the next landing-page section (services). Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
 
 ---
 

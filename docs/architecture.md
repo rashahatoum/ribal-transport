@@ -16,7 +16,8 @@ src/
       page.tsx                  Home page (hero + quote section so far)
   components/
     services-section/           ServicesSection (#services): intro, service cards, CTA
-    ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress, IconCard
+    how-it-works-section/       HowItWorksSection (#how-it-works): intro, four-step timeline, CTA
+    ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress, IconCard, StepTimeline
     brand/                      Logo (light/dark tone)
     language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer)
     site-header/                Navbar composition (server) + MobileMenu (client)

@@ -149,6 +149,29 @@
     },
     "closing": "Twijfel je welke dienst past? Beschrijf je lading en wij denken met je mee."
   },
+  "howItWorks": {
+    "eyebrow": "Zo werkt het",
+    "title": "Van aanvraag tot levering in vier stappen",
+    "lead": "Jij vertelt wat er vervoerd moet worden, wij reageren persoonlijk via WhatsApp. Je bevestigt pas als de offerte je bevalt.",
+    "steps": {
+      "request": {
+        "title": "Vraag een offerte aan",
+        "text": "Vul je gegevens, de route en de lading in."
+      },
+      "send": {
+        "title": "Verstuur via WhatsApp",
+        "text": "WhatsApp opent met je aanvraag klaar om te versturen. Voeg als het kan foto's van de spullen toe."
+      },
+      "quote": {
+        "title": "Ontvang je offerte",
+        "text": "We reageren in WhatsApp met een persoonlijke offerte op basis van je route en lading, en vragen na wat nog onduidelijk is."
+      },
+      "confirm": {
+        "title": "Bevestig en wij rijden",
+        "text": "Akkoord met de offerte? Spreek een datum en tijd af en wij zorgen voor het transport."
+      }
+    }
+  },
   "vehicleDriveIn": {
     "hint": "Tik op de bus en zie hem binnenrijden",
     "transit": {

@@ -149,6 +149,29 @@
     },
     "closing": "Not sure which service fits? Describe your load and we will think along with you."
   },
+  "howItWorks": {
+    "eyebrow": "How it works",
+    "title": "From request to delivery in four steps",
+    "lead": "You tell us what needs moving, we reply personally via WhatsApp. You only confirm once the quote suits you.",
+    "steps": {
+      "request": {
+        "title": "Request a quote",
+        "text": "Fill in your details, the route and what needs moving."
+      },
+      "send": {
+        "title": "Send via WhatsApp",
+        "text": "WhatsApp opens with your request ready to send. Add photos of the items if you can."
+      },
+      "quote": {
+        "title": "Receive your quote",
+        "text": "We reply in WhatsApp with a personal quote based on your route and load, and ask about anything that is unclear."
+      },
+      "confirm": {
+        "title": "Confirm and we drive",
+        "text": "Happy with the quote? Agree on a date and time, and we take care of the transport."
+      }
+    }
+  },
   "vehicleDriveIn": {
     "hint": "Tap the van to see it drive in",
     "transit": {

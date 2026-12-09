@@ -3,7 +3,21 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Branch `feat/services-section` (not pushed) adds the services section. Next: owner review, merge, then "How it works". Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services section merged (`73d3763`, owner-approved). Branch `feat/how-it-works` (not pushed) adds "How it works". Next: owner review, merge, then "Why choose us". Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+
+---
+
+## 2026-12-09 — How it works section
+Branch `feat/how-it-works` from `main` (`73d3763`, after merging `feat/services-section` with owner approval).
+
+**Done**
+- Shared `components/ui/step-timeline.tsx`; `components/how-it-works-section/how-it-works-section.tsx` after the services section; messages `howItWorks.*` (EN + draft NL). Four steps match the real quote flow; no promises on response time or prices (D-043, PROPOSED). No dependencies added.
+
+**Validation (executed, production build, headless Chrome)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed.
+- `/nl` 390 and 1440, `/en` 1024: no horizontal overflow; 4 equal columns with a horizontal line on desktop, vertical line on phones; screenshots checked.
+
+**Next recommended action:** owner review; merge; then "Why choose us" (values from the card only).
 
 ---
 

@@ -17,6 +17,7 @@ src/
   components/
     services-section/           ServicesSection (#services): intro, service cards, CTA
     how-it-works-section/       HowItWorksSection (#how-it-works): intro, four-step timeline, CTA
+    why-us-section/             WhyUsSection: card slogan, six brand values (IconCard plain)
     ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress, IconCard, StepTimeline
     brand/                      Logo (light/dark tone)
     language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer)

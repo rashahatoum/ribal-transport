@@ -172,6 +172,38 @@
       }
     }
   },
+  "whyUs": {
+    "eyebrow": "Why Ribal Transport",
+    "titleLead": "Your transport.",
+    "titleAccent": "Our responsibility.",
+    "lead": "What you can expect from us, from the first message to delivery.",
+    "values": {
+      "reliable": {
+        "title": "Reliable",
+        "text": "What we agree is what we do. You know where you stand."
+      },
+      "punctual": {
+        "title": "Punctual",
+        "text": "We plan ahead and arrive at the time we agreed."
+      },
+      "safe": {
+        "title": "Safe",
+        "text": "Your items are loaded, strapped and handled with care."
+      },
+      "flexible": {
+        "title": "Flexible",
+        "text": "Small or large loads, private or business: we look for a solution that fits."
+      },
+      "tailored": {
+        "title": "Tailored",
+        "text": "Every quote is based on your route and your load."
+      },
+      "professional": {
+        "title": "Professional",
+        "text": "Clear communication and a careful approach from start to finish."
+      }
+    }
+  },
   "vehicleDriveIn": {
     "hint": "Tap the van to see it drive in",
     "transit": {

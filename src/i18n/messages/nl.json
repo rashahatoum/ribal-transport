@@ -172,6 +172,38 @@
       }
     }
   },
+  "whyUs": {
+    "eyebrow": "Waarom Ribal Transport",
+    "titleLead": "Uw transport.",
+    "titleAccent": "Onze verantwoordelijkheid.",
+    "lead": "Wat je van ons mag verwachten, van het eerste bericht tot de levering.",
+    "values": {
+      "reliable": {
+        "title": "Betrouwbaar",
+        "text": "Wat we afspreken, doen we. Je weet waar je aan toe bent."
+      },
+      "punctual": {
+        "title": "Punctueel",
+        "text": "We plannen vooruit en komen op de afgesproken tijd."
+      },
+      "safe": {
+        "title": "Veilig",
+        "text": "Je spullen worden zorgvuldig ingeladen, vastgezet en behandeld."
+      },
+      "flexible": {
+        "title": "Flexibel",
+        "text": "Kleine of grote lading, particulier of zakelijk: we zoeken een oplossing die past."
+      },
+      "tailored": {
+        "title": "Op maat",
+        "text": "Elke offerte is gebaseerd op jouw route en jouw lading."
+      },
+      "professional": {
+        "title": "Professioneel",
+        "text": "Duidelijke communicatie en een zorgvuldige aanpak, van begin tot eind."
+      }
+    }
+  },
   "vehicleDriveIn": {
     "hint": "Tik op de bus en zie hem binnenrijden",
     "transit": {

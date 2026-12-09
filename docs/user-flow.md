@@ -15,7 +15,7 @@ PROPOSED (D-004), open to refinement. Section anchors are used by the navbar.
 | 02b | Quote | `#quote` | Intro + multi-step form, directly after the hero (owner change, D-030b). | Yes (D-039) |
 | 03 | Services | `#services` | Five confirmed services as icon cards + CTA to `#quote` (D-041, D-042) | Yes |
 | 04 | How it works | `#how-it-works` | Four steps: request → send via WhatsApp (with photos) → personal quote → confirm date and transport (D-043). No implied instant pricing. | Yes |
-| 05 | Why choose us | — | Reliability, safe handling, flexibility, punctuality, personal service. No invented certifications, insurance, stats, ratings or years. | No |
+| 05 | Why choose us | — | Reliability, safe handling, flexibility, punctuality, personal service. No invented certifications, insurance, stats, ratings or years. Card slogan + six values (D-044). | Yes |
 | 06 | About & fleet | `#about` | Company approach; black Mercedes van, white Ford van (models/specs unconfirmed) | No |
 | 07 | FAQ | `#faq` | Answers backed by confirmed company information only | No |
 | 08 | Final CTA | — | Invitation to request a quote / contact | No |

@@ -3,7 +3,21 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services section merged (`73d3763`, owner-approved). Branch `feat/how-it-works` (not pushed) adds "How it works". Next: owner review, merge, then "Why choose us". Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services and "How it works" merged (`967c9c6`, owner-approved). Branch `feat/why-choose-us` (not pushed) adds "Why choose us". Next: owner review, merge, then "About & fleet". Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+
+---
+
+## 2026-12-09 — Why choose us section
+Branch `feat/why-choose-us` from `main` (`967c9c6`, after merging `feat/how-it-works` with owner approval).
+
+**Done**
+- `IconCard` gained `variant="plain"`; new `components/why-us-section/why-us-section.tsx` after "How it works"; messages `whyUs.*` (EN + draft NL). Heading = the card slogan; six values from the card only (D-044, PROPOSED). No dependencies.
+
+**Validation (executed, production build, headless Chrome)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed.
+- `/nl` at 390, 1024, 1440 and `/en` at 768, 1280: no horizontal overflow. First desktop screenshot showed the period of "verantwoordelijkheid." wrapping alone; fixed with equal columns and the gold half on its own line, re-checked at 1024 and 1440.
+
+**Next recommended action:** owner review; merge; then "About & fleet" (needs confirmed facts: what can be said about the company and the two vans).
 
 ---
 

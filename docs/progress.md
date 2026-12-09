@@ -16,7 +16,7 @@ Branch `fix/copy-proofread` from `main` (`8cfd892`, after merging `feat/seo-meta
 
 **Validation:** `tsc --noEmit`, `npm run lint`, `npm run build` passed.
 
-**Open items:** native Dutch review; owner to confirm the *je* form for the slogans.
+**Open items:** native Dutch review. The *je* form is provisionally approved by the owner.
 
 ---
 

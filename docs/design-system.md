@@ -123,7 +123,7 @@ PROPOSED (D-016).
 ## 6. Shape and elevation
 - **Radius:** `rounded-xs` 2px (hairline details), `rounded-sm` 4px (media), `rounded-md` 8px (cards, dialogs), `rounded-control` 10px (buttons, fields, segmented controls; owner asked for softer buttons), `rounded-panel` 16px (floating navbar, large panels), `rounded-full` (status dots only). No pill buttons. Nested elements use a smaller radius than their container.
 - **Shadows** are olive-tinted and used rarely, with flat surfaces as the default: `shadow-sm` (subtle separation), `shadow-md` (floating elements: navbar, sticky form summary), `shadow-lg` (menus, dialogs).
-- **Glass** (`glass-light`, D-029): 94% beige with `blur(20px) saturate(140%)`, a 1px cream/60% edge and `shadow-lg`. Only for elements floating over content (the navbar). The glass is painted on `::before` so fixed descendants still position against the viewport. Falls back to solid beige without `backdrop-filter` support. At 94% opacity muted text stays ≥ 4.5:1 (4.64) even over the olive page. (The earlier olive `glass-inverse` was removed.)
+- **Glass** (`glass-light`, D-029b): 97% ivory (warm white) with `blur(20px) saturate(140%)`, a 1px warm-white/70% edge and `shadow-lg`. Only for elements floating over content (the navbar). The glass is painted on `::before` so fixed descendants still position against the viewport. Falls back to solid ivory without `backdrop-filter` support. Muted text stays 5.54:1 even over the olive page. (The earlier olive `glass-inverse` was removed.)
 
 ## 7. Components
 
@@ -140,15 +140,18 @@ Sizes: `btn-sm` 40px, `btn-md` 44px, `btn-lg` 56px (mobile full-width CTAs). The
 ### Page surfaces (D-029)
 The page is dark olive: `<body>` carries `scheme-inverse` (cream text, gold focus ring, darker vehicle ground shadow via `--vehicle-shadow`). Light islands such as the quote form card use `scheme-light` (ivory, ink text, dark-gold focus ring) with `rounded-panel` and `shadow-lg`.
 
-### Hero (D-030, D-031)
-Eyebrow in `fg-accent-inverse`, `heading-xl` title, `body-lg` lead in `fg-inverse-muted`. Desktop (`lg`): text and form card left, van right. Phones: van cropped after the logo's R, bleeding off the right edge, then a full-width `btn-lg` CTA to the form. The form card is a visual placeholder: step label, three-segment progress (gold = current), address fields with a map-pin icon, full-width primary "Next" and a WhatsApp note.
+### Hero (D-030b, D-031)
+Eyebrow in `fg-accent-inverse`, `heading-xl` title, `body-lg` lead in `fg-inverse-muted`, `btn-lg` CTA to `#quote`. Desktop (`lg`): text + CTA in 5 columns, the van in 7 columns reaching into the right gutter, hero at least one screen tall. Phones: van cropped after the logo's R, bleeding off the right edge, then a full-width CTA.
+
+### Quote section (D-030b)
+Own section after the hero, separated by a `line-inverse` hairline. Desktop: intro (eyebrow, `heading-xl`, lead; sticky) left, form card right; stacked on smaller screens. The form card is a visual placeholder: step label, three-segment progress (gold = current), address fields with a map-pin icon, full-width primary "Next" and a WhatsApp note.
 
 ### Form fields
 `field` for inputs, selects and textareas: 48px minimum height, warm-white fill, `line-input` border, hover darkens, focus = dark-gold border plus a soft gold ring. `aria-invalid="true"` turns the border to `error`. Labels use `text-label`; hints and errors use `text-body-sm` (`text-error` for errors), linked with `aria-describedby`. Never rely on color alone: errors always have text.
 
 ### Navbar
 Implemented in `src/components/site-header/` (D-017b, D-017c) from shared components.
-- **Bar:** floating beige `glass-light` bar (D-029: 94% beige, 20px blur, cream hairline, `shadow-lg`), `rounded-panel`, inset 12px (mobile) / 16px (desktop) from the viewport edges, sticky; 64px mobile, 72px desktop. Logo `ribal-logo.webp` (green + gold) at 36/44px height. Links `fg-muted` → `fg` on hover; menu toggle in ink with the short gold line. The CTA sits close to the right edge so its radius nests inside the bar's.
+- **Bar:** floating warm-white `glass-light` bar (D-029b: 97% ivory, 20px blur, white hairline, `shadow-lg`), `rounded-panel`, inset 12px (mobile) / 16px (desktop) from the viewport edges, sticky; 64px mobile, 72px desktop. Logo `ribal-logo.webp` (green + gold) at 36/44px height. Links `fg-muted` → `fg` on hover; menu toggle in ink with the short gold line. The CTA sits close to the right edge so its radius nests inside the bar's.
 - **Desktop (≥ `nav`):** centered `text-nav` links in `fg-inverse-muted`, `fg-inverse` with a lane underline on hover. **Language dropdown** (`LanguageDropdown`): a quiet button with globe icon, current code and a caret that flips when open; it opens a small light `surface` panel (`rounded-control`, `shadow-lg`, `line` ring) with a "Taal / Language" eyebrow and the language names; the current one is cream with a gold check. Panel fades and rises 4px in. `ButtonLink` CTA (`btn-primary btn-md`, arrow).
 - **Tablet (`sm`–`nav`):** logo, CTA, menu toggle. **Mobile (< `sm`):** logo and toggle.
 - **Mobile menu:** full-height olive panel (`scheme-inverse`) behind the beige bar; `heading-lg` links numbered `01–04` in gold eyebrow type with a nudging arrow. A "Taal / Language" eyebrow above a stacked language list (`LanguageList`, same row rhythm as the links, gold check on the current one), and a full-width `btn-lg` CTA pinned at the bottom (phones only; from `sm` the CTA is already in the bar). The panel sits behind the floating bar.

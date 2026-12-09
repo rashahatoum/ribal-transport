@@ -13,7 +13,7 @@ src/
     globals.css                 Design tokens (primitives + semantic @theme), base styles, component utilities
     [lang]/
       layout.tsx                Root layout: <html lang>, font, SiteHeader, static params, metadata
-      page.tsx                  Home page (hero only so far)
+      page.tsx                  Home page (hero + quote section so far)
   components/
     ui/                         Shared generic primitives: ButtonLink, Container
     brand/                      Logo (light/dark tone)
@@ -22,6 +22,7 @@ src/
     vehicle-drive-in/           VehicleDriveIn (server) + DriveInButton (client) + CSS module with the keyframes
     quote-form/                 QuoteFormPreview: static visual placeholder of the form (no logic yet)
     hero/                       Hero section composition (server)
+    quote-section/              Quote section (#quote): intro + form card (server)
   config/
     navigation.ts               Section ids, primary nav items, quote anchor (shared by header, sections, footer)
     vehicles.ts                 Vehicle photos, wheel-layer geometry, drive-in timing, horn (typed)

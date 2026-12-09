@@ -11,7 +11,8 @@ PROPOSED (D-004), open to refinement. Section anchors are used by the navbar.
 | # | Section | Anchor | Purpose | Built |
 |---|---|---|---|---|
 | 01 | Navbar | — | Logo, section links, EN/NL switcher, "Request a quote" CTA | Yes (PROPOSED design) |
-| 02 | Hero & quote form | `#quote` | Value proposition, vehicle, multi-step form. Desktop: content + vehicle beside form. Mobile: vehicle + CTA scrolling to form below. `#quote` is on the form card. | Layout yes (D-030); form is a static placeholder |
+| 02 | Hero | — | Value proposition, CTA to `#quote`, large drive-in van (D-030b). | Yes |
+| 02b | Quote | `#quote` | Intro + multi-step form, directly after the hero (owner change, D-030b). | Layout yes; form is a static placeholder |
 | 03 | Services | `#services` | Five confirmed services | No |
 | 04 | How it works | `#how-it-works` | Submit details → personalized quote via WhatsApp → confirm and arrange. No implied instant pricing. | No |
 | 05 | Why choose us | — | Reliability, safe handling, flexibility, punctuality, personal service. No invented certifications, insurance, stats, ratings or years. | No |

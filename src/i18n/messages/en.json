@@ -26,6 +26,11 @@
     "title": "Reliable transport, across the Netherlands and beyond",
     "lead": "Furniture, goods, moves and business deliveries. Tell us what needs moving and receive a personal quote via WhatsApp."
   },
+  "quoteSection": {
+    "eyebrow": "Your quote",
+    "title": "Tell us what needs moving",
+    "lead": "Fill in the route and the details of your shipment. You check everything, send it to us yourself via WhatsApp, and we reply with a personal quote."
+  },
   "quoteForm": {
     "title": "Request a quote",
     "stepOf": "Step {current} of {total}",

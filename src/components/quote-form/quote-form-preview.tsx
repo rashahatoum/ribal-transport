@@ -41,7 +41,7 @@ export function QuoteFormPreview({ labels, id, className }: QuoteFormPreviewProp
   return (
     <div id={id} className={cx("scheme-light rounded-panel p-6 shadow-lg sm:p-8", className)}>
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h2 className="text-heading-md">{labels.title}</h2>
+        <h3 className="text-heading-md">{labels.title}</h3>
         <p className="text-eyebrow text-fg-accent">{stepText}</p>
       </div>
 

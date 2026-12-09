@@ -26,6 +26,11 @@
     "title": "Betrouwbaar transport, in Nederland en daarbuiten",
     "lead": "Meubels, goederen, verhuizingen en zakelijke leveringen. Vertel ons wat er vervoerd moet worden en ontvang een persoonlijke offerte via WhatsApp."
   },
+  "quoteSection": {
+    "eyebrow": "Jouw offerte",
+    "title": "Vertel ons wat er vervoerd moet worden",
+    "lead": "Vul de route en de details van je lading in. Je controleert alles, stuurt het zelf via WhatsApp naar ons en wij reageren met een persoonlijke offerte."
+  },
   "quoteForm": {
     "title": "Offerte aanvragen",
     "stepOf": "Stap {current} van {total}",

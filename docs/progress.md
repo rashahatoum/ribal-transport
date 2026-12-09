@@ -3,7 +3,26 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-Design system, navbar, vehicle drive-in and hero (olive page, beige navbar, van + static form placeholder) are merged into `main` (fast-forward from `feat/vehicle-drive-in` → `feat/hero-section`, approved by the owner 2026-12-08); the task branches are deleted locally and on GitHub. Next: owner feedback on the hero, then the real multi-step quote form on a new branch from `main`. Other sections, Maps and WhatsApp handoff are not built.
+`main` has the design system, navbar, vehicle drive-in and hero. Branch `feat/hero-refinements` (not yet pushed) has the warm-white navbar, a larger hero van and the quote form in its own section. Next: owner review, merge, then the real multi-step quote form (structure and validation decisions first). Other sections, Maps and WhatsApp handoff are not built.
+
+---
+
+## 2026-12-09 — Hero refinements: white navbar, bigger van, separate quote section
+Branch `feat/hero-refinements` from `main` (`1ed0d3a`).
+
+**Owner requests:** white in the navbar background; bigger van on laptops; move the form to the next section; Arabic version of the content (given in chat only, not added to the site); recommendation for the next step.
+
+**Done**
+- `glass-light`: 97% ivory instead of 94% beige (D-029b).
+- Hero: form removed; text + CTA (5 cols) and van (7 cols into the gutter), at least one screen tall on desktop; CTA visible at all sizes (D-030b). Van width 568 → 702px at 1440, 440 → 553px at 1024.
+- New `components/quote-section/quote-section.tsx` (`#quote` moved from the card to the section); form card title is now `h3`. Messages `quoteSection.*` (EN + draft NL).
+
+**Validation (executed, production build, headless Chrome, `/nl`)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed.
+- 360 / 768 / 1024 / 1440px: no horizontal overflow at rest or mid-drive; autoplay and replay work; no exceptions. Screenshots: hero at 1440 / 1024 / 360, quote section at 1440.
+- Contrast: muted nav text 5.54:1.
+
+**Next recommended action:** owner review; merge; then decide the quote-form details (step contents, required fields, size options) and build the real form.
 
 ---
 

@@ -7,6 +7,21 @@ Latest checkpoint first. Each entry: what was done, files, validation, open item
 
 ---
 
+## 2026-12-17 — Hostinger build fix
+Branch `fix/hostinger-build`, stacked on `chore/production-domain` (`3ea26b9`).
+
+**Context:** the owner created a Hostinger Node.js app from the GitHub repo (`main`, Node 22, `npm run build`, env `SITE_URL`). The first build failed: the Tailwind loader's child processes could not connect to Turbopack over loopback (`ECONNREFUSED 127.0.0.1`), which the Hostinger sandbox blocks.
+
+**Done:** `next.config.ts`: `experimental.turbopackPluginRuntimeStrategy: "workerThreads"` (D-064).
+
+**Validation (executed, local, Node 22.14)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed; the build lists the option and the CSS output contains the Tailwind utilities and module styles.
+- Not tested: the Hostinger sandbox itself (cannot be reproduced locally); the fix is confirmed only when its next build passes.
+
+**Next recommended action:** push and merge `chore/production-domain` and this branch into `main`, redeploy on Hostinger, then check the running site and connect the domain.
+
+---
+
 ## 2026-12-17 — Production domain
 Branch `chore/production-domain` from `main` (`9f42802`).
 

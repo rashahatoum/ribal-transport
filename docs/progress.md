@@ -25,7 +25,7 @@ Branch `chore/production-domain` from `main` (`9f42802`).
 
 **Hosting (owner, same day):** an existing Hostinger shared plan (LiteSpeed, Frankfurt, by its limits Premium). Options and recommendation recorded in D-063.
 
-**Next recommended action:** owner decides the hosting approach (D-063); if static export is approved, try it on its own branch (export config, `.htaccess` language redirect, images), then deploy, point DNS and run the launch checks.
+**Next recommended action:** merge this branch so `main` carries the domain; owner confirms the hPanel Node.js option is included in the plan and connects the GitHub repo (D-063); then connect the domain and run the launch checks. Static export only if Node.js is not available.
 
 ---
 

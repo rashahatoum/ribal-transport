@@ -7,6 +7,22 @@ Latest checkpoint first. Each entry: what was done, files, validation, open item
 
 ---
 
+## 2026-12-17 — Next.js security update
+Branch `chore/next-security-update` from `main` (`b0432f1`).
+
+**Context:** the Hostinger dependency scan listed eight advisories for `next@16.5.1` (published 2026-12-15) and offered "Auto-fix". Fixed in the repo instead (D-065).
+
+**Done:** `next` and `eslint-config-next` pinned to 16.5.2 (`package.json`, `package-lock.json`). The lockfile was written with npm 11.21.3: the local npm 11.2.0 strips the `libc` fields from it.
+
+**Validation (executed, local, Node 22.14)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed; `npm audit`: 0 vulnerabilities.
+- `next start`: `/` → 307 to `/nl` or `/en` by `Accept-Language`; `/nl`, `/en`, `/nl/privacy`, `robots.txt`, `sitemap.xml`, `favicon.ico` → 200; unknown path → 404; image optimizer → 200.
+- Not tested: a browser pass of the pages on 16.5.2; the Hostinger build and its re-scan.
+
+**Next recommended action:** push and merge; Hostinger redeploys from `main`; confirm its scan is clean.
+
+---
+
 ## 2026-12-17 — Hostinger build fix
 Branch `fix/hostinger-build`, stacked on `chore/production-domain` (`3ea26b9`).
 

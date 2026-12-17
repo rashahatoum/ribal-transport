@@ -23,7 +23,9 @@ Branch `chore/production-domain` from `main` (`9f42802`).
 
 **Open items:** hosting platform and DNS (D-063); `www` → apex redirect at the host; business WhatsApp number in the form (D-038).
 
-**Next recommended action:** owner says which Hostinger product was bought; then choose the host, deploy, point DNS and run the launch checks.
+**Hosting (owner, same day):** an existing Hostinger shared plan (LiteSpeed, Frankfurt, by its limits Premium). Options and recommendation recorded in D-063.
+
+**Next recommended action:** owner decides the hosting approach (D-063); if static export is approved, try it on its own branch (export config, `.htaccess` language redirect, images), then deploy, point DNS and run the launch checks.
 
 ---
 

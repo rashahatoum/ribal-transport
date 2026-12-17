@@ -3,7 +3,27 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). About and FAQ merged (owner-approved). All landing sections up to the FAQ are built. Footer and draft privacy page merged (`55e4202`, owner-approved). Favicon, SEO metadata and share image merged (`8cfd892`). Copy proofread on `fix/copy-proofread`. Next: launch preparation (hosting, domain, real WhatsApp number). Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). About and FAQ merged (owner-approved). All landing sections up to the FAQ are built. Footer and draft privacy page merged (`55e4202`, owner-approved). Favicon, SEO metadata and share image merged (`8cfd892`). Copy proofread merged (`d3cc1d7`). Domain `ribaltransport.nl` registered at Hostinger and wired in on `chore/production-domain` (D-061). Next: launch preparation (hosting D-063, real WhatsApp number). Maps not built. **Before launch:** restore the business WhatsApp number (D-038).
+
+---
+
+## 2026-12-17 — Production domain
+Branch `chore/production-domain` from `main` (`9f42802`).
+
+**Owner:** bought `ribaltransport.nl` (no hyphen) at Hostinger.
+
+**Done**
+- `src/config/site.ts`: production builds default to `https://ribaltransport.nl`, development to `http://localhost:3000`; `SITE_URL` still overrides (D-061).
+- Decision log: D-061 updated; hosting platform recorded as PENDING (D-063).
+
+**Validation (executed)**
+- `npm ci` (no `node_modules` in this checkout; lockfile unchanged), `npm run typecheck`, `npm run lint`, `npm run build` passed.
+- Build output without `SITE_URL`: `robots.txt`, `sitemap.xml` and the `/nl` head (canonical, hreflang en/nl/x-default, `og:url`, `og:image`) all use `https://ribaltransport.nl`; no `localhost:3000` in the prerendered pages.
+- Not tested: the live domain (nothing is deployed yet).
+
+**Open items:** hosting platform and DNS (D-063); `www` → apex redirect at the host; business WhatsApp number in the form (D-038).
+
+**Next recommended action:** owner says which Hostinger product was bought; then choose the host, deploy, point DNS and run the launch checks.
 
 ---
 

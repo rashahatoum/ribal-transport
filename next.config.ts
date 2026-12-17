@@ -11,6 +11,17 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  // The canonical origin has no "www" (src/config/site.ts, decision log D-061).
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.ribaltransport.nl" }],
+        destination: "https://ribaltransport.nl/:path*",
+        permanent: true,
+      },
+    ];
+  },
   turbopack: {
     rules: {
       "*.css": {

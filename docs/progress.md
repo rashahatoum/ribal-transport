@@ -3,7 +3,21 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). About and FAQ merged (owner-approved). All landing sections up to the FAQ are built. Footer and draft privacy page merged (`55e4202`, owner-approved). Favicon, SEO metadata and share image merged (`8cfd892`). Copy proofread merged (`d3cc1d7`). Domain `ribaltransport.nl` registered at Hostinger and set as the production origin (D-061); `chore/production-domain` and `fix/hostinger-build` merged with owner approval on 2026-12-17. Next.js updated to 16.5.2 (security release, D-065), merged with owner approval. **The site is live at `https://ribaltransport.nl`** as a Hostinger Node.js app that builds from `main` (D-063, D-064), so every push to `main` can redeploy it. Next: restore the business WhatsApp number in the form (D-038), `www` → apex redirect, native Dutch review, client review of the privacy text. Maps not built. **Before announcing the site:** restore the business WhatsApp number (D-038).
+`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). About and FAQ merged (owner-approved). All landing sections up to the FAQ are built. Footer and draft privacy page merged (`55e4202`, owner-approved). Favicon, SEO metadata and share image merged (`8cfd892`). Copy proofread merged (`d3cc1d7`). Domain `ribaltransport.nl` registered at Hostinger and set as the production origin (D-061); `chore/production-domain` and `fix/hostinger-build` merged with owner approval on 2026-12-17. Next.js updated to 16.5.2 (security release, D-065), merged with owner approval. **The site is live at `https://ribaltransport.nl`** as a Hostinger Node.js app that builds from `main` (D-063, D-064), so every push to `main` can redeploy it. `www` redirects to the apex (D-066); `docs/live-deployment` and `fix/www-redirect` merged with owner approval. Next: native Dutch review, client review of the privacy text, FAQ open topics; the owner wants the business WhatsApp number restored last (D-038). Maps not built. **Before announcing the site:** restore the business WhatsApp number (D-038).
+
+---
+
+## 2026-12-17 — www redirect
+Branch `fix/www-redirect`, stacked on `docs/live-deployment` (`d5d94af`).
+
+**Owner:** add the `www` redirect now; keep the test WhatsApp number in the form until the end.
+
+**Done:** `next.config.ts`: `redirects()` rule matching host `www.ribaltransport.nl` → `https://ribaltransport.nl/:path*`, permanent (D-066).
+
+**Validation (executed, local `next start` with a spoofed `Host` header)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed.
+- Host `www.ribaltransport.nl`: `/`, `/nl`, `/en/privacy?x=1`, `/sitemap.xml` and a public image → 308 to the same path (and query) on `https://ribaltransport.nl`. Host `ribaltransport.nl` and `localhost`: unchanged (`/` → 307 by language, `/nl` → 200).
+- Not tested at commit time: the live host. It works only if the Hostinger CDN passes the `www` host header through; otherwise set the redirect in the Hostinger panel instead.
 
 ---
 

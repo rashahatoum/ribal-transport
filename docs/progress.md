@@ -9,9 +9,26 @@ Work of 2026-12-22, on two stacked local branches until the owner approves the p
 
 Address suggestions and "Use my location" (D-072) are live since 2026-12-22 (`main` `c5c839e`): the owner added `GOOGLE_MAPS_API_KEY` in Hostinger, enabled billing and a budget alert in Google Cloud, and both lookups were confirmed against the real Google APIs on the live site.
 
-Driving distance (D-073) is built on branch `feat/route-distance` (check `git log main`). It shows nothing until the owner enables Routes API in Google Cloud and adds it to the key's API restrictions; no redeploy is needed for that, only for the code.
+Driving distance (D-073) is live since 2026-12-22 (`main` `46c0114`) and confirmed against the real Routes API.
 
-Open: Routes API on the Google key and a first real test of the distance (D-073); business address and VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file.
+Open: business address and VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file.
+
+---
+
+## 2026-12-22 — Driving distance live; uncertain addresses
+Branch `fix/distance-uncertain-address`, from `main` `46c0114`.
+
+**Live check after the owner enabled Routes API on the same key and redeployed `46c0114`**
+- `/api/address/distance` with real answers, each in 0.1–0.35 s: Damrak 1 Amsterdam → Coolsingel 40 Rotterdam 80.4 km; within Amsterdam 4.1 km; Groningen → Maastricht 337 km; full addresses with postcode Amsterdam → Eindhoven 129 km; Rotterdam → Antwerp 101 km; a nonsense address and twice the same address `null`.
+- Full form pass in Chrome on the live site, `/nl` at 390 and `/en` at 1440, no canned answers: a real suggestion chosen with the keyboard, the line "Afstand over de weg: ongeveer 80 km" / "Driving distance: about 80 km" with the attribution, the WhatsApp message with "Afstand over de weg: ongeveer 80 km (Google Maps)" / "Distance by road: about 80 km (Google Maps)" after the addresses, no horizontal overflow, no exceptions. The last-step overflow fix is confirmed live.
+
+**Problem found:** "Dorpsstraat 12" without a town → Coolsingel 40 Rotterdam returned 655 km: Google placed the incomplete address somewhere far away and still gave a route.
+
+**Done:** the Routes request now also asks for `geocodingResults.origin.partialMatch` and `geocodingResults.destination.partialMatch`, and `drivingDistance()` returns no distance when Google reports a partial match for either address.
+
+**Validation:** typecheck, lint, build passed; with a placeholder key the endpoint still answers 502 and logs only the status. **Not validated:** the two new field-mask paths come from the reference's field list and could not be run locally (no real key). If Google rejects them, every distance request fails and the form shows no distance, so the live endpoint must be checked right after deployment and the commit reverted if needed. It is also unknown whether Google marks the "Dorpsstraat 12" case as a partial match at all; if not, the 655 km stays and the remaining protection is the word "about" and the owner reading both addresses.
+
+**Next:** push, redeploy, repeat the live distance checks including "Dorpsstraat 12".
 
 ---
 

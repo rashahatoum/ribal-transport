@@ -134,13 +134,22 @@ export async function reverseGeocode(latitude: number, longitude: number, langua
   return pickAddress(data.results ?? []);
 }
 
-type ComputeRoutesResponse = { routes?: Array<{ distanceMeters?: number }> };
+type GeocodedWaypoint = { partialMatch?: boolean };
+type ComputeRoutesResponse = {
+  routes?: Array<{ distanceMeters?: number }>;
+  geocodingResults?: { origin?: GeocodedWaypoint; destination?: GeocodedWaypoint };
+};
 
 /**
  * Routes API: driving distance in metres between two address texts, or `null`
- * when Google finds no route (unknown address, no road connection). Traffic is
- * ignored: the distance is for a quote, not for navigation. Never invent a
- * value here; without an answer the quote request simply has no distance.
+ * when Google finds no route (unknown address, no road connection) or says it
+ * could only match part of an address. Traffic is ignored: the distance is for
+ * a quote, not for navigation. Never invent a value here; without an answer the
+ * quote request simply has no distance.
+ *
+ * The partial-match check exists because an incomplete address still gets a
+ * route: "Dorpsstraat 12" without a town came back as 655 km from Rotterdam.
+ * A wrong distance in the request is worse than none.
  */
 export async function drivingDistance(origin: string, destination: string, language: Locale): Promise<number | null> {
   const response = await fetch(ROUTES_URL, {
@@ -148,7 +157,8 @@ export async function drivingDistance(origin: string, destination: string, langu
     headers: {
       "Content-Type": "application/json",
       "X-Goog-Api-Key": apiKey(),
-      "X-Goog-FieldMask": "routes.distanceMeters",
+      "X-Goog-FieldMask":
+        "routes.distanceMeters,geocodingResults.origin.partialMatch,geocodingResults.destination.partialMatch",
     },
     body: JSON.stringify({
       origin: { address: origin },
@@ -168,6 +178,7 @@ export async function drivingDistance(origin: string, destination: string, langu
   }
 
   const data = (await response.json()) as ComputeRoutesResponse;
+  if (data.geocodingResults?.origin?.partialMatch || data.geocodingResults?.destination?.partialMatch) return null;
   const meters = data.routes?.[0]?.distanceMeters;
   return typeof meters === "number" && Number.isFinite(meters) && meters > 0 ? Math.round(meters) : null;
 }

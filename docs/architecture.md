@@ -8,8 +8,10 @@ Next.js 16.5.1 (App Router, Turbopack), React 19.3.1, TypeScript 5.9 (strict), T
 ## Directory layout
 ```
 src/
-  proxy.ts                      Locale redirect for paths without /en or /nl
+  proxy.ts                      Locale redirect for paths without /en or /nl (skips /api, _next and files)
   app/
+    api/address/suggest/route.ts  POST: address suggestions (Places API (New) Autocomplete), server-side key
+    api/address/reverse/route.ts  POST: coordinates → address (Geocoding API), server-side key
     globals.css                 Design tokens (primitives + semantic @theme), base styles, component utilities
     [lang]/
       layout.tsx                Root layout: <html lang>, font, SiteHeader, static params, metadata
@@ -29,7 +31,7 @@ src/
     site-footer/                Footer: CTA band, link columns, contact, KvK, privacy, terms, language (server)
     seo/                        BusinessJsonLd (schema.org structured data, server)
     vehicle-drive-in/           VehicleDriveIn (server) + DriveInButton (client) + CSS module with the keyframes
-    quote-form/                 QuoteForm (client): steps, validation display, review, WhatsApp handoff
+    quote-form/                 QuoteForm (client): steps, validation display, WhatsApp handoff; AddressField (client): plain input, or combobox with suggestions + "Use my location" when the lookup is enabled
     hero/                       Hero section composition (server)
     quote-section/              Quote section (#quote): intro + form card (server)
   config/
@@ -41,6 +43,9 @@ src/
     cx.ts                       Class-name joiner
     audio-cue.ts                Shared Web Audio context: unlock in a gesture, play later, fail silently
     quote-request.ts            Quote model: steps, validation, WhatsApp message and URL (pure functions)
+    address-lookup.ts           Server only: Google calls (suggestAddresses, reverseGeocode), limits, `addressLookupEnabled()`
+    address-api.ts              Server only: guards shared by the address Route Handlers (key present, same origin, rate limits), JSON helpers
+    rate-limit.ts               In-memory fixed-window rate limiter
   i18n/
     config.ts                   locales, defaultLocale, hasLocale (safe for client and server)
     dictionaries.ts             getLocale / getDictionary (server only, via next/root-params)
@@ -58,7 +63,7 @@ docs/
 ## Localization
 APPROVED by D-067 (D-022, D-023).
 - Locale lives in the URL: `/en`, `/nl`. `[lang]` is the root segment, so `lang` is a root param that any Server Component can read via `next/root-params`, with no prop drilling.
-- `src/proxy.ts` redirects paths without a locale prefix (e.g. `/`) to the best match from `Accept-Language`, falling back to `nl`. It ignores `_next` and any path with a file extension (public assets).
+- `src/proxy.ts` redirects paths without a locale prefix (e.g. `/`) to the best match from `Accept-Language`, falling back to `nl`. It ignores `/api`, `_next` and any path with a file extension (public assets).
 - Copy lives in `src/i18n/messages/*.json`. `en.json` defines the `Dictionary` type and `nl.json` must match it (type-checked).
 - Components never hardcode user-facing text. The brand name and language self-names ("English", "Nederlands") are the only fixed strings, and they are also kept in messages.
 - Language switching links to the other locale's home (`/en`, `/nl`). The page is a single route, so no path mapping is needed yet.
@@ -79,10 +84,21 @@ Motion APPROVED (D-026); implementation APPROVED by D-067 (D-027, D-028). `Vehic
 - **Used in:** `components/hero/hero.tsx` (the temporary demo route was removed).
 
 ## Quote form and WhatsApp handoff
-Implemented (D-036), client-side only: no API route, no storage, no analytics, no logging of personal data. `QuoteForm` holds the values in React state; `lib/quote-request.ts` validates each step and builds the message; the last step's submit opens the `wa.me` URL with `window.open` (`noopener`) inside the user gesture. Fallback: a normal "Open WhatsApp again" link in the status panel. Maps can later replace `AddressField` and add a distance line to the message.
+Implemented (D-036). The form itself is client-side only: no storage, no analytics, no logging of personal data; the only server calls are the optional address lookups below. `QuoteForm` holds the values in React state; `lib/quote-request.ts` validates each step and builds the message; the last step's submit opens the `wa.me` URL with `window.open` (`noopener`) inside the user gesture. Fallback: a normal "Open WhatsApp again" link in the status panel. A distance line can be added to the message later (D-006).
+
+## Address lookup (D-072)
+Optional; on only when `GOOGLE_MAPS_API_KEY` is set **at build time** (the quote section is prerendered, so `addressLookupEnabled()` is evaluated during `npm run build`; after adding or removing the key, redeploy). Without it `AddressField` renders the plain input and both endpoints answer 503.
+
+- **Browser → our server only.** `AddressField` posts `{ input, language }` to `/api/address/suggest` (300 ms debounce, from 3 characters, stale requests aborted) and `{ latitude, longitude, language }` (rounded to 5 decimals) to `/api/address/reverse` after `navigator.geolocation.getCurrentPosition`. The browser never talks to Google and never receives the key.
+- **Server → Google.** `lib/address-lookup.ts`: `POST places.googleapis.com/v1/places:autocomplete` (`X-Goog-Api-Key`, field mask `suggestions.placePrediction.text.text`, `regionCode: nl`, no session token, no Place Details) and `GET maps.googleapis.com/maps/api/geocode/json?latlng=…` (first result of a street-level type). 4 s timeout, `cache: "no-store"`.
+- **Guards** (`lib/address-api.ts`): 503 without a key; 403 unless `Sec-Fetch-Site: same-origin` or an `Origin` equal to the request host; 400 for invalid input (3–120 characters, finite coordinates in range, body ≤ 1,000 characters); 429 above 60 suggestions / 10 lookups per minute per IP (first `X-Forwarded-For` entry) or above the daily cap of 1,000 / 300 calls to Google; 502 when Google fails. The counters live in memory per server process, so a restart resets them and they are a brake, not a guarantee: the hard limit is the quota set on the key in Google Cloud.
+- **Privacy and logging:** nothing is stored; responses are `no-store`; only the failure status is logged, never the input, coordinates, URL or key.
+- **Failure behavior:** suggestions fail silently (the customer keeps typing); a failed or refused location shows a message and leaves the field as it was. The typed address is always accepted.
+- **Attribution:** the text "Google Maps" (`translate="no"`, weight 400, token `fg-attribution`) under the suggestion list and under a location-filled address, as Google's policy requires when no map is shown.
+- **Accessibility:** WAI-ARIA combobox with a listbox popup (`aria-expanded`, `aria-controls`, `aria-activedescendant`), arrow keys / Enter / Escape, a polite live region with the number of suggestions, 44 px options.
 
 ## Planned integrations
-- **Google Maps (PENDING, D-006):** proposed Places API (New) autocomplete + Routes API driving distance through a server Route Handler with a server-side key. Restricted browser key only if needed. Billing/quota limits; manual address fallback. Never fabricate distance on failure. GDPR and Google terms review before launch.
+- **Driving distance (PENDING, D-006):** Routes API through a server Route Handler, reusing the key and the guards of the address lookup (D-072). Never fabricate distance on failure.
 
 ## Assets
 All under `public/images/`. Raster files are lossless WebP masters; `next/image` serves resized, optimized variants. Owner-supplied set from 2026-12-07 (corrected version), updated by the drive-in package (`ribal-assets (2).zip`, 21:14): branded vans with a larger, full-side logo, plus wheel layers. Package notes: [reference/ASSETS.md](../reference/ASSETS.md).

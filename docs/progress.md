@@ -7,7 +7,39 @@ Latest checkpoint first. Each entry: what was done, files, validation, open item
 
 Work of 2026-12-22, on two stacked local branches until the owner approves the push and merge (check `git log main` to see whether it has landed): `fix/business-whatsapp-number` (form → business number, D-038 closed) and `feat/legal-pages-and-faq` (terms and conditions D-069, privacy policy D-068, five new FAQ answers D-070, delegated approvals D-067) and `feat/contact-email` (D-071). The owner approved pushing everything on 2026-12-22.
 
-Open: business address and VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file. Maps not built (D-006, PENDING).
+Address suggestions and "Use my location" (D-072) are built on branch `feat/address-lookup` (check `git log main` to see whether it has landed). They stay switched off on the live site until the owner adds `GOOGLE_MAPS_API_KEY` in Hostinger and redeploys.
+
+Open: Google Maps key and a first real test of the address lookup (D-072); business address and VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file. Driving distance not built (D-006, PENDING).
+
+---
+
+## 2026-12-22 — Address suggestions and "Use my location"
+Branch `feat/address-lookup`, from `main` `3ad0e27`.
+
+**Owner:** add the autocomplete for the map, and let the customer use "use my location" to add their location. The owner listed Geocoding API, Maps JavaScript API and Places API as the APIs they expect to need.
+
+**Done (D-072)**
+- Route Handlers `app/api/address/suggest` and `app/api/address/reverse`; Google calls in `lib/address-lookup.ts`; guards in `lib/address-api.ts`; `lib/rate-limit.ts`.
+- `components/quote-form/address-field.tsx`: plain input without the key; with it, a combobox with suggestions, keyboard support, the "Google Maps" attribution and a "Use my location" button with status messages. `QuoteForm` takes `addressLookupLanguage`; `QuoteSection` sets it when the key exists.
+- `proxy.ts` no longer locale-redirects `/api/*`.
+- Messages `quoteForm.address` (EN + NL); privacy policy: Google Maps paragraph and recipient; token `fg-attribution`.
+- APIs: Places API (New) and Geocoding API are used. Maps JavaScript API is not needed (no Google script in the browser).
+
+**Validation (executed, local production builds)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed (18 static pages, the two API routes dynamic). The placeholder key used for testing does not appear in `.next`.
+- Build without a key: no combobox and no location button in the route step (390 and 1440); both endpoints 503; `GET` 405; `/api/nope` 404 without a locale redirect; `/` still 307 → `/nl`.
+- Build with a placeholder key, endpoints called directly: 403 without origin headers, cross-site, or with a foreign `Origin`; 400 for short input, non-JSON, wrong or out-of-range coordinates; 502 from both endpoints because Google rejects the placeholder key; 60 of 70 burst requests from one IP served, 10 answered 429, another IP still served; the server log held only the two failure status lines, no address, coordinates or key.
+- Browser (Chrome, device emulation 390 and 1440, the two endpoints replaced by canned answers): no request below 3 characters; one debounced request for "Damr"; list with 3 options, attribution "Google Maps" in `rgb(94, 94, 94)`, weight 400, options 44 px high, list inside the viewport; ArrowDown ×2 + Enter fills the second option, keeps focus, stays on the route step and sends no new request; Escape closes; click on an option fills it; a failing server leaves the typed text usable; "Use my location" with permission granted sends coordinates rounded to 5 decimals and fills the address with the status line; with permission denied the field is unchanged and the blocked-access message shows; Next still reaches the shipment step; no horizontal overflow; no exceptions.
+
+**Not validated**
+- No real Google key was available: the parsing of real Places and Geocoding responses follows the official documentation but has not run against the live APIs. First thing to check after the key is added.
+- The site-wide daily cap was changed after the burst test to count only valid requests that reach Google; typecheck, lint and build passed afterwards, but the cap itself was not exercised.
+- Not tested on a real phone (GPS accuracy, the permission prompt on iOS Safari / Android Chrome), with a screen reader, or in Safari/Firefox.
+- Behind Hostinger's proxy the per-visitor limit depends on `X-Forwarded-For` being passed through; unverified there. Without it all visitors share one per-minute limit.
+
+**Owner action needed:** in Google Cloud enable Places API (New) and Geocoding API, create a key restricted to those two APIs, set daily quotas and a budget alert; add `GOOGLE_MAPS_API_KEY` to the Hostinger environment variables; redeploy.
+
+**Next:** test with the real key on the live site (both languages, a phone); then decide on driving distance (D-006).
 
 ---
 

@@ -31,7 +31,7 @@ The quote form must not be duplicated unnecessarily. CTAs scroll to `#quote`.
 ## Quote flow
 Implemented (D-033–D-036, D-039) in `components/quote-form/quote-form.tsx`. Three steps; no review step.
 1. **Details:** name, phone (8–15 digits, optional country code).
-2. **Route:** pickup and delivery address, manual single line (D-035). No distance yet (D-006 deferred).
+2. **Route:** pickup and delivery address, one line each. The customer can type freely (D-035), pick a Google Maps suggestion that appears from three characters, or press "Use my location" to fill in the address of where they are (browser permission prompt; the result stays editable) (D-072). Suggestions and the location button are present only when the Maps key is configured. No distance yet (D-006).
 3. **Shipment:** goods type (required), description (optional), dimensions L × W × H in cm and total weight in kg; each required unless "Not sure" is ticked (D-033).
 4. **Handoff:** on step 3 the button "Send via WhatsApp" validates and opens `wa.me/<business number>` with the structured, localized message (ends with a note that photos follow in the chat). The customer checks and sends it in WhatsApp. The page then says WhatsApp *should* be open (never "sent") with an "Open WhatsApp again" link (also the fallback if a pop-up was blocked).
 

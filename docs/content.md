@@ -44,6 +44,7 @@ APPROVED (D-002).
 | About (owner-supplied text, D-048) | APPROVED (EN from the owner) |
 | FAQ (intro, fourteen questions and answers, slider labels) | APPROVED (D-067, D-070) | APPROVED (owner, 2026-12-22); the five answers added on 2026-12-22 are new translations |
 | Privacy policy (D-068), terms and conditions (D-069) | Written 2026-12-22 on the owner's instruction | Same; the Dutch version prevails. Legal review recommended |
+| Address lookup labels (`quoteForm.address`) and the Google Maps paragraph in the privacy policy (D-072) | Written 2026-12-22 | New translation, not yet seen by the owner |
 | Footer, SEO metadata | APPROVED (D-067) | APPROVED (owner, 2026-12-22) |
 
 The owner accepted the Dutch copy on 2026-12-22 ("the text is good"). Text added after that date is a new translation until the owner has seen it.

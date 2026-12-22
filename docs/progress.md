@@ -30,7 +30,7 @@ Branch `feat/business-card`, from `main` `e88624d`. Nothing in `src/` changes.
 
 **Owner after the first preview:** asked for the truck on the road line at the bottom right of the front, then supplied two side-view ("2D") images of the white van with the logo. Both are clean cut-outs of nearly the same drawing; the first (`White Ford Transit Side Elevation-1.png`, 1836 × 857) was used because it is the larger one. `van-side.png` is that image cropped to the van, with 24 stray pixels left by the background removal dropped. The owner's two originals stay in the folder, untracked.
 
-**Owner after seeing the back:** asked to list the five services. They replace the tagline, in Dutch as on the site (the owner typed the English names; the card is Dutch), as a quiet five-line list at the top right, above the QR code.
+**Owner after seeing the back:** asked to list the five services. They replace the tagline, in Dutch as on the site (the owner typed the English names; the card is Dutch), first as a quiet five-line list at the top right. The owner then asked for icons or an "our services" heading to make it clearer: the back was rearranged, with the heading "Onze diensten" and the five services with the site's icons at the top left in two columns, a hairline above the contact details, and the logo, smaller, moved above the QR code.
 
 **Not validated:** a printed proof (colour after CMYK conversion, legibility of the 5 pt lines, QR scan from paper with a phone); the printer's own file check.
 

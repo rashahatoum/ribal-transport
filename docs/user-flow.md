@@ -19,7 +19,7 @@ APPROVED by D-067 (D-004), open to refinement. Section anchors are used by the n
 | 06 | About us | `#about` | Owner's photo + owner's About text (D-048) | Yes |
 | 07 | FAQ | `#faq` | Fourteen answers backed by confirmed company information only (D-070); slider of van-shaped cards (D-046, D-047) | Yes |
 | 08 | Final CTA | — | CTA band at the top of the footer: request a quote / WhatsApp (D-055) | Yes |
-| 09 | Footer | — | Logo + slogan, site links, services, WhatsApp/phone (card number), email (D-071), KvK, privacy and terms links, ENG/NL (D-054, D-055); privacy policy at `/[lang]/privacy` (D-068) and terms and conditions at `/[lang]/terms` (D-069) | Yes |
+| 09 | Footer | — | Logo + slogan, site links, services, WhatsApp/phone (card number), email (D-071), address and registered name (D-074), KvK, privacy and terms links, ENG/NL (D-054, D-055); privacy policy at `/[lang]/privacy` (D-068) and terms and conditions at `/[lang]/terms` (D-069) | Yes |
 
 The quote form must not be duplicated unnecessarily. CTAs scroll to `#quote`.
 
@@ -33,6 +33,6 @@ Implemented (D-033–D-036, D-039) in `components/quote-form/quote-form.tsx`. Th
 1. **Details:** name, phone (8–15 digits, optional country code).
 2. **Route:** pickup and delivery address, one line each. The customer can type freely (D-035), pick a Google Maps suggestion that appears from three characters, or press "Use my location" to fill in the address of where they are (browser permission prompt; the result stays editable) (D-072). Suggestions and the location button are present only when the Maps key is configured. When this step is completed the driving distance between the two addresses is requested in the background (D-073).
 3. **Shipment:** goods type (required), description (optional), dimensions L × W × H in cm and total weight in kg; each required unless "Not sure" is ticked (D-033).
-4. **Handoff:** on step 3 the button "Send via WhatsApp" validates and opens `wa.me/<business number>` with the structured, localized message (ends with a note that photos follow in the chat). If the driving distance is known it is shown under the buttons and included in the message after the addresses, marked "about … km (Google Maps)"; otherwise it is left out (D-073). The customer checks and sends it in WhatsApp. The page then says WhatsApp *should* be open (never "sent") with an "Open WhatsApp again" link (also the fallback if a pop-up was blocked).
+4. **Handoff:** on step 3 the button "Send via WhatsApp" validates and opens `wa.me/<business number>` with the structured, localized message (ends with a note that photos follow in the chat). If the driving distance is known it is shown under the buttons and included in the message after the addresses, marked "about … km (Google Maps)"; otherwise it is left out (D-073). An address that does not name its town gets no distance (D-075). The customer checks and sends it in WhatsApp. The page then says WhatsApp *should* be open (never "sent") with an "Open WhatsApp again" link (also the fallback if a pop-up was blocked).
 
 "Next" validates the current step; errors are listed in an alert, shown under each field, and focus moves to the first invalid field. Moving between steps focuses the step heading. Back keeps all values. Values exist only in memory and are lost on reload (no storage).

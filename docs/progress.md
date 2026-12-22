@@ -11,7 +11,30 @@ Address suggestions and "Use my location" (D-072) are live since 2026-12-22 (`ma
 
 Driving distance (D-073) is live since 2026-12-22 (`main` `46c0114`) and confirmed against the real Routes API.
 
-Open: business address and VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file.
+Open: VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file.
+
+---
+
+## 2026-12-22 — Business address; no distance without a town
+Branch `feat/business-address-and-distance-guard`, from `main` `37f4157`.
+
+**Owner:** the company is "Ribal Transport NL V.O.F., Hertogshoef 218, 4941KJ Raamsdonksveer"; for the distance, "if there is no city name do not calculate so we do not face wrong data".
+
+**Done**
+- D-074: `company.legalName` and `company.address` in `config/contact.ts`; footer contact column shows the address and the copyright line the registered name; section 1 of the privacy policy and the terms name the registered name and address (`{legalName}`, `{address}`); JSON-LD has `legalName` and a `PostalAddress`; `footer.addressLabel` (EN + NL).
+- D-075: `namesTown()` and `isLocated()` in `lib/address-lookup.ts`; the Routes request also asks for each address's `type`; `drivingDistance()` returns no distance unless both addresses are located.
+
+**Validation (executed)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed.
+- `namesTown` / `isLocated`: 37 hand-written cases pass (13 addresses that name their town, 14 that do not, 10 combinations with Google's type and partial-match flag). One case failed at first and was fixed: "Plein 1945 nr 7" was read as containing the postcode "1945 nr".
+- Local production build, both languages: home, privacy and terms contain the registered name and the address, no unfilled `{…}` placeholder; JSON-LD contains `legalName` and the `PostalAddress`; privacy and terms sentences read back from the HTML.
+- Footer measured in Chrome at 320, 390, 768 and 1440: address on two lines inside the viewport, copyright line with the registered name inside the viewport at 320, no horizontal overflow, no exceptions. The footer screenshots did not capture the footer itself, so its look was not inspected by eye.
+
+**Not validated**
+- The new field-mask paths `geocodingResults.*.type` against the real Routes API (no key locally). If Google rejects them every distance request fails and the form shows no distance: check the live endpoint right after deployment.
+- Which `type` values Google really returns for a town typed alone; the list in `areaTypes` follows the Geocoding type names.
+
+**Next:** push, redeploy, repeat the live distance checks ("Dorpsstraat 12" must give no distance; "Utrecht" → "Eindhoven" and full addresses must still give one). VAT number still to come from the owner.
 
 ---
 
@@ -32,7 +55,7 @@ Branch `fix/distance-uncertain-address`, from `main` `46c0114`.
 
 **Still wrong, known limitation:** "Dorpsstraat 12" without a town still returns 655 km, and "Dorpsstraat 12, Nederland" returns 85 km: Google treats these as exact matches for one of the many streets with that name. Nothing in the answer marks them as uncertain. Remaining protection: suggestions carry the town, the value says "about", and the owner sees both addresses in the message. A stricter fix would be to geocode both addresses first (two extra paid calls per request) or to require a town in the address; neither is built.
 
-**Next:** watch real requests for wrong distances; decide then whether the stricter fix is worth it.
+**Next:** closed by the owner's rule of the same day (D-075): no town name, no distance.
 
 ---
 

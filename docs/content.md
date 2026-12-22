@@ -19,7 +19,9 @@ From the client's card. **Verify all of it before production.**
 | Payment | Agreed with the customer per job | APPROVED (owner, 2026-12-22, D-070); no methods or terms published |
 | Cancellation | Possible | APPROVED (owner, 2026-12-22, D-070); no fees or deadlines given, so none are published |
 | Insurance | Available | APPROVED (owner, 2026-12-22, D-070); insurer, cover and amounts not given, so none are published |
-| Address, VAT number | Not provided | Open: Dutch law expects them on a business website (see D-068) |
+| Registered name | Ribal Transport NL V.O.F. | APPROVED (owner, 2026-12-22, D-074) |
+| Address | Hertogshoef 218, 4941 KJ Raamsdonksveer | APPROVED (owner, 2026-12-22, D-074) |
+| VAT number | Not provided | Open: Dutch law expects it on a business website (see D-068) |
 
 Do not invent reviews, ratings, certifications, insurance details, statistics or years of experience.
 

@@ -39,7 +39,7 @@ src/
     navigation.ts               Section ids, primary nav items, quote anchor (shared by header, sections, footer)
     vehicles.ts                 Vehicle photos, wheel-layer geometry, drive-in timing, horn (typed)
     services.ts                 The five services: message key + Phosphor icon name, in card order
-    contact.ts                  Company name, KvK, the business phone/WhatsApp number (wa.me format and display) and the business email
+    contact.ts                  Company name, registered name, address, KvK, the business phone/WhatsApp number (wa.me format and display) and the business email
   lib/
     cx.ts                       Class-name joiner
     audio-cue.ts                Shared Web Audio context: unlock in a gesture, play later, fail silently
@@ -99,7 +99,7 @@ Optional; on only when `GOOGLE_MAPS_API_KEY` is set **at build time** (the quote
 - **Accessibility:** WAI-ARIA combobox with a listbox popup (`aria-expanded`, `aria-controls`, `aria-activedescendant`), arrow keys / Enter / Escape, a polite live region with the number of suggestions, 44 px options.
 
 ## Driving distance (D-073)
-Same switch, key, guards and logging rules as the address lookup. `QuoteForm.loadDistance()` posts `{ origin, destination, language }` to `/api/address/distance` when the route step is completed, once per pair of cleaned address texts (a failed request may be retried on the next visit to the step; a newer request aborts the older one). The server calls `POST routes.googleapis.com/directions/v2:computeRoutes` (`origin.address` / `destination.address`, `travelMode: DRIVE`, `routingPreference: TRAFFIC_UNAWARE`, `regionCode: nl`, field mask `routes.distanceMeters` plus `geocodingResults.{origin,destination}.partialMatch`, 6 s timeout) and answers `{ meters: number | null }` (`null` = no route, or Google matched only part of an address). Limits: both texts 5–200 characters; 10 requests per minute per IP; 500 calls to Google per day.
+Same switch, key, guards and logging rules as the address lookup. `QuoteForm.loadDistance()` posts `{ origin, destination, language }` to `/api/address/distance` when the route step is completed, once per pair of cleaned address texts (a failed request may be retried on the next visit to the step; a newer request aborts the older one). The server calls `POST routes.googleapis.com/directions/v2:computeRoutes` (`origin.address` / `destination.address`, `travelMode: DRIVE`, `routingPreference: TRAFFIC_UNAWARE`, `regionCode: nl`, field mask `routes.distanceMeters` plus `geocodingResults.{origin,destination}.{partialMatch,type}`, 6 s timeout) and answers `{ meters: number | null }`. `null` means no route, or an address that is not located well enough (D-075): `isLocated()` requires a full match and either an area type from Google (town, district, postcode) or a text that names its town (`namesTown()`: Dutch postcode, town after a comma, or town after the house number). Limits: both texts 5–200 characters; 10 requests per minute per IP; 500 calls to Google per day.
 
 The request is made a step early on purpose: `window.open` for WhatsApp must run inside the final submit click, so the handler cannot wait for a network answer. The state keeps the two address texts with the metres, and the distance is used only while they still match the form, so an edited address can never carry an old distance. `formatKilometers()` in `lib/quote-request.ts` formats the value; without an answer nothing is shown and the message has no distance line. Never fabricate a distance.
 

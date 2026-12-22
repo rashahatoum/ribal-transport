@@ -13,18 +13,20 @@ src/
     globals.css                 Design tokens (primitives + semantic @theme), base styles, component utilities
     [lang]/
       layout.tsx                Root layout: <html lang>, font, SiteHeader, static params, metadata
-      page.tsx                  Home page (hero + quote section so far)
+      page.tsx                  Home page: hero, quote, services, how it works, why us, about, FAQ, JSON-LD
+      privacy/page.tsx          Privacy policy (LegalDocument + `privacy.*` messages)
+      terms/page.tsx            Terms and conditions (LegalDocument, numbered sections + `terms.*` messages)
   components/
     services-section/           ServicesSection (#services): intro, service cards, CTA
     how-it-works-section/       HowItWorksSection (#how-it-works): intro, four-step timeline, CTA
     why-us-section/             WhyUsSection: card slogan, six brand values (IconCard plain)
     about-section/              AboutSection (#about): owner photo + owner text
     faq-section/                FaqSection (#faq, server) + FaqSlider (client: scroll-snap track, buttons, counter, wheel roll)
-    ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress, IconCard, StepTimeline
+    ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress, IconCard, StepTimeline, LegalDocument (long-form legal page: intro, titled sections, optional bullet list, `{placeholder}` values)
     brand/                      Logo (light/dark tone); VanCard (van-shaped card + CSS module: cab, wheels, bob)
     language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer)
     site-header/                Navbar composition (server) + MobileMenu (client)
-    site-footer/                Footer: CTA band, link columns, contact, KvK, privacy, language (server)
+    site-footer/                Footer: CTA band, link columns, contact, KvK, privacy, terms, language (server)
     seo/                        BusinessJsonLd (schema.org structured data, server)
     vehicle-drive-in/           VehicleDriveIn (server) + DriveInButton (client) + CSS module with the keyframes
     quote-form/                 QuoteForm (client): steps, validation display, review, WhatsApp handoff
@@ -54,17 +56,18 @@ docs/
 - Both locales are prerendered as static HTML (`generateStaticParams` in the root layout). With Cache Components, `generateStaticParams` must return at least one param and `dynamicParams` is not supported. Unknown locale values call `notFound()`.
 
 ## Localization
-PROPOSED (D-022, D-023).
+APPROVED by D-067 (D-022, D-023).
 - Locale lives in the URL: `/en`, `/nl`. `[lang]` is the root segment, so `lang` is a root param that any Server Component can read via `next/root-params`, with no prop drilling.
 - `src/proxy.ts` redirects paths without a locale prefix (e.g. `/`) to the best match from `Accept-Language`, falling back to `nl`. It ignores `_next` and any path with a file extension (public assets).
 - Copy lives in `src/i18n/messages/*.json`. `en.json` defines the `Dictionary` type and `nl.json` must match it (type-checked).
 - Components never hardcode user-facing text. The brand name and language self-names ("English", "Nederlands") are the only fixed strings, and they are also kept in messages.
 - Language switching links to the other locale's home (`/en`, `/nl`). The page is a single route, so no path mapping is needed yet.
 - Known limitation: the chosen language is not remembered. Visiting `/` again re-negotiates from `Accept-Language`. A cookie-based preference is a possible later addition.
-- Dutch strings are drafts until reviewed (see [content.md](content.md)).
+- Dutch strings were written as translations and accepted by the owner on 2026-12-22 (D-070; see [content.md](content.md)).
+- The legal pages keep one URL per locale (`/privacy`, `/terms`); their Dutch text prevails over the English one (stated in the terms).
 
 ## Vehicle drive-in
-Motion APPROVED (D-026); implementation PROPOSED (D-027, D-028). `VehicleDriveIn` ports the approved `reference/drive-in-demo.html` 1:1 (verified frame by frame, max difference 0.0004).
+Motion APPROVED (D-026); implementation APPROVED by D-067 (D-027, D-028). `VehicleDriveIn` ports the approved `reference/drive-in-demo.html` 1:1 (verified frame by frame, max difference 0.0004).
 - **Layers:** `button` → `.body` (drive-in `translateX`, ground shadow `::before`) → `.chassis` (suspension) → photo (`next/image`) + per wheel a rim layer (inner image rotates) and a blur layer. Each wheel layer is a square centred on the hub with `translate(-50%,-50%) rotate(planeRotateDeg) scaleX(planeScaleX)`, projecting the circular rim onto the wheel ellipse.
 - **Values:** geometry, duration, easing and travel come from `config/vehicles.ts` as CSS custom properties; keyframe percentages live in the CSS module. Rim spin = `spinDegPerVehicleWidth × travel`.
 - **Props:** `vehicle`, `priority` (preload), `labels`, `sizes`, `clip` (false when an ancestor clips, as in the hero), `autoPlay` (D-026b).

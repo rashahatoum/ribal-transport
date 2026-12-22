@@ -11,11 +11,16 @@ From the client's card. **Verify all of it before production.**
 | WhatsApp | +31 6 85 00 64 33 (`https://wa.me/31685006433`) | APPROVED (also the quote form's target since 2026-12-22, D-038) |
 | KvK | 42051632 | APPROVED (owner, D-053) |
 | Coverage | Within the Netherlands and internationally; private and business customers | APPROVED (owner's About text, 2026-12-09); exact countries/regions not specified |
-| Response time | Aims to reply within 15–30 minutes | Hours/conditions to confirm before public promise |
+| Response time | Replies within 24 hours | APPROVED (owner, 2026-12-22, D-070); published in the FAQ, "How it works" and the form status |
 | Values | Reliable, punctual, safe, flexible, tailored, professional | APPROVED (no supporting statistics) |
-| Fleet | Black Mercedes van, white Ford van | Models, capacities and payloads unconfirmed |
+| Fleet | Black Mercedes van, white Ford van | Brands APPROVED (owner, 2026-12-22); models (Sprinter, Transit as in the renders), capacities and payloads unconfirmed |
+| Extra help | Carrying help and furniture assembly: by agreement | APPROVED (owner, 2026-12-22, D-070) |
+| Payment | Agreed with the customer per job | APPROVED (owner, 2026-12-22, D-070); no methods or terms published |
+| Cancellation | Possible | APPROVED (owner, 2026-12-22, D-070); no fees or deadlines given, so none are published |
+| Insurance | Available | APPROVED (owner, 2026-12-22, D-070); insurer, cover and amounts not given, so none are published |
+| Address, email, VAT number | Not provided | Open: Dutch law expects them on a business website (see D-068) |
 
-Do not invent reviews, ratings, certifications, insurance, statistics or years of experience.
+Do not invent reviews, ratings, certifications, insurance details, statistics or years of experience.
 
 ## Services
 APPROVED (D-002).
@@ -31,12 +36,13 @@ APPROVED (D-002).
 ## UI copy status
 | Area | English | Dutch |
 |---|---|---|
-| Navbar (links, CTA, menu labels, skip link, language names) | PROPOSED | Draft translation, needs native review |
-| Hero (eyebrow, title, lead), quote section intro, quote form (labels, hints, errors, goods types, WhatsApp message template), van alt/replay labels | PROPOSED | Draft translation, needs native review |
+| Navbar (links, CTA, menu labels, skip link, language names) | APPROVED (D-067) | APPROVED (owner: "the text is good", 2026-12-22) |
+| Hero (eyebrow, title, lead), quote section intro, quote form (labels, hints, errors, goods types, WhatsApp message template), van alt/replay labels | APPROVED (D-067) | APPROVED (owner, 2026-12-22) |
 | Services section (eyebrow, title, lead, one line per service, closing line); "How it works" (intro, four steps) | APPROVED (owner) |
 | "Why choose us" (slogan from the card, lead, one line per value) | APPROVED (owner) |
 | About (owner-supplied text, D-048) | APPROVED (EN from the owner) |
-| FAQ (intro, eight questions and answers, slider labels) | PROPOSED | Draft translation, needs native review |
-| Other section copy, SEO metadata | Not written | Not written |
+| FAQ (intro, fourteen questions and answers, slider labels) | APPROVED (D-067, D-070) | APPROVED (owner, 2026-12-22); the five answers added on 2026-12-22 are new translations |
+| Privacy policy (D-068), terms and conditions (D-069) | Written 2026-12-22 on the owner's instruction | Same; the Dutch version prevails. Legal review recommended |
+| Footer, SEO metadata | APPROVED (D-067) | APPROVED (owner, 2026-12-22) |
 
-Dutch translations other than the approved service names are drafts. Do not describe the Dutch version as complete until reviewed.
+The owner accepted the Dutch copy on 2026-12-22 ("the text is good"). Text added after that date is a new translation until the owner has seen it.

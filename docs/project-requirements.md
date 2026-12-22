@@ -9,7 +9,7 @@ A simple, premium, fast, mobile-first transport company landing page for the Net
 - WhatsApp: +31 6 85 00 64 33; destination https://wa.me/31685006433.
 - KvK: 42051632 (confirmed by the owner, D-053).
 - Advertised coverage: national and international; private and business customers. Exact coverage and availability require confirmation.
-- Client intends to calculate quotes manually and reply within 15–30 minutes. Confirm operating hours and conditions before presenting this as a public promise.
+- Client calculates quotes manually and replies within 24 hours (owner, 2026-12-22, D-070; replaces the earlier 15–30 minutes). Published on the site.
 - Brand values from supplied card: reliable, punctual, safe, flexible, tailored and professional service. Do not invent supporting statistics or reviews.
 - Fleet: black Mercedes van and white Ford van. Sprinter and Transit are illustrative model choices; exact models and capacities are unconfirmed.
 
@@ -64,4 +64,4 @@ Next.js App Router, TypeScript, Tailwind CSS, ESLint, npm and src directory. Ser
 - Test mobile/desktop, keyboard navigation, reduced motion, locale switching, form state, route failure and WhatsApp handoff before launch.
 
 ## 11. Current phase
-Project scaffolding and documentation. No feature implementation is authorized by this document alone. Future docs: design-system.md, architecture.md, user-flow.md, decision-log.md, progress.md. Update this document as decisions are approved.
+The site is built and live; the current state is in [progress.md](progress.md). No feature implementation is authorized by this document alone. Decisions made since this draft are in [decision-log.md](decision-log.md).

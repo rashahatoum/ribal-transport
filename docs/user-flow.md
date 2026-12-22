@@ -3,23 +3,23 @@
 Statuses refer to [decision-log.md](decision-log.md).
 
 ## Primary goal
-A visitor understands the offer quickly, enters transport details, reviews them and opens WhatsApp with a prefilled message. The customer sends it themselves. Ribal calculates the quote manually and replies in WhatsApp (client aims for 15–30 minutes; the public wording and conditions are PENDING confirmation).
+A visitor understands the offer quickly, enters transport details, reviews them and opens WhatsApp with a prefilled message. The customer sends it themselves. Ribal calculates the quote manually and replies in WhatsApp within 24 hours (owner, 2026-12-22, D-070).
 
 ## Landing page structure
-PROPOSED (D-004), open to refinement. Section anchors are used by the navbar.
+APPROVED by D-067 (D-004), open to refinement. Section anchors are used by the navbar.
 
 | # | Section | Anchor | Purpose | Built |
 |---|---|---|---|---|
-| 01 | Navbar | — | Logo, section links, EN/NL switcher, "Request a quote" CTA | Yes (PROPOSED design) |
+| 01 | Navbar | — | Logo, section links, EN/NL switcher, "Request a quote" CTA | Yes (design APPROVED by D-067) |
 | 02 | Hero | — | Value proposition, CTA to `#quote`, large drive-in van (D-030b). | Yes |
 | 02b | Quote | `#quote` | Intro + multi-step form, directly after the hero (owner change, D-030b). | Yes (D-039) |
 | 03 | Services | `#services` | Five confirmed services as icon cards + CTA to `#quote` (D-041, D-042) | Yes |
 | 04 | How it works | `#how-it-works` | Four steps: request → send via WhatsApp (with photos) → personal quote → confirm date and transport (D-043). No implied instant pricing. | Yes |
 | 05 | Why choose us | — | Reliability, safe handling, flexibility, punctuality, personal service. No invented certifications, insurance, stats, ratings or years. Card slogan + six values (D-044). | Yes |
 | 06 | About us | `#about` | Owner's photo + owner's About text (D-048) | Yes |
-| 07 | FAQ | `#faq` | Answers backed by confirmed company information only; slider of van-shaped cards (D-046, D-047) | Yes |
+| 07 | FAQ | `#faq` | Fourteen answers backed by confirmed company information only (D-070); slider of van-shaped cards (D-046, D-047) | Yes |
 | 08 | Final CTA | — | CTA band at the top of the footer: request a quote / WhatsApp (D-055) | Yes |
-| 09 | Footer | — | Logo + slogan, site links, services, WhatsApp/phone (card number), KvK, privacy link, ENG/NL (D-054, D-055); privacy statement at `/[lang]/privacy` (draft, D-056) | Yes |
+| 09 | Footer | — | Logo + slogan, site links, services, WhatsApp/phone (card number), KvK, privacy and terms links, ENG/NL (D-054, D-055); privacy policy at `/[lang]/privacy` (D-068) and terms and conditions at `/[lang]/terms` (D-069) | Yes |
 
 The quote form must not be duplicated unnecessarily. CTAs scroll to `#quote`.
 

@@ -3,8 +3,41 @@
 Latest checkpoint first. Each entry: what was done, files, validation, open items, next action.
 
 ## Current phase
-`main` (`3f0515f`, 2026-12-09) has the design system, ledger navbar (NL/ENG), hero with drive-in van and the working 3-step quote form with WhatsApp handoff in its own section. `feat/hero-refinements`, `feat/quote-form` and `feat/form-and-nav-tweaks` were pushed, fast-forward merged and deleted. Services, "How it works" and "Why choose us" merged (`68a4e4c`, owner-approved). About and FAQ merged (owner-approved). All landing sections up to the FAQ are built. Footer and draft privacy page merged (`55e4202`, owner-approved). Favicon, SEO metadata and share image merged (`8cfd892`). Copy proofread merged (`d3cc1d7`). Domain `ribaltransport.nl` registered at Hostinger and set as the production origin (D-061); `chore/production-domain` and `fix/hostinger-build` merged with owner approval on 2026-12-17. Next.js updated to 16.5.2 (security release, D-065), merged with owner approval. **The site is live at `https://ribaltransport.nl`** as a Hostinger Node.js app that builds from `main` (D-063, D-064), so every push to `main` can redeploy it. `www` redirects to the apex (D-066); `docs/live-deployment` and `fix/www-redirect` merged with owner approval. The quote form sends to the business WhatsApp number since 2026-12-22 (D-038 closed). Next: Terms & Conditions page, privacy policy revision, FAQ answers from the owner. Maps not built.
+**The site is live at `https://ribaltransport.nl`**: a Hostinger Node.js app that builds from GitHub `main` (D-061, D-063–D-066), so a push to `main` can redeploy it. All landing sections, the footer, SEO metadata and the quote form with WhatsApp handoff are built; the history is in the entries below.
 
+Work of 2026-12-22, on two stacked local branches until the owner approves the push and merge (check `git log main` to see whether it has landed): `fix/business-whatsapp-number` (form → business number, D-038 closed) and `feat/legal-pages-and-faq` (terms and conditions D-069, privacy policy D-068, five new FAQ answers D-070, delegated approvals D-067).
+
+Open: business address, email and VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file. Maps not built (D-006, PENDING).
+
+---
+
+## 2026-12-22 — Terms, privacy policy, FAQ answers, approvals
+Branch `feat/legal-pages-and-faq`, stacked on `fix/business-whatsapp-number` (`aa9c7cb`).
+
+**Owner (2026-12-22):** make a Terms & Conditions page and a Privacy Policy page "as you see is best for this website and Netherlands laws"; the Dutch text is good; replies within 24 hours; carrying help, assembly and payment by agreement; cancellation possible; insurance available; vans are a Ford and a Mercedes; open decisions delegated to the engineer.
+
+**Done**
+- Shared `components/ui/legal-document.tsx` (`LegalDocument`: intro, titled sections, optional bullet list, optional numbering, `{kvk}`/`{phone}` values); `lib/metadata.ts` `subpageMetadata()`.
+- New route `app/[lang]/terms/page.tsx`, 14 numbered sections, EN + NL (D-069). `privacy/page.tsx` now uses `LegalDocument`; the policy is rewritten in 10 sections, EN + NL (D-068). Messages: `terms.*`, `privacy.*`, `legal.back`, `footer.terms`.
+- Footer bottom bar links to Privacy and Terms; `sitemap.ts` lists `/terms`.
+- FAQ 9 → 14 answers; "within 24 hours" in `howItWorks.steps.quote` and `quoteForm.handoff.openedBody` (D-070).
+- Decision log: D-067 (delegated approvals; every PROPOSED entry marked `APPROVED (D-067)`), D-068, D-069, D-070; D-056 superseded; D-015 closed. `content.md`, `user-flow.md`, `architecture.md`, `design-system.md` and `project-requirements.md` synchronized.
+- No dependencies added.
+
+**Validation (executed, local production build, Chrome over the DevTools Protocol with device emulation)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed; `/en/terms` and `/nl/terms` prerendered static.
+- `/nl/terms`, `/en/terms`, `/nl/privacy` at 390; `/nl/terms` at 768; `/en/privacy` at 1440: no horizontal overflow, no exceptions, footer shows both legal links, `{kvk}` and `{phone}` filled, title and canonical correct; `sitemap.xml` lists both terms URLs.
+- Home at 390 (NL), 768 (EN), 1440 (NL): no overflow; FAQ counter runs `01 / 14` → `14 / 14`, Next disables at the end, all cards the same height.
+- A first phone screenshot looked clipped; that was plain headless Chrome's minimum window width, not the page (re-checked with device emulation).
+- Legal facts checked against sources: the website information duties of Art. 3:15d Dutch Civil Code and the €3.40/kg statutory limit behind Art. 8:1105. The withdrawal-right exception (Art. 6:230p) and the CMR and removal rules are written from the engineer's knowledge and were not re-verified in the statute text.
+- Not tested: Safari/Firefox, screen readers, real devices; the live site (not deployed yet).
+
+**Open items**
+- Legal review by a lawyer or the business's insurer of both texts (liability, cancellation, retention).
+- Business address, email address and VAT number are not published (D-068).
+- The owner should send the terms link with every quote (D-069).
+
+**Next recommended action:** owner approval to push and merge both branches; then redeploy on Hostinger and check the live pages.
 ---
 
 ## 2026-12-22 — Business WhatsApp number in the quote form

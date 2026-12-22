@@ -8,12 +8,12 @@ Single source of truth for tokens: `src/app/globals.css`. Decision statuses and 
 - Personality: premium, modern, reliable, professional, distinctive. The design should communicate trust, precision, safety and quality.
 - The approved logo is never modified. Use the light version on light backgrounds and `ribal-logo-dark-transparent` on dark backgrounds (see [architecture.md](architecture.md#assets)).
 
-**Signature motifs** (PROPOSED). Both are taken from the logo and used sparingly, only where they have a function:
+**Signature motifs** (APPROVED by D-067). Both are taken from the logo and used sparingly, only where they have a function:
 - **Lane marking:** a dashed gold line from the road markings in the "R". Used for link hover and active states. Later candidates: the quote-form progress indicator and section dividers.
 - **Diagonal separator:** a slanted thin gold line from the logo's divider. Candidate for separating metadata. (Its use in the language switcher was replaced by the segmented control.)
 
 ## 2. Color
-PROPOSED (D-013b). Only `#10200F` is approved. Contrast ratios below are computed (WCAG 2.x, sRGB).
+APPROVED by D-067 (D-013b). Only `#10200F` is approved. Contrast ratios below are computed (WCAG 2.x, sRGB).
 
 ### Palette primitives (`:root`)
 | Primitive | Hex | Note |
@@ -71,7 +71,7 @@ PROPOSED (D-013b). Only `#10200F` is approved. Contrast ratios below are compute
 | Secondary `#293D28` | Kept as `inverse-hover`; added `#1D321C` for raised surfaces | `#293D28` is a strong step from the primary; a quieter raised tone avoids a patchy look. |
 
 ## 3. Typography
-PROPOSED (D-014).
+APPROVED by D-067 (D-014).
 
 **Font: Manrope** (variable 200–800, `next/font/google`, self-hosted at build time, `--font-manrope`). A single family, with no second font.
 
@@ -102,7 +102,7 @@ Distinctiveness comes from the type setting rather than a second font: tight, he
 Dutch-readiness: headings use `text-wrap: balance`, `hyphens: auto` (relies on `<html lang>`) and `overflow-wrap: break-word`. Paragraphs use `text-wrap: pretty`. Navigation labels never wrap (`whitespace-nowrap`), so the desktop nav only appears from 1280px.
 
 ## 4. Icons
-PROPOSED (D-016).
+APPROVED by D-067 (D-016).
 
 **Library: Phosphor Icons** (`@phosphor-icons/react` 2.1.10, MIT). It is the only icon library.
 - **Why:** it has transport-specific icons that others lack (`Van`, `Truck`, `Package`, `Armchair`, `Couch`, `Buildings`) and a `WhatsappLogo` brand icon, which Lucide does not provide (it excludes brand logos) and the quote handoff needs. Six weights give one consistent visual language. It has a Server-Component-safe build (`/ssr`) and `sideEffects: false`.
@@ -121,7 +121,7 @@ PROPOSED (D-016).
 - **Section transitions:** prefer contrast changes (canvas → canvas-warm → inverse) and generous space over decorative dividers. Where a divider is needed, use a 1px `line` or the lane-marking motif. No wave shapes or gradients.
 
 ## 6. Shape and elevation
-- **Radius:** `rounded-xs` 2px (hairline details), `rounded-sm` 4px (media), `rounded-md` 8px (cards, dialogs), `rounded-control` 10px (buttons, fields, segmented controls; owner asked for softer buttons), `rounded-panel` 16px (form card, large panels), `rounded-full` (status dots and icon badges, D-042 PROPOSED). No pill buttons. Nested elements use a smaller radius than their container.
+- **Radius:** `rounded-xs` 2px (hairline details), `rounded-sm` 4px (media), `rounded-md` 8px (cards, dialogs), `rounded-control` 10px (buttons, fields, segmented controls; owner asked for softer buttons), `rounded-panel` 16px (form card, large panels), `rounded-full` (status dots and icon badges, D-042 APPROVED by D-067). No pill buttons. Nested elements use a smaller radius than their container.
 - **Shadows** are olive-tinted and used rarely, with flat surfaces as the default: `shadow-sm` (subtle separation), `shadow-md` (floating elements: navbar, sticky form summary), `shadow-lg` (menus, dialogs).
 - **Ledger bar** (`bar-ledger`, D-029d): solid vertical cream → beige gradient with `shadow-lg`, and a 3px gold dashed road-marking line (20px dash, 12px gap) on the bottom edge. The surface is painted on `::before` (z −1 in an isolated context) so the fixed mobile menu panel (z −2) sits beneath it. Muted text 5.20:1, ink 13.9:1. (The earlier olive `glass-inverse` was removed.)
 
@@ -150,10 +150,10 @@ Own section after the hero, separated by a `line-inverse` hairline. Desktop: int
 ### Services section and IconCard (D-042, APPROVED)
 Section after the quote section, same hairline divider and intro pattern (eyebrow, `heading-xl`, lead, max 42rem). `IconCard` (shared, `components/ui`): `inverse-raised` fill, `rounded-panel`, `line-inverse` ring; a 56px round badge with a gold hairline ring and a 28px gold Phosphor icon; `heading-sm` title and `body-sm` muted text. Hover: ring turns gold and the card rises 2px (no rise with reduced motion). Layout: phones 1 column (icon left of the text), tablets 2 columns with the fifth card full width, desktop 5 columns (icon above the text). Closing row: muted line + `btn-lg` CTA to `#quote`, above a hairline.
 
-### FAQ slider and VanCard (D-047, PROPOSED)
+### FAQ slider and VanCard (D-047, APPROVED by D-067)
 Scroll-snap track inside the page container showing exactly 1 / 2 / 3 vans (phone / tablet / desktop, D-050), `gap` 24px, hidden scrollbar, standing on a 2px dashed gold road line. `VanCard`: cargo box (`rounded-l-panel`, `p-6`) holding a gold `01` eyebrow, `heading-sm` question and `body-sm` answer; a 4.5rem cab on the driving side (`facing`; left in the FAQ, D-051) clipped to a sloped windscreen with a tinted window and a small gold headlight; a 4px gold stripe; two 48px wheels (olive tyre with a faint gold ring, sand rim, five spokes, gold hub). White van = `surface` + ink text; black van = `inverse-raised` + cream text, alternating. Below the track: gold counter left, two 48px round icon buttons right (`line-inverse` ring, gold ring on hover, 40% opacity when disabled). Motion as in D-047; only `transform` is animated.
 
-### About (D-048 APPROVED, D-049 PROPOSED)
+### About (D-048 APPROVED, D-049 APPROVED by D-067)
 Two equal columns (stacked on phones, photo first). Photo in a `rounded-panel` frame with `shadow-lg` and a `line-inverse` ring; desktop: fills the text column's height (min 32rem), `object-cover` positioned at 62% to keep the driver, box and door; phones: full 16:9. Text: eyebrow, `heading-xl` with the second sentence in gold, four `body-lg` paragraphs, closing line in `heading-sm` cream with a 2px gold left bar.
 
 ### Why choose us (D-044, APPROVED)
@@ -162,7 +162,7 @@ Desktop: two equal columns, intro left (heading: slogan with the second half in 
 ### How it works and StepTimeline (D-043, APPROVED)
 Same section intro pattern. `StepTimeline` (shared, `components/ui`): an ordered list; each step has the 56px icon badge (`inverse-raised` fill, gold hairline ring, gold icon), a gold `01`–`04` eyebrow (decorative), `heading-sm` title and `body-sm` muted text. A 2px dashed gold line (55% opacity) joins the badges: vertical on the left on phones and tablets, horizontal through the badge centers from `lg` (one column per step). `btn-lg` CTA to `#quote` below.
 
-### Footer (D-055, PROPOSED)
+### Footer (D-055, APPROVED by D-067)
 On the olive page with a faint `inverse-raised` tint and the dashed gold road line on top. CTA band (heading-lg, gold primary + outline WhatsApp button), then four columns (1 → 2 → 4) with gold eyebrow headings and muted links, then the bottom bar. Privacy page: one `scheme-light` article card (max-w-3xl).
 
 ### Form fields

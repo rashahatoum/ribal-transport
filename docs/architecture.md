@@ -34,7 +34,7 @@ src/
     navigation.ts               Section ids, primary nav items, quote anchor (shared by header, sections, footer)
     vehicles.ts                 Vehicle photos, wheel-layer geometry, drive-in timing, horn (typed)
     services.ts                 The five services: message key + Phosphor icon name, in card order
-    contact.ts                  WhatsApp number (wa.me format and display); currently the owner's test number (D-038)
+    contact.ts                  Company name, KvK and the business phone/WhatsApp number (wa.me format and display)
   lib/
     cx.ts                       Class-name joiner
     audio-cue.ts                Shared Web Audio context: unlock in a gesture, play later, fail silently

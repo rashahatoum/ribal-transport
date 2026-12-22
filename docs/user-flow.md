@@ -33,6 +33,6 @@ Implemented (D-033–D-036, D-039) in `components/quote-form/quote-form.tsx`. Th
 1. **Details:** name, phone (8–15 digits, optional country code).
 2. **Route:** pickup and delivery address, manual single line (D-035). No distance yet (D-006 deferred).
 3. **Shipment:** goods type (required), description (optional), dimensions L × W × H in cm and total weight in kg; each required unless "Not sure" is ticked (D-033).
-4. **Handoff:** on step 3 the button "Send via WhatsApp" validates and opens `wa.me/<number>` (D-038: test number for now) with the structured, localized message (ends with a note that photos follow in the chat). The customer checks and sends it in WhatsApp. The page then says WhatsApp *should* be open (never "sent") with an "Open WhatsApp again" link (also the fallback if a pop-up was blocked).
+4. **Handoff:** on step 3 the button "Send via WhatsApp" validates and opens `wa.me/<business number>` with the structured, localized message (ends with a note that photos follow in the chat). The customer checks and sends it in WhatsApp. The page then says WhatsApp *should* be open (never "sent") with an "Open WhatsApp again" link (also the fallback if a pop-up was blocked).
 
 "Next" validates the current step; errors are listed in an alert, shown under each field, and focus moves to the first invalid field. Moving between steps focuses the step heading. Back keeps all values. Values exist only in memory and are lost on reload (no storage).

@@ -17,8 +17,7 @@ const COPYRIGHT_YEAR = 2026;
  * Site footer on every page: a closing call-to-action band (quote + direct
  * WhatsApp), four columns (brand, site links, services, contact) and a bottom
  * bar (copyright, KvK, privacy, language). Opens with the dashed gold road
- * line that also closes the navbar. Uses the business number from the card;
- * the quote form may target a test number (D-038).
+ * line that also closes the navbar.
  */
 export async function SiteFooter() {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);

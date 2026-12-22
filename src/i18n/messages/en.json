@@ -72,6 +72,10 @@
       "denied": "Location access is blocked. Allow it in your browser, or type the address.",
       "unavailable": "We could not find your address. Please type it."
     },
+    "distance": {
+      "label": "Driving distance",
+      "value": "about {km} km"
+    },
     "goodsType": {
       "label": "Type of goods",
       "placeholder": "Choose a type",
@@ -125,6 +129,7 @@
       "phone": "Phone",
       "pickup": "From",
       "delivery": "To",
+      "distance": "Distance by road",
       "goodsType": "Goods",
       "description": "Description",
       "dimensions": "Dimensions (L × W × H)",
@@ -360,7 +365,7 @@
         "paragraphs": [
           "The quote form on this website runs in your browser. We do not store the details you enter; they are only used to prepare a WhatsApp message for you.",
           "We only receive your details when you send that message yourself via WhatsApp. These are the details you choose to share.",
-          "To help you enter an address, the form suggests addresses while you type and can fill in the address of your current location when you choose “Use my location”. For this, the text you type in an address field, or your location when you ask for it, is sent through our server to Google Maps (Google Ireland Ltd.), which returns matching addresses. Your browser only shares your location after you give permission. We do not store this data. Google processes it under its own privacy policy and may transfer it to countries outside the European Economic Area, with the safeguards described there.",
+          "To help you enter an address, the form suggests addresses while you type and can fill in the address of your current location when you choose “Use my location”. For this, the text you type in an address field, or your location when you ask for it, is sent through our server to Google Maps (Google Ireland Ltd.), which returns matching addresses. When you continue to the next step, both addresses are sent the same way to calculate the driving distance between them, which is added to your WhatsApp message. Your browser only shares your location after you give permission. We do not store this data. Google processes it under its own privacy policy and may transfer it to countries outside the European Economic Area, with the safeguards described there.",
           "WhatsApp is a service of WhatsApp Ireland Ltd. (Meta). When you message us, WhatsApp processes your data under its own privacy policy. It may transfer data to countries outside the European Economic Area, with the safeguards described in that policy."
         ]
       },

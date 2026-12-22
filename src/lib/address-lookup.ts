@@ -13,9 +13,12 @@ import type { Locale } from "@/i18n/config";
 
 const PLACES_AUTOCOMPLETE_URL = "https://places.googleapis.com/v1/places:autocomplete";
 const GEOCODE_URL = "https://maps.googleapis.com/maps/api/geocode/json";
+const ROUTES_URL = "https://routes.googleapis.com/directions/v2:computeRoutes";
 const TIMEOUT_MS = 4000;
+/** Routes has to look up both address texts before it can route, so it gets longer. */
+const ROUTE_TIMEOUT_MS = 6000;
 
-export const addressLimits = { minInput: 3, maxInput: 120, maxSuggestions: 5 } as const;
+export const addressLimits = { minInput: 3, maxInput: 120, maxSuggestions: 5, minAddress: 5, maxAddress: 200 } as const;
 
 /**
  * Result types that describe a place a van can drive to, best first. Google
@@ -91,7 +94,7 @@ export async function suggestAddresses(input: string, language: Locale): Promise
     .slice(0, addressLimits.maxSuggestions);
 }
 
-/** Google's reason for refusing the key, as ": reason", or "" when it gave none. */
+/** Google's reason for refusing the key (Places and Routes share the format), as ": reason", or "". */
 async function placesErrorMessage(response: Response): Promise<string> {
   try {
     const body = (await response.json()) as { error?: { status?: string; message?: string } };
@@ -129,4 +132,42 @@ export async function reverseGeocode(latitude: number, longitude: number, langua
   }
 
   return pickAddress(data.results ?? []);
+}
+
+type ComputeRoutesResponse = { routes?: Array<{ distanceMeters?: number }> };
+
+/**
+ * Routes API: driving distance in metres between two address texts, or `null`
+ * when Google finds no route (unknown address, no road connection). Traffic is
+ * ignored: the distance is for a quote, not for navigation. Never invent a
+ * value here; without an answer the quote request simply has no distance.
+ */
+export async function drivingDistance(origin: string, destination: string, language: Locale): Promise<number | null> {
+  const response = await fetch(ROUTES_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      "X-Goog-Api-Key": apiKey(),
+      "X-Goog-FieldMask": "routes.distanceMeters",
+    },
+    body: JSON.stringify({
+      origin: { address: origin },
+      destination: { address: destination },
+      travelMode: "DRIVE",
+      routingPreference: "TRAFFIC_UNAWARE",
+      languageCode: language,
+      // Reads ambiguous address texts as Dutch ones first.
+      regionCode: "nl",
+    }),
+    signal: AbortSignal.timeout(ROUTE_TIMEOUT_MS),
+    cache: "no-store",
+  });
+  if (!response.ok) {
+    const refusal = response.status === 403 || response.status === 429 ? await placesErrorMessage(response) : "";
+    throw new Error(`Routes failed with status ${response.status}${refusal}`);
+  }
+
+  const data = (await response.json()) as ComputeRoutesResponse;
+  const meters = data.routes?.[0]?.distanceMeters;
+  return typeof meters === "number" && Number.isFinite(meters) && meters > 0 ? Math.round(meters) : null;
 }

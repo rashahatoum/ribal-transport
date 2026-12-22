@@ -72,6 +72,10 @@
       "denied": "Locatietoegang is geblokkeerd. Sta die toe in je browser, of typ het adres.",
       "unavailable": "We konden je adres niet vinden. Typ het alsjeblieft zelf."
     },
+    "distance": {
+      "label": "Afstand over de weg",
+      "value": "ongeveer {km} km"
+    },
     "goodsType": {
       "label": "Type goederen",
       "placeholder": "Kies een type",
@@ -125,6 +129,7 @@
       "phone": "Telefoon",
       "pickup": "Van",
       "delivery": "Naar",
+      "distance": "Afstand over de weg",
       "goodsType": "Goederen",
       "description": "Omschrijving",
       "dimensions": "Afmetingen (L × B × H)",
@@ -360,7 +365,7 @@
         "paragraphs": [
           "Het offerteformulier op deze website werkt in je browser. Wij slaan de gegevens die je invult niet op; ze worden alleen gebruikt om een WhatsApp-bericht voor je klaar te zetten.",
           "Wij ontvangen je gegevens pas wanneer je dat bericht zelf via WhatsApp verstuurt. Het gaat om de gegevens die je zelf deelt.",
-          "Om je te helpen een adres in te vullen, stelt het formulier adressen voor terwijl je typt en kan het het adres van je huidige locatie invullen wanneer je kiest voor „Gebruik mijn locatie”. Daarvoor wordt de tekst die je in een adresveld typt, of je locatie wanneer je daarom vraagt, via onze server naar Google Maps (Google Ireland Ltd.) gestuurd, dat passende adressen teruggeeft. Je browser deelt je locatie pas nadat je daar toestemming voor geeft. Wij slaan deze gegevens niet op. Google verwerkt ze volgens zijn eigen privacybeleid en kan ze doorgeven naar landen buiten de Europese Economische Ruimte, met de waarborgen die daar staan.",
+          "Om je te helpen een adres in te vullen, stelt het formulier adressen voor terwijl je typt en kan het het adres van je huidige locatie invullen wanneer je kiest voor „Gebruik mijn locatie”. Daarvoor wordt de tekst die je in een adresveld typt, of je locatie wanneer je daarom vraagt, via onze server naar Google Maps (Google Ireland Ltd.) gestuurd, dat passende adressen teruggeeft. Wanneer je naar de volgende stap gaat, worden beide adressen op dezelfde manier verstuurd om de rijafstand ertussen te berekenen; die wordt aan je WhatsApp-bericht toegevoegd. Je browser deelt je locatie pas nadat je daar toestemming voor geeft. Wij slaan deze gegevens niet op. Google verwerkt ze volgens zijn eigen privacybeleid en kan ze doorgeven naar landen buiten de Europese Economische Ruimte, met de waarborgen die daar staan.",
           "WhatsApp is een dienst van WhatsApp Ireland Ltd. (Meta). Wanneer je ons een bericht stuurt, verwerkt WhatsApp je gegevens volgens zijn eigen privacybeleid. Daarbij kunnen gegevens worden doorgegeven naar landen buiten de Europese Economische Ruimte, met de waarborgen die in dat beleid staan."
         ]
       },

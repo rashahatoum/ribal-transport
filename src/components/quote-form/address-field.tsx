@@ -45,7 +45,7 @@ export function AddressField({ lookup, ...field }: AddressFieldProps) {
   return <TextField {...input} onChange={(event) => onChange(event.target.value)} icon={<MapPinIcon className="size-5" />} />;
 }
 
-async function postJson<T>(url: string, body: unknown, signal?: AbortSignal): Promise<T> {
+export async function postJson<T>(url: string, body: unknown, signal?: AbortSignal): Promise<T> {
   const response = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -273,7 +273,7 @@ function AddressLookupField({ label, placeholder, value, onChange, error, lookup
  * results are shown without a map: the unmodified, untranslated words
  * "Google Maps", regular weight, on one line, in one of Google's set colors.
  */
-function GoogleMapsAttribution({ className }: { className?: string }) {
+export function GoogleMapsAttribution({ className }: { className?: string }) {
   return (
     <span translate="no" className={cx("whitespace-nowrap text-body-sm font-normal text-fg-attribution", className)}>
       Google Maps

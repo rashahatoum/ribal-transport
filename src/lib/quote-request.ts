@@ -1,8 +1,8 @@
 /**
  * Quote request model: step definitions, validation and the WhatsApp handoff
  * message. Pure functions only (no React), so the rules are easy to test and to
- * reuse when Maps or a server step are added later. Nothing here stores or
- * sends personal data; the customer sends the message from WhatsApp.
+ * reuse. Nothing here stores or sends personal data; the customer sends the
+ * message from WhatsApp.
  */
 
 export const quoteSteps = ["contact", "route", "shipment"] as const;
@@ -14,7 +14,7 @@ export type GoodsType = (typeof goodsTypes)[number];
 export type QuoteRequest = {
   name: string;
   phone: string;
-  /** Manual single-line addresses for now; a Places autocomplete can fill these later. */
+  /** Single-line address texts: typed, picked from a suggestion or filled from the location (D-072). */
   pickup: string;
   delivery: string;
   goodsType: GoodsType | "";
@@ -108,6 +108,7 @@ export type QuoteMessageLabels = {
   phone: string;
   pickup: string;
   delivery: string;
+  distance: string;
   goodsType: string;
   description: string;
   dimensions: string;
@@ -116,7 +117,17 @@ export type QuoteMessageLabels = {
   photos: string;
 };
 
-const clean = (value: string) => value.trim().replace(/\s+/g, " ");
+/** Trims and collapses whitespace, as the message does for every single-line value. */
+export const clean = (value: string) => value.trim().replace(/\s+/g, " ");
+
+/**
+ * Kilometres for display: one decimal below 10 km, whole kilometres above, in
+ * the locale's number format ("7,4" in Dutch).
+ */
+export function formatKilometers(meters: number, locale: string): string {
+  const km = meters / 1000;
+  return new Intl.NumberFormat(locale, { maximumFractionDigits: km < 10 ? 1 : 0 }).format(Math.max(km, 0.1));
+}
 
 /** Human-readable dimensions/weight for the message. */
 export function formatDimensions(data: QuoteRequest, notSure: string): string {
@@ -128,11 +139,16 @@ export function formatWeight(data: QuoteRequest, notSure: string): string {
   return data.weightUnsure ? notSure : `${clean(data.weight)} kg`;
 }
 
-/** Structured, localized WhatsApp message (plain text, one field per line). */
+/**
+ * Structured, localized WhatsApp message (plain text, one field per line).
+ * `distanceText` is the driving distance when Google returned one for exactly
+ * these two addresses (D-073); the line names its source and is left out otherwise.
+ */
 export function buildQuoteMessage(
   data: QuoteRequest,
   labels: QuoteMessageLabels,
   goodsTypeName: string,
+  distanceText?: string,
 ): string {
   const lines = [
     labels.title,
@@ -142,6 +158,7 @@ export function buildQuoteMessage(
     "",
     `${labels.pickup}: ${clean(data.pickup)}`,
     `${labels.delivery}: ${clean(data.delivery)}`,
+    ...(distanceText ? [`${labels.distance}: ${distanceText} (Google Maps)`] : []),
     "",
     `${labels.goodsType}: ${goodsTypeName}`,
   ];

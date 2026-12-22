@@ -3,6 +3,7 @@
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/csr/ArrowLeft";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/csr/ArrowRight";
 import { CheckCircleIcon } from "@phosphor-icons/react/dist/csr/CheckCircle";
+import { PathIcon } from "@phosphor-icons/react/dist/csr/Path";
 import { WhatsappLogoIcon } from "@phosphor-icons/react/dist/csr/WhatsappLogo";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { describedBy, FieldMessages, SelectField, TextAreaField, TextField } from "@/components/ui/form-field";
@@ -10,11 +11,13 @@ import { StepProgress } from "@/components/ui/step-progress";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { cx } from "@/lib/cx";
-import { AddressField } from "./address-field";
+import { AddressField, GoogleMapsAttribution, postJson } from "./address-field";
 import {
   buildQuoteMessage,
+  clean,
   emptyQuoteRequest,
   firstInvalidStep,
+  formatKilometers,
   goodsTypes,
   quoteSteps,
   validateStep,
@@ -29,16 +32,23 @@ export type QuoteFormLabels = Dictionary["quoteForm"];
 type QuoteFormProps = {
   labels: QuoteFormLabels;
   whatsappNumber: string;
-  /** Set when address lookup is configured on the server: suggestions and "Use my location" in this language. */
+  /**
+   * Set when the Maps key is configured on the server: address suggestions,
+   * "Use my location" and the driving distance, in this language.
+   */
   addressLookupLanguage?: Locale;
 };
+
+/** A distance belongs to the exact pair of address texts it was calculated for. */
+type RouteDistance = { pickup: string; delivery: string; meters: number };
 
 /**
  * Multi-step quote request: details → route → shipment, then WhatsApp opens
  * with a prefilled message that the customer sends themselves (no separate
  * review step, D-039). Values live in memory only (kept when going back and
  * forth; nothing is stored). The only server calls are the optional address
- * lookups of `AddressField` (D-072); addresses stay plain editable text.
+ * lookups of `AddressField` (D-072) and the driving distance requested when
+ * the route step is completed (D-073); addresses stay plain editable text.
  */
 export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: QuoteFormProps) {
   const [data, setData] = useState<QuoteRequest>(emptyQuoteRequest);
@@ -49,6 +59,8 @@ export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: Quo
   const headingRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const movedRef = useRef(false);
+  const [distance, setDistance] = useState<RouteDistance | null>(null);
+  const distanceRequest = useRef<{ key: string; controller: AbortController } | null>(null);
   const summaryId = useId();
   const addressLookup = addressLookupLanguage ? { language: addressLookupLanguage, labels: labels.address } : undefined;
 
@@ -60,7 +72,12 @@ export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: Quo
     .replace("{current}", String(stepIndex + 1))
     .replace("{total}", String(quoteSteps.length));
   const goodsTypeName = data.goodsType ? labels.goodsType.options[data.goodsType] : "";
-  const url = whatsappUrl(whatsappNumber, buildQuoteMessage(data, labels.message, goodsTypeName));
+  // Only a distance for the addresses as they are now; after an edit it is dropped until recalculated.
+  const distanceText =
+    addressLookupLanguage && distance && distance.pickup === clean(data.pickup) && distance.delivery === clean(data.delivery)
+      ? labels.distance.value.replace("{km}", formatKilometers(distance.meters, addressLookupLanguage))
+      : undefined;
+  const url = whatsappUrl(whatsappNumber, buildQuoteMessage(data, labels.message, goodsTypeName, distanceText));
   const errorText = (field: keyof QuoteRequest) => {
     const code = errors[field];
     return code ? labels.errors[code] : undefined;
@@ -71,6 +88,8 @@ export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: Quo
   useEffect(() => {
     if (movedRef.current) headingRef.current?.focus();
   }, [stepIndex]);
+
+  useEffect(() => () => distanceRequest.current?.controller.abort(), []);
 
   // After a failed "Next", focus the first invalid field.
   useEffect(() => {
@@ -102,6 +121,37 @@ export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: Quo
     setStepIndex(index);
   }
 
+  /**
+   * Asks for the driving distance once per pair of addresses, when the route
+   * step is completed. It has to be ready before the final button is pressed:
+   * WhatsApp must open inside that click, so nothing can be awaited there.
+   * Any failure just leaves the request without a distance.
+   */
+  function loadDistance() {
+    if (!addressLookupLanguage) return;
+    const pickup = clean(data.pickup);
+    const delivery = clean(data.delivery);
+    const key = `${pickup}\n${delivery}`;
+    if (distanceRequest.current?.key === key) return;
+
+    distanceRequest.current?.controller.abort();
+    const controller = new AbortController();
+    distanceRequest.current = { key, controller };
+    setDistance(null);
+    postJson<{ meters: number | null }>(
+      "/api/address/distance",
+      { origin: pickup, destination: delivery, language: addressLookupLanguage },
+      controller.signal,
+    )
+      .then((result) => {
+        if (typeof result.meters === "number" && result.meters > 0) setDistance({ pickup, delivery, meters: result.meters });
+      })
+      .catch(() => {
+        // Let a later visit to the step try again, unless a newer request took over.
+        if (distanceRequest.current?.controller === controller) distanceRequest.current = null;
+      });
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const stepErrors = validateStep(step, data);
@@ -111,6 +161,7 @@ export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: Quo
       return;
     }
     if (!isLast) {
+      if (step === "route") loadDistance();
       goTo(stepIndex + 1);
       return;
     }
@@ -280,14 +331,21 @@ export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: Quo
           )}
         </div>
 
-        <div className={cx("mt-7 flex items-center gap-3", stepIndex === 0 ? "justify-end" : "justify-between")}>
+        {/* On a narrow phone the long last-step label does not fit beside Back: it then takes its own row above it, and wraps its text only as a last resort. */}
+        <div className={cx("mt-7 flex flex-wrap-reverse items-center gap-3", stepIndex === 0 ? "justify-end" : "justify-between")}>
           {stepIndex > 0 ? (
             <button type="button" onClick={() => goTo(stepIndex - 1)} className="group btn btn-outline btn-lg">
               <ArrowLeftIcon aria-hidden="true" weight="bold" className="size-4" />
               {labels.back}
             </button>
           ) : null}
-          <button type="submit" className={cx("group btn btn-primary btn-lg", stepIndex === 0 && "w-full")}>
+          <button
+            type="submit"
+            className={cx(
+              "group btn btn-primary btn-lg min-w-0 max-sm:grow max-sm:px-5 max-sm:whitespace-normal max-sm:leading-tight",
+              stepIndex === 0 && "w-full",
+            )}
+          >
             {isLast ? (
               <>
                 <WhatsappLogoIcon aria-hidden="true" weight="bold" className="size-5" />
@@ -302,6 +360,17 @@ export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: Quo
           </button>
         </div>
       </form>
+
+      {/* Below the buttons, so its late arrival moves nothing the customer is using. */}
+      {isLast && distanceText ? (
+        <p role="status" className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-body-sm text-fg-muted">
+          <PathIcon aria-hidden="true" className="size-5 shrink-0" />
+          <span>
+            {labels.distance.label}: <span className="text-fg">{distanceText}</span>
+          </span>
+          <GoogleMapsAttribution />
+        </p>
+      ) : null}
 
       {opened ? (
         <div role="status" className="mt-5 rounded-md bg-success-soft p-4">

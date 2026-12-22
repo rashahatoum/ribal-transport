@@ -6,7 +6,7 @@ import { createRateLimiter } from "@/lib/rate-limit";
  * API, so they only answer our own pages and cap how often they can be called.
  */
 
-type AddressEndpoint = "suggest" | "reverse";
+type AddressEndpoint = "suggest" | "reverse" | "distance";
 
 const MINUTE = 60_000;
 const DAY = 24 * 60 * MINUTE;
@@ -15,6 +15,7 @@ const DAY = 24 * 60 * MINUTE;
 const limiters: Record<AddressEndpoint, { perClient: ReturnType<typeof createRateLimiter>; total: ReturnType<typeof createRateLimiter> }> = {
   suggest: { perClient: createRateLimiter({ limit: 60, windowMs: MINUTE }), total: createRateLimiter({ limit: 1000, windowMs: DAY }) },
   reverse: { perClient: createRateLimiter({ limit: 10, windowMs: MINUTE }), total: createRateLimiter({ limit: 300, windowMs: DAY }) },
+  distance: { perClient: createRateLimiter({ limit: 10, windowMs: MINUTE }), total: createRateLimiter({ limit: 500, windowMs: DAY }) },
 };
 
 const MAX_BODY_CHARS = 1000;

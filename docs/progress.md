@@ -28,7 +28,11 @@ Branch `fix/distance-uncertain-address`, from `main` `46c0114`.
 
 **Validation:** typecheck, lint, build passed; with a placeholder key the endpoint still answers 502 and logs only the status. **Not validated:** the two new field-mask paths come from the reference's field list and could not be run locally (no real key). If Google rejects them, every distance request fails and the form shows no distance, so the live endpoint must be checked right after deployment and the commit reverted if needed. It is also unknown whether Google marks the "Dorpsstraat 12" case as a partial match at all; if not, the 655 km stays and the remaining protection is the word "about" and the owner reading both addresses.
 
-**Next:** push, redeploy, repeat the live distance checks including "Dorpsstraat 12".
+**Confirmed on the live site after the owner redeployed `ff6a3a8`:** Google accepts the extended field mask; complete addresses, city names only (Utrecht → Eindhoven 93 km), a street without a house number and a misspelt but recognisable address ("Coolsingle 40 Roterdam") still get a distance. No distance any more for: a house number that does not exist ("Damrak 99999, Amsterdam"), a street in the wrong city ("Damrak 1, Maastricht"), a made-up street, and an address with delivery notes typed into it ("Damrak 1 achterom blauwe deur bij de bakker, Amsterdam").
+
+**Still wrong, known limitation:** "Dorpsstraat 12" without a town still returns 655 km, and "Dorpsstraat 12, Nederland" returns 85 km: Google treats these as exact matches for one of the many streets with that name. Nothing in the answer marks them as uncertain. Remaining protection: suggestions carry the town, the value says "about", and the owner sees both addresses in the message. A stricter fix would be to geocode both addresses first (two extra paid calls per request) or to require a town in the address; neither is built.
+
+**Next:** watch real requests for wrong distances; decide then whether the stricter fix is worth it.
 
 ---
 

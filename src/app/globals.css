@@ -29,6 +29,7 @@
   /* Ink. */
   --ink: #182218;
   --ink-muted: #5c6459;
+  --google-attribution: #5e5e5e; /* text color set by the Google Maps attribution rules */
   --ink-inverse-muted: #bdb8a6;
 
   /* Gold. gold-500 is the logo gold. */
@@ -78,6 +79,7 @@
   --color-fg-inverse-muted: var(--ink-inverse-muted);
   --color-fg-accent: var(--gold-ink);
   --color-fg-accent-inverse: var(--gold-500);
+  --color-fg-attribution: var(--google-attribution);
 
   /* Borders and dividers */
   --color-line: var(--sand);

@@ -63,6 +63,15 @@
       "label": "Afleveradres",
       "placeholder": "Straat, huisnummer, postcode, plaats"
     },
+    "address": {
+      "suggestions": "Adressuggesties",
+      "suggestionsCount": "{count} suggesties. Kies er een met de pijltjestoetsen.",
+      "useLocation": "Gebruik mijn locatie",
+      "locating": "Je locatie wordt opgezocht…",
+      "located": "Adres ingevuld op basis van je locatie. Controleer het en pas het zo nodig aan.",
+      "denied": "Locatietoegang is geblokkeerd. Sta die toe in je browser, of typ het adres.",
+      "unavailable": "We konden je adres niet vinden. Typ het alsjeblieft zelf."
+    },
     "goodsType": {
       "label": "Type goederen",
       "placeholder": "Kies een type",
@@ -349,8 +358,9 @@
       {
         "title": "Het offerteformulier en WhatsApp",
         "paragraphs": [
-          "Het offerteformulier op deze website werkt volledig in je browser. De gegevens die je invult worden niet naar ons verstuurd en niet door ons opgeslagen; ze worden alleen gebruikt om een WhatsApp-bericht voor je klaar te zetten.",
+          "Het offerteformulier op deze website werkt in je browser. Wij slaan de gegevens die je invult niet op; ze worden alleen gebruikt om een WhatsApp-bericht voor je klaar te zetten.",
           "Wij ontvangen je gegevens pas wanneer je dat bericht zelf via WhatsApp verstuurt. Het gaat om de gegevens die je zelf deelt.",
+          "Om je te helpen een adres in te vullen, stelt het formulier adressen voor terwijl je typt en kan het het adres van je huidige locatie invullen wanneer je kiest voor „Gebruik mijn locatie”. Daarvoor wordt de tekst die je in een adresveld typt, of je locatie wanneer je daarom vraagt, via onze server naar Google Maps (Google Ireland Ltd.) gestuurd, dat passende adressen teruggeeft. Je browser deelt je locatie pas nadat je daar toestemming voor geeft. Wij slaan deze gegevens niet op. Google verwerkt ze volgens zijn eigen privacybeleid en kan ze doorgeven naar landen buiten de Europese Economische Ruimte, met de waarborgen die daar staan.",
           "WhatsApp is een dienst van WhatsApp Ireland Ltd. (Meta). Wanneer je ons een bericht stuurt, verwerkt WhatsApp je gegevens volgens zijn eigen privacybeleid. Daarbij kunnen gegevens worden doorgegeven naar landen buiten de Europese Economische Ruimte, met de waarborgen die in dat beleid staan."
         ]
       },
@@ -383,7 +393,7 @@
         "title": "Wie je gegevens ontvangt",
         "paragraphs": [
           "Wij verkopen je persoonsgegevens niet en delen ze niet voor marketing.",
-          "Wij delen je gegevens alleen als dat nodig is: met WhatsApp als het kanaal waarlangs je contact met ons opneemt, met onze hosting- en e-mailprovider, die deze website en onze e-mail verzorgt, met betrokkenen op het ophaal- of afleveradres als dat nodig is om je transport uit te voeren, met dienstverleners die ons eventueel helpen met onze administratie, en met overheidsinstanties als de wet dat voorschrijft."
+          "Wij delen je gegevens alleen als dat nodig is: met WhatsApp als het kanaal waarlangs je contact met ons opneemt, met Google Maps voor de adressuggesties die hierboven staan, met onze hosting- en e-mailprovider, die deze website en onze e-mail verzorgt, met betrokkenen op het ophaal- of afleveradres als dat nodig is om je transport uit te voeren, met dienstverleners die ons eventueel helpen met onze administratie, en met overheidsinstanties als de wet dat voorschrijft."
         ]
       },
       {

@@ -2,14 +2,15 @@ import { QuoteForm } from "@/components/quote-form/quote-form";
 import { Container } from "@/components/ui/container";
 import { businessPhone } from "@/config/contact";
 import { sectionIds } from "@/config/navigation";
-import { getDictionary } from "@/i18n/dictionaries";
+import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { addressLookupEnabled } from "@/lib/address-lookup";
 
 /**
  * Quote section (`#quote`), directly after the hero. Intro on the left, the
  * multi-step form card on the right (desktop); stacked on smaller screens.
  */
 export async function QuoteSection() {
-  const dict = await getDictionary();
+  const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
   const t = dict.quoteSection;
 
   return (
@@ -27,7 +28,12 @@ export async function QuoteSection() {
           <p className="mt-5 max-w-prose text-body-lg text-fg-inverse-muted">{t.lead}</p>
         </div>
 
-        <QuoteForm labels={dict.quoteForm} whatsappNumber={businessPhone.number} />
+        <QuoteForm
+          labels={dict.quoteForm}
+          whatsappNumber={businessPhone.number}
+          // Read when the page is built: the key must be set before the build (D-072).
+          addressLookupLanguage={addressLookupEnabled() ? locale : undefined}
+        />
       </Container>
     </section>
   );

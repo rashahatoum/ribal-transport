@@ -3,13 +3,14 @@
 import { ArrowLeftIcon } from "@phosphor-icons/react/dist/csr/ArrowLeft";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/csr/ArrowRight";
 import { CheckCircleIcon } from "@phosphor-icons/react/dist/csr/CheckCircle";
-import { MapPinIcon } from "@phosphor-icons/react/dist/csr/MapPin";
 import { WhatsappLogoIcon } from "@phosphor-icons/react/dist/csr/WhatsappLogo";
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { describedBy, FieldMessages, SelectField, TextAreaField, TextField } from "@/components/ui/form-field";
 import { StepProgress } from "@/components/ui/step-progress";
+import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import { cx } from "@/lib/cx";
+import { AddressField } from "./address-field";
 import {
   buildQuoteMessage,
   emptyQuoteRequest,
@@ -28,16 +29,18 @@ export type QuoteFormLabels = Dictionary["quoteForm"];
 type QuoteFormProps = {
   labels: QuoteFormLabels;
   whatsappNumber: string;
+  /** Set when address lookup is configured on the server: suggestions and "Use my location" in this language. */
+  addressLookupLanguage?: Locale;
 };
 
 /**
  * Multi-step quote request: details → route → shipment, then WhatsApp opens
  * with a prefilled message that the customer sends themselves (no separate
  * review step, D-039). Values live in memory only (kept when going back and
- * forth; nothing is stored or sent to a server). Addresses are manual text for
- * now (Maps can replace the address inputs later without changing the data model).
+ * forth; nothing is stored). The only server calls are the optional address
+ * lookups of `AddressField` (D-072); addresses stay plain editable text.
  */
-export function QuoteForm({ labels, whatsappNumber }: QuoteFormProps) {
+export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: QuoteFormProps) {
   const [data, setData] = useState<QuoteRequest>(emptyQuoteRequest);
   const [stepIndex, setStepIndex] = useState(0);
   const [errors, setErrors] = useState<QuoteErrors>({});
@@ -47,6 +50,7 @@ export function QuoteForm({ labels, whatsappNumber }: QuoteFormProps) {
   const formRef = useRef<HTMLFormElement>(null);
   const movedRef = useRef(false);
   const summaryId = useId();
+  const addressLookup = addressLookupLanguage ? { language: addressLookupLanguage, labels: labels.address } : undefined;
 
   const step = quoteSteps[stepIndex];
   const isLast = stepIndex === quoteSteps.length - 1;
@@ -183,6 +187,7 @@ export function QuoteForm({ labels, whatsappNumber }: QuoteFormProps) {
                 value={data.pickup}
                 onChange={(value) => update("pickup", value)}
                 error={errorText("pickup")}
+                lookup={addressLookup}
               />
               <AddressField
                 label={labels.delivery.label}
@@ -191,6 +196,7 @@ export function QuoteForm({ labels, whatsappNumber }: QuoteFormProps) {
                 value={data.delivery}
                 onChange={(value) => update("delivery", value)}
                 error={errorText("delivery")}
+                lookup={addressLookup}
               />
             </>,
           )}
@@ -321,38 +327,6 @@ export function QuoteForm({ labels, whatsappNumber }: QuoteFormProps) {
         </p>
       )}
     </div>
-  );
-}
-
-/**
- * Manual address input. Kept as its own component so a Places autocomplete
- * can replace it later without touching the form logic.
- */
-function AddressField({
-  label,
-  placeholder,
-  autoComplete,
-  value,
-  onChange,
-  error,
-}: {
-  label: string;
-  placeholder: string;
-  autoComplete: string;
-  value: string;
-  onChange: (value: string) => void;
-  error?: string;
-}) {
-  return (
-    <TextField
-      label={label}
-      placeholder={placeholder}
-      autoComplete={autoComplete}
-      value={value}
-      onChange={(event) => onChange(event.target.value)}
-      error={error}
-      icon={<MapPinIcon className="size-5" />}
-    />
   );
 }
 

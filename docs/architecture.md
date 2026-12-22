@@ -56,6 +56,7 @@ src/
     messages/en.json, nl.json   UI copy per locale
 public/images/brand/, public/images/vehicles/(wheels/), public/images/about/ (owner photo, WebP), public/audio/
 reference/                      Owner-supplied motion reference: drive-in-demo.html, vehicle-wheels.json, ASSETS.md
+print/business-card/            Business card (D-091), not part of the site: card.html (self-contained source, mm units, 3 mm bleed), fonts/, the print PDF, previews
 docs/
 ```
 **Shared first** (D-025): anything likely to be reused (buttons, containers, logo, language switching, navigation data) lives in a shared folder, and feature folders (`site-header`, later `hero`, `services` …) only compose it. Shared components stay small and typed, take content as props (no copy inside), and are Server Components unless they need state.

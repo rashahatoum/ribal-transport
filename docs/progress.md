@@ -17,6 +17,23 @@ Open: a lawyer's review of both legal texts; copyright year constant in `site-fo
 
 ---
 
+## 2026-12-22 — Business card for print
+Branch `feat/business-card`, from `main` `e88624d`. Nothing in `src/` changes.
+
+**Owner:** "i need to print cards for the company"; answers: new design in the site's identity, two sides, company only, QR code to WhatsApp, size 85 × 55 mm.
+
+**Done (D-091):** `print/business-card/card.html` (self-contained: inlined vector logos, Phosphor icons and QR code; Manrope from `fonts/`), `ribal-transport-visitekaartje.pdf` (two pages: front, back; 91 × 61 mm = card + 3 mm bleed on every edge), `preview-front.png`, `preview-back.png` (cut at the card edge).
+
+**How it was made:** the HTML was generated once with a script outside the repo (QR from the npm package `qrcode`, error correction M; icons rendered from the project's Phosphor package), then printed to PDF with headless Chrome. To change text, edit `card.html` and print it from Chrome (no margins, background graphics on); a new phone number needs a new QR code.
+
+**Validation (executed):** PDF has 2 pages of 91.02 × 61.04 mm, the font is embedded, no raster images (logo, icons and QR are vector); every text and the QR sit at least 5 mm inside the cut edge (measured); no overlapping elements on the back; the QR decoded from the rendered back reads `https://wa.me/31685006433`. Both previews were looked at by eye.
+
+**Not validated:** a printed proof (colour after CMYK conversion, legibility of the 5 pt lines, QR scan from paper with a phone); the printer's own file check.
+
+**Next:** owner reviews the previews; then order a proof or a small run.
+
+---
+
 ## 2026-12-22 — UX passes confirmed on the live site
 Branch `docs/ux-live-check`, from `main` `dd6cb9f`. Docs only.
 

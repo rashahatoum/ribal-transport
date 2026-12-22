@@ -16,7 +16,7 @@ const COPYRIGHT_YEAR = 2026;
 /**
  * Site footer on every page: a closing call-to-action band (quote + direct
  * WhatsApp), four columns (brand, site links, services, contact) and a bottom
- * bar (copyright, KvK, privacy, language). Opens with the dashed gold road
+ * bar (copyright, KvK, privacy, terms, language). Opens with the dashed gold road
  * line that also closes the navbar.
  */
 export async function SiteFooter() {
@@ -122,9 +122,12 @@ export async function SiteFooter() {
           <p>
             © {COPYRIGHT_YEAR} {company.name} · KvK {company.kvk}
           </p>
-          <div className="flex items-center gap-6">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href={`/${locale}/privacy`} className="transition-colors duration-(--duration-base) hover:text-fg-inverse">
               {t.privacy}
+            </Link>
+            <Link href={`/${locale}/terms`} className="transition-colors duration-(--duration-base) hover:text-fg-inverse">
+              {t.terms}
             </Link>
             <ul aria-label={dict.header.languageLabel} className="flex items-center gap-3">
               {locales.map((code) => (

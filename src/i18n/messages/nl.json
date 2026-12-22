@@ -95,7 +95,7 @@
     "handoff": {
       "send": "Versturen via WhatsApp",
       "openedTitle": "WhatsApp wordt geopend",
-      "openedBody": "Verstuur daar het klaargezette bericht om je aanvraag af te ronden. We reageren via WhatsApp met een persoonlijke offerte.",
+      "openedBody": "Verstuur daar het klaargezette bericht om je aanvraag af te ronden. We reageren binnen 24 uur via WhatsApp met een persoonlijke offerte.",
       "reopen": "WhatsApp opnieuw openen"
     },
     "errors": {
@@ -167,7 +167,7 @@
       },
       "quote": {
         "title": "Ontvang je offerte",
-        "text": "We reageren via WhatsApp met een persoonlijke offerte op basis van je route en lading, en vragen na wat nog onduidelijk is."
+        "text": "We reageren binnen 24 uur via WhatsApp met een persoonlijke offerte op basis van je route en lading, en vragen na wat nog onduidelijk is."
       },
       "confirm": {
         "title": "Jij bevestigt, wij rijden",
@@ -233,6 +233,10 @@
         "a": "Vul het formulier op deze pagina in: je gegevens, de route en wat er vervoerd moet worden. Daarna opent WhatsApp met je aanvraag klaar om te versturen."
       },
       {
+        "q": "Hoe snel krijg ik antwoord?",
+        "a": "We reageren binnen 24 uur via WhatsApp."
+      },
+      {
         "q": "Wat kost een transport?",
         "a": "Dat hangt af van de route, het type lading, de afmetingen en het gewicht. Daarom ontvang je altijd een persoonlijke offerte via WhatsApp."
       },
@@ -253,6 +257,10 @@
         "a": "Ja. Van één bank of kast tot een complete verhuizing."
       },
       {
+        "q": "Helpen jullie ook met tillen of het monteren van meubels?",
+        "a": "Ja, in overleg. Geef in je aanvraag aan wat je nodig hebt, zoals hulp bij het tillen of het monteren van meubels, dan nemen we het mee in je offerte."
+      },
+      {
         "q": "Werken jullie ook voor bedrijven?",
         "a": "Ja. We rijden voor particulieren en bedrijven, voor eenmalige leveringen of regelmatig transport."
       },
@@ -261,8 +269,20 @@
         "a": "Ja. We vervoeren binnen Nederland en internationaal. Vul beide adressen in je aanvraag in, dan ontvang je een persoonlijke offerte."
       },
       {
+        "q": "Zijn mijn spullen verzekerd?",
+        "a": "Er is een verzekering mogelijk. Vraag ons via WhatsApp welke dekking voor jouw transport geldt."
+      },
+      {
         "q": "Wanneer staat mijn transport vast?",
         "a": "Pas als je akkoord gaat met de offerte en we samen een datum en tijd hebben afgesproken."
+      },
+      {
+        "q": "Hoe betaal ik?",
+        "a": "De betaling spreken we met je af wanneer je akkoord gaat met de offerte."
+      },
+      {
+        "q": "Kan ik annuleren of verzetten?",
+        "a": "Ja, dat kan. Laat het ons zo vroeg mogelijk weten via WhatsApp."
       }
     ]
   },
@@ -291,42 +311,78 @@
     "contactTitle": "Contact",
     "whatsappLabel": "WhatsApp",
     "phoneLabel": "Telefoon",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "terms": "Voorwaarden"
+  },
+  "legal": {
+    "back": "Terug naar de homepage"
   },
   "privacy": {
     "metaTitle": "Privacyverklaring",
-    "metaDescription": "Hoe Ribal Transport omgaat met persoonsgegevens wanneer je via deze website en WhatsApp een offerte aanvraagt.",
+    "metaDescription": "Hoe Ribal Transport omgaat met je persoonsgegevens wanneer je deze website gebruikt of via WhatsApp een offerte aanvraagt, en welke rechten je hebt.",
     "eyebrow": "Privacy",
     "title": "Privacyverklaring",
-    "updated": "Laatst bijgewerkt: 9 december 2026",
-    "intro": "Ribal Transport respecteert je privacy. In deze verklaring lees je welke persoonsgegevens wij verwerken wanneer je deze website gebruikt of contact met ons opneemt, waarom we dat doen en welke rechten je hebt.",
+    "updated": "Laatst bijgewerkt: 22 december 2026",
+    "intro": "Ribal Transport respecteert je privacy. In deze verklaring lees je welke persoonsgegevens wij verwerken wanneer je deze website gebruikt of contact met ons opneemt, waarom we dat doen, hoe lang we ze bewaren en welke rechten je hebt. Wij houden ons daarbij aan de Algemene Verordening Gegevensbescherming (AVG).",
     "sections": [
       {
-        "title": "Wie wij zijn",
+        "title": "Wie is verantwoordelijk",
         "paragraphs": [
-          "Ribal Transport, ingeschreven bij de Kamer van Koophandel onder nummer {kvk}, is verantwoordelijk voor de verwerking van persoonsgegevens zoals beschreven in deze verklaring.",
-          "Voor vragen over privacy kun je ons bellen of een WhatsApp-bericht sturen via {phone}."
+          "Ribal Transport, ingeschreven bij de Kamer van Koophandel (KvK) onder nummer {kvk}, is de verwerkingsverantwoordelijke voor de verwerkingen die in deze verklaring staan.",
+          "Voor vragen over privacy of om je rechten uit te oefenen, kun je ons bellen of een WhatsApp-bericht sturen via {phone}."
         ]
       },
       {
-        "title": "Een offerte aanvragen",
+        "title": "Welke gegevens wij verwerken",
+        "paragraphs": [
+          "Wij verwerken alleen gegevens die je zelf aan ons geeft:",
+          "Wij vragen niet om bijzondere persoonsgegevens en je hoeft die ook niet met ons te delen."
+        ],
+        "items": [
+          "contactgegevens: je naam en telefoonnummer;",
+          "transportgegevens: het ophaal- en afleveradres, het soort goederen, de afmetingen en het gewicht en je omschrijving ervan;",
+          "foto's en berichten die je ons via WhatsApp stuurt;",
+          "gegevens die nodig zijn voor een factuur of betaling, als je ons een opdracht geeft."
+        ]
+      },
+      {
+        "title": "Het offerteformulier en WhatsApp",
         "paragraphs": [
           "Het offerteformulier op deze website werkt volledig in je browser. De gegevens die je invult worden niet naar ons verstuurd en niet door ons opgeslagen; ze worden alleen gebruikt om een WhatsApp-bericht voor je klaar te zetten.",
-          "Wij ontvangen je gegevens pas wanneer je dat bericht zelf via WhatsApp verstuurt. Het gaat om de gegevens die je zelf deelt, zoals je naam, telefoonnummer, ophaal- en afleveradres en een omschrijving van wat er vervoerd moet worden.",
-          "WhatsApp is een dienst van WhatsApp Ireland Ltd. (Meta). Op het gebruik van WhatsApp is het eigen privacybeleid van WhatsApp van toepassing."
+          "Wij ontvangen je gegevens pas wanneer je dat bericht zelf via WhatsApp verstuurt. Het gaat om de gegevens die je zelf deelt.",
+          "WhatsApp is een dienst van WhatsApp Ireland Ltd. (Meta). Wanneer je ons een bericht stuurt, verwerkt WhatsApp je gegevens volgens zijn eigen privacybeleid. Daarbij kunnen gegevens worden doorgegeven naar landen buiten de Europese Economische Ruimte, met de waarborgen die in dat beleid staan."
         ]
       },
       {
-        "title": "Waarvoor wij je gegevens gebruiken",
+        "title": "Waarvoor wij je gegevens gebruiken, en op welke grondslag",
         "paragraphs": [
-          "Wij gebruiken je gegevens om je aanvraag te beantwoorden, een offerte op te stellen en, als je ons de opdracht geeft, het transport uit te voeren. De grondslag is het nemen van maatregelen op jouw verzoek vóór het sluiten van een overeenkomst en het uitvoeren van die overeenkomst (artikel 6 lid 1 sub b AVG).",
-          "Als een opdracht tot een factuur leidt, bewaren wij de bijbehorende administratie zeven jaar, zoals de Nederlandse belastingwet voorschrijft (artikel 6 lid 1 sub c AVG)."
+          "Wij gebruiken je gegevens voor de volgende doelen:",
+          "Je bent niet verplicht je gegevens te geven, maar zonder die gegevens kunnen wij geen offerte maken of transport uitvoeren.",
+          "Wij gebruiken je gegevens niet voor reclame, profilering of geautomatiseerde besluitvorming."
+        ],
+        "items": [
+          "je aanvraag beantwoorden en een offerte opstellen: maatregelen op jouw verzoek vóór het sluiten van een overeenkomst (artikel 6 lid 1 sub b AVG);",
+          "het transport plannen en uitvoeren en de betaling afhandelen: uitvoering van de overeenkomst (artikel 6 lid 1 sub b AVG);",
+          "de administratie bewaren die de Belastingdienst voorschrijft: een wettelijke verplichting (artikel 6 lid 1 sub c AVG);",
+          "klachten of schadeclaims afhandelen en deze website veilig houden: ons gerechtvaardigd belang bij een zorgvuldige en veilige bedrijfsvoering (artikel 6 lid 1 sub f AVG)."
         ]
       },
       {
         "title": "Hoe lang wij je gegevens bewaren",
         "paragraphs": [
-          "Wij bewaren je gegevens niet langer dan nodig is voor de doelen hierboven. Gegevens die wij voor de Belastingdienst moeten bewaren, bewaren wij zeven jaar."
+          "Wij bewaren je gegevens niet langer dan nodig is:"
+        ],
+        "items": [
+          "aanvragen die niet tot een opdracht leiden: niet langer dan nodig is om je aanvraag en eventuele vervolgvragen af te handelen. Je kunt ons vragen ze eerder te verwijderen;",
+          "opdrachten: zolang als nodig is om het transport uit te voeren en om vragen, klachten of schadeclaims achteraf af te handelen;",
+          "facturen en de bijbehorende administratie: zeven jaar, zoals de Nederlandse belastingwet voorschrijft."
+        ]
+      },
+      {
+        "title": "Wie je gegevens ontvangt",
+        "paragraphs": [
+          "Wij verkopen je persoonsgegevens niet en delen ze niet voor marketing.",
+          "Wij delen je gegevens alleen als dat nodig is: met WhatsApp als het kanaal waarlangs je contact met ons opneemt, met onze hostingprovider voor de technische gegevens die hieronder staan, met betrokkenen op het ophaal- of afleveradres als dat nodig is om je transport uit te voeren, met dienstverleners die ons eventueel helpen met onze administratie, en met overheidsinstanties als de wet dat voorschrijft."
         ]
       },
       {
@@ -337,19 +393,148 @@
         ]
       },
       {
-        "title": "Delen van gegevens",
+        "title": "Beveiliging",
         "paragraphs": [
-          "Wij verkopen je persoonsgegevens niet. Wij delen ze alleen als dat nodig is om je opdracht uit te voeren of als wij daartoe wettelijk verplicht zijn."
+          "Wij nemen passende maatregelen om je gegevens te beschermen tegen verlies en onbevoegde toegang. Deze website gebruikt een beveiligde verbinding (HTTPS)."
         ]
       },
       {
         "title": "Jouw rechten",
         "paragraphs": [
-          "Je hebt het recht om je persoonsgegevens in te zien, te laten corrigeren of verwijderen, de verwerking te laten beperken of er bezwaar tegen te maken, en het recht op gegevensoverdraagbaarheid. Neem contact met ons op om deze rechten uit te oefenen.",
-          "Ben je niet tevreden over hoe wij met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens."
+          "Je hebt het recht om je persoonsgegevens in te zien, te laten corrigeren of verwijderen, de verwerking te laten beperken of er bezwaar tegen te maken, en het recht op gegevensoverdraagbaarheid.",
+          "Neem contact met ons op om deze rechten uit te oefenen. Wij reageren binnen een maand en kunnen je vragen te bevestigen dat het verzoek van jou komt.",
+          "Ben je niet tevreden over hoe wij met je gegevens omgaan, dan kun je een klacht indienen bij de Autoriteit Persoonsgegevens (autoriteitpersoonsgegevens.nl)."
+        ]
+      },
+      {
+        "title": "Wijzigingen",
+        "paragraphs": [
+          "Wij kunnen deze privacyverklaring aanpassen, bijvoorbeeld als onze diensten of de wet veranderen. De actuele versie staat altijd op deze pagina."
         ]
       }
-    ],
-    "back": "Terug naar de homepage"
+    ]
+  },
+  "terms": {
+    "metaTitle": "Algemene voorwaarden",
+    "metaDescription": "De voorwaarden voor offertes en transport door Ribal Transport: offertes, boeking, betaling, annuleren, aansprakelijkheid en klachten.",
+    "eyebrow": "Voorwaarden",
+    "title": "Algemene voorwaarden",
+    "updated": "Laatst bijgewerkt: 22 december 2026",
+    "intro": "Deze voorwaarden gelden voor elke offerte en elke transportopdracht van Ribal Transport. We hebben ze kort en duidelijk gehouden. Is iets onduidelijk? Vraag het ons voordat je je boeking bevestigt.",
+    "sections": [
+      {
+        "title": "Wie wij zijn",
+        "paragraphs": [
+          "Ribal Transport is ingeschreven bij de Kamer van Koophandel (KvK) onder nummer {kvk}. Je bereikt ons telefonisch of via WhatsApp op {phone}.",
+          "In deze voorwaarden bedoelen we met „wij” Ribal Transport en met „je” de klant: een particulier (consument) of een bedrijf."
+        ]
+      },
+      {
+        "title": "Wanneer deze voorwaarden gelden",
+        "paragraphs": [
+          "Deze voorwaarden gelden voor al onze offertes en voor alle overeenkomsten voor transport, verhuizingen, ophalen en bezorgen, binnen Nederland en internationaal.",
+          "Afspraken die van deze voorwaarden afwijken, gelden alleen als wij ze schriftelijk aan je hebben bevestigd, bijvoorbeeld via WhatsApp.",
+          "Ben je consument? Dan doet niets in deze voorwaarden af aan de rechten die de wet je geeft en die niet kunnen worden uitgesloten."
+        ]
+      },
+      {
+        "title": "Offertes",
+        "paragraphs": [
+          "Een offerte aanvragen verplicht je tot niets.",
+          "Elke offerte is gebaseerd op de informatie die je ons geeft: de adressen, het soort goederen, de afmetingen en het gewicht, en bijzonderheden van het ophaal- of afleveradres, zoals trappen, een lift of een lange loopafstand.",
+          "Wijkt de werkelijke situatie af van die informatie, dan kan de prijs veranderen. Waar mogelijk bespreken we dat met je voordat we beginnen.",
+          "Een offerte geldt voor de datum en de gegevens die erin staan, tenzij wij een andere termijn noemen."
+        ]
+      },
+      {
+        "title": "Boeking",
+        "paragraphs": [
+          "De overeenkomst komt tot stand wanneer je onze offerte accepteert en wij de datum en het tijdstip aan je hebben bevestigd, bijvoorbeeld via WhatsApp.",
+          "Omdat transport voor een bepaalde datum of periode wordt afgesproken, geldt de wettelijke bedenktijd van 14 dagen voor overeenkomsten op afstand niet (artikel 6:230p van het Burgerlijk Wetboek). In artikel 8 lees je hoe je kunt annuleren of verzetten."
+        ]
+      },
+      {
+        "title": "Wat wij van je vragen",
+        "paragraphs": [
+          "Om het transport goed uit te voeren, vragen wij je om:",
+          "Blijkt informatie onjuist of onvolledig en leidt dat tot extra kosten of schade, dan kunnen die voor jouw rekening komen."
+        ],
+        "items": [
+          "ons volledige en juiste informatie te geven en vooraf te melden als er breekbare, waardevolle of ongewoon zware spullen bij zijn;",
+          "de goederen op het afgesproken tijdstip klaar te hebben staan, verpakt op een manier die geschikt is voor transport, tenzij we hebben afgesproken dat wij inpakken;",
+          "ervoor te zorgen dat het ophaal- en afleveradres bereikbaar zijn en dat jij, of iemand namens jou, op beide adressen aanwezig is;",
+          "ons te laten weten wat de toegang beïnvloedt, zoals trappen, een lift, een smalle straat of weinig parkeerruimte;",
+          "geen illegale of gevaarlijke goederen mee te geven, zoals explosieve, brandbare of giftige stoffen;",
+          "contant geld, sieraden, belangrijke documenten en andere kleine waardevolle spullen bij je te houden."
+        ]
+      },
+      {
+        "title": "Extra diensten",
+        "paragraphs": [
+          "Hulp bij het tillen, het uit elkaar halen of in elkaar zetten van meubels, inpakken en andere extra diensten zijn in overleg mogelijk. Geef bij je offerteaanvraag aan wat je nodig hebt.",
+          "Wij voeren alleen extra diensten uit die we vooraf met je hebben afgesproken. De prijs daarvan staat in je offerte, of we spreken die met je af voordat we beginnen."
+        ]
+      },
+      {
+        "title": "Prijs en betaling",
+        "paragraphs": [
+          "De prijs is het bedrag uit de offerte die je hebt geaccepteerd.",
+          "De manier en het moment van betalen spreken we met je af bij de boeking.",
+          "Extra werk waar je tijdens het transport om vraagt, berekenen we apart, tegen een prijs die we eerst met je afspreken.",
+          "Bij te late betaling mogen wij de wettelijke rente en de wettelijk toegestane incassokosten in rekening brengen."
+        ]
+      },
+      {
+        "title": "Annuleren of verzetten",
+        "paragraphs": [
+          "Je kunt een geboekt transport annuleren of verzetten. Laat het ons zo vroeg mogelijk weten, telefonisch of via WhatsApp.",
+          "Eventuele kosten voor annuleren of verzetten spreken we met je af bij de boeking. Is er niets afgesproken, dan berekenen we alleen de kosten die we in redelijkheid al voor je boeking hebben gemaakt.",
+          "Wij mogen een transport uitstellen of annuleren als omstandigheden buiten onze macht het onmogelijk of onveilig maken, zoals extreem weer, een wegafsluiting, pech met het voertuig of ziekte. We nemen dan zo snel mogelijk contact met je op om een nieuw moment af te spreken. Past dat niet, dan kun je kosteloos annuleren en betalen wij terug wat je voor dat transport al hebt betaald."
+        ]
+      },
+      {
+        "title": "Uitvoering van het transport",
+        "paragraphs": [
+          "We plannen het ophalen en afleveren op het tijdstip dat we met je hebben afgesproken. Verkeer en andere omstandigheden onderweg kunnen voor vertraging zorgen; verwachten we later te zijn, dan laten we je dat weten.",
+          "Is er op het afgesproken adres en tijdstip niemand aanwezig en kunnen we je niet bereiken, dan mogen we de redelijke kosten van de vergeefse rit en van een nieuwe aflevering in rekening brengen."
+        ]
+      },
+      {
+        "title": "Aansprakelijkheid en verzekering",
+        "paragraphs": [
+          "We gaan zorgvuldig met je spullen om. Raken goederen verloren of beschadigd terwijl ze onder onze hoede zijn, dan wordt onze aansprakelijkheid bepaald door de wet die op het transport van toepassing is: Boek 8 van het Burgerlijk Wetboek voor transport en verhuizingen binnen Nederland, en het CMR-verdrag voor internationaal wegvervoer. Die regels bepalen ook de maximale bedragen voor schadevergoeding.",
+          "Wij zijn niet aansprakelijk voor schade die de wet niet aan de vervoerder toerekent, bijvoorbeeld schade door ongeschikte verpakking die je zelf hebt verzorgd, door onjuiste informatie of door de aard van de goederen zelf.",
+          "Er is een verzekering mogelijk. Vraag ons vóór je boeking welke dekking voor jouw transport geldt, zeker als je waardevolle spullen laat vervoeren.",
+          "Controleer je spullen bij aflevering. Meld zichtbare schade direct bij aflevering en andere schade zodra je die ontdekt, via WhatsApp en met foto's. Voor schadeclaims gelden wettelijke termijnen, dus wacht niet.",
+          "Deze beperkingen gelden niet voor schade die is veroorzaakt door onze opzet of bewuste roekeloosheid."
+        ]
+      },
+      {
+        "title": "Klachten",
+        "paragraphs": [
+          "Niet tevreden? Laat het ons zo snel mogelijk weten, telefonisch of via WhatsApp op {phone}. We zoeken samen met je naar een oplossing."
+        ]
+      },
+      {
+        "title": "Je persoonsgegevens",
+        "paragraphs": [
+          "Wij gaan met je persoonsgegevens om zoals beschreven in onze privacyverklaring op deze website."
+        ]
+      },
+      {
+        "title": "Toepasselijk recht en geschillen",
+        "paragraphs": [
+          "Op onze offertes en overeenkomsten is Nederlands recht van toepassing. Voor internationaal wegvervoer geldt daarnaast het CMR-verdrag.",
+          "Geschillen worden voorgelegd aan de bevoegde rechter in Nederland. Ben je consument, dan kun je altijd kiezen voor de rechter die volgens de wet bevoegd is, en behoud je de bescherming van de dwingende wet van het land waar je woont."
+        ]
+      },
+      {
+        "title": "Wijzigingen en taal",
+        "paragraphs": [
+          "Wij kunnen deze voorwaarden wijzigen. Voor jouw transport geldt de versie die van toepassing was toen je onze offerte accepteerde.",
+          "Deze voorwaarden zijn beschikbaar in het Nederlands en het Engels. Bij verschillen tussen beide versies is de Nederlandse versie leidend."
+        ]
+      }
+    ]
   }
 }

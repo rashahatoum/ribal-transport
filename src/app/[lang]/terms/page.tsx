@@ -1,0 +1,30 @@
+import type { Metadata } from "next";
+import { LegalDocument } from "@/components/ui/legal-document";
+import { businessPhone, company } from "@/config/contact";
+import { getDictionary, getLocale } from "@/i18n/dictionaries";
+import { subpageMetadata } from "@/lib/metadata";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
+  const { metaTitle, metaDescription } = dict.terms;
+  return subpageMetadata({ locale, dict, path: "/terms", metaTitle, description: metaDescription });
+}
+
+/** Terms and conditions for quotes and transport; see decision log D-069. */
+export default async function TermsPage() {
+  const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
+  const t = dict.terms;
+
+  return (
+    <LegalDocument
+      eyebrow={t.eyebrow}
+      title={t.title}
+      updated={t.updated}
+      intro={t.intro}
+      sections={t.sections}
+      numbered
+      values={{ kvk: company.kvk, phone: businessPhone.display }}
+      back={{ href: `/${locale}`, label: dict.legal.back }}
+    />
+  );
+}

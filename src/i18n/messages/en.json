@@ -95,7 +95,7 @@
     "handoff": {
       "send": "Send via WhatsApp",
       "openedTitle": "WhatsApp should now be open",
-      "openedBody": "Send the prepared message there to complete your request. We will reply on WhatsApp with a personal quote.",
+      "openedBody": "Send the prepared message there to complete your request. We will reply on WhatsApp within 24 hours with a personal quote.",
       "reopen": "Open WhatsApp again"
     },
     "errors": {
@@ -167,7 +167,7 @@
       },
       "quote": {
         "title": "Receive your quote",
-        "text": "We reply on WhatsApp with a personal quote based on your route and load, and ask about anything that is unclear."
+        "text": "We reply on WhatsApp within 24 hours with a personal quote based on your route and load, and ask about anything that is unclear."
       },
       "confirm": {
         "title": "You confirm, we drive",
@@ -233,6 +233,10 @@
         "a": "Fill in the form on this page: your details, the route and what needs moving. WhatsApp then opens with your request ready to send."
       },
       {
+        "q": "How quickly will I get a reply?",
+        "a": "We reply on WhatsApp within 24 hours."
+      },
+      {
         "q": "What does transport cost?",
         "a": "That depends on the route, the type of load, its dimensions and weight. That is why you always receive a personal quote via WhatsApp."
       },
@@ -253,6 +257,10 @@
         "a": "Yes. From one sofa or cabinet to a complete move."
       },
       {
+        "q": "Can you help with carrying or assembling furniture?",
+        "a": "Yes, by agreement. Tell us in your request what you need, such as help with carrying or furniture assembly, and we include it in your quote."
+      },
+      {
         "q": "Do you work for businesses?",
         "a": "Yes. We drive for private and business customers, for one-off deliveries or regular transport."
       },
@@ -261,8 +269,20 @@
         "a": "Yes. We work within the Netherlands and internationally. Enter both addresses in your request and you will receive a personal quote."
       },
       {
+        "q": "Are my goods insured?",
+        "a": "Insurance is available. Ask us on WhatsApp which cover applies to your transport."
+      },
+      {
         "q": "When is my transport confirmed?",
         "a": "Only once you accept the quote and we have agreed on a date and time together."
+      },
+      {
+        "q": "How do I pay?",
+        "a": "We agree on the payment with you when you accept the quote."
+      },
+      {
+        "q": "Can I cancel or reschedule?",
+        "a": "Yes, that is possible. Let us know on WhatsApp as early as you can."
       }
     ]
   },
@@ -291,42 +311,78 @@
     "contactTitle": "Contact",
     "whatsappLabel": "WhatsApp",
     "phoneLabel": "Phone",
-    "privacy": "Privacy"
+    "privacy": "Privacy",
+    "terms": "Terms"
+  },
+  "legal": {
+    "back": "Back to home"
   },
   "privacy": {
-    "metaTitle": "Privacy statement",
-    "metaDescription": "How Ribal Transport handles personal data when you request a quote via this website and WhatsApp.",
+    "metaTitle": "Privacy Policy",
+    "metaDescription": "How Ribal Transport handles your personal data when you use this website or request a quote via WhatsApp, and what your rights are.",
     "eyebrow": "Privacy",
-    "title": "Privacy statement",
-    "updated": "Last updated: 9 December 2026",
-    "intro": "Ribal Transport respects your privacy. This statement explains which personal data we process when you use this website or contact us, why we do so and what your rights are.",
+    "title": "Privacy Policy",
+    "updated": "Last updated: 22 December 2026",
+    "intro": "Ribal Transport respects your privacy. This policy explains which personal data we process when you use this website or contact us, why we do so, how long we keep it and what your rights are. We follow the EU General Data Protection Regulation (GDPR).",
     "sections": [
       {
-        "title": "Who we are",
+        "title": "Who is responsible",
         "paragraphs": [
-          "Ribal Transport, registered with the Netherlands Chamber of Commerce (KvK) under number {kvk}, is responsible for the processing of personal data described in this statement.",
-          "For questions about privacy you can contact us by phone or WhatsApp on {phone}."
+          "Ribal Transport, registered with the Netherlands Chamber of Commerce (KvK) under number {kvk}, is the controller for the processing described in this policy.",
+          "For questions about privacy, or to exercise your rights, contact us by phone or WhatsApp on {phone}."
         ]
       },
       {
-        "title": "Requesting a quote",
+        "title": "Which data we process",
+        "paragraphs": [
+          "We only process data that you give us yourself:",
+          "We do not ask for special categories of personal data, and you do not need to share them with us."
+        ],
+        "items": [
+          "contact details: your name and phone number;",
+          "transport details: the pickup and delivery addresses, the type, dimensions and weight of the goods and your description of them;",
+          "photos and messages you send us on WhatsApp;",
+          "details needed for an invoice or payment, if you give us an assignment."
+        ]
+      },
+      {
+        "title": "The quote form and WhatsApp",
         "paragraphs": [
           "The quote form on this website runs entirely in your browser. The details you enter are not sent to us or stored by us; they are only used to prepare a WhatsApp message for you.",
-          "We only receive your details when you send that message yourself via WhatsApp. These are the details you choose to share, such as your name, phone number, pickup and delivery addresses and a description of what needs moving.",
-          "WhatsApp is a service of WhatsApp Ireland Ltd. (Meta). Its own privacy policy applies to the use of WhatsApp."
+          "We only receive your details when you send that message yourself via WhatsApp. These are the details you choose to share.",
+          "WhatsApp is a service of WhatsApp Ireland Ltd. (Meta). When you message us, WhatsApp processes your data under its own privacy policy. It may transfer data to countries outside the European Economic Area, with the safeguards described in that policy."
         ]
       },
       {
-        "title": "Why we use your data",
+        "title": "Why we use your data, and on what basis",
         "paragraphs": [
-          "We use your details to answer your request, prepare a quote and, if you give us the assignment, to carry out the transport. The legal basis is taking steps at your request before entering into a contract and performing that contract (Article 6(1)(b) GDPR).",
-          "If an assignment leads to an invoice, we keep the related records for seven years, as required by Dutch tax law (Article 6(1)(c) GDPR)."
+          "We use your data for the following purposes:",
+          "You are not obliged to give us your details, but without them we cannot prepare a quote or carry out a transport.",
+          "We do not use your data for advertising, profiling or automated decision-making."
+        ],
+        "items": [
+          "answering your request and preparing a quote: steps taken at your request before entering into a contract (Article 6(1)(b) GDPR);",
+          "planning and carrying out the transport and handling payment: performance of the contract (Article 6(1)(b) GDPR);",
+          "keeping the records that the tax authorities require: a legal obligation (Article 6(1)(c) GDPR);",
+          "handling complaints or claims and keeping this website secure: our legitimate interest in running our business carefully and safely (Article 6(1)(f) GDPR)."
         ]
       },
       {
         "title": "How long we keep your data",
         "paragraphs": [
-          "We do not keep your details longer than necessary for the purposes above. Records we must keep for tax purposes are kept for seven years."
+          "We do not keep your data longer than necessary:"
+        ],
+        "items": [
+          "requests that do not lead to an assignment: no longer than needed to handle your request and any follow-up questions. You can ask us to delete them sooner;",
+          "assignments: for as long as needed to carry out the transport and to handle questions, complaints or claims afterwards;",
+          "invoices and related records: seven years, as required by Dutch tax law."
+        ]
+      },
+      {
+        "title": "Who receives your data",
+        "paragraphs": [
+          "We do not sell your personal data and do not share it for marketing.",
+          "We only share your data when this is necessary: with WhatsApp as the channel you use to contact us, with our hosting provider for the technical data described below, with people involved at the pickup or delivery address when this is needed to carry out your transport, with service providers who may help us with our administration, and with authorities when the law requires it."
         ]
       },
       {
@@ -337,19 +393,148 @@
         ]
       },
       {
-        "title": "Sharing your data",
+        "title": "Security",
         "paragraphs": [
-          "We do not sell your personal data. We only share it when this is necessary to carry out your assignment or when we are legally required to do so."
+          "We take appropriate measures to protect your data against loss and unauthorised access. This website uses a secure (HTTPS) connection."
         ]
       },
       {
         "title": "Your rights",
         "paragraphs": [
-          "You have the right to access, correct or delete your personal data, to restrict or object to its processing and to data portability. Contact us to exercise these rights.",
-          "If you are not satisfied with how we handle your data, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens)."
+          "You have the right to access, correct or delete your personal data, to restrict or object to its processing and to data portability.",
+          "Contact us to exercise these rights. We respond within one month and may ask you to confirm that the request comes from you.",
+          "If you are not satisfied with how we handle your data, you can file a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens, autoriteitpersoonsgegevens.nl)."
+        ]
+      },
+      {
+        "title": "Changes to this policy",
+        "paragraphs": [
+          "We may update this policy, for example when our services or the law change. The current version is always on this page."
         ]
       }
-    ],
-    "back": "Back to home"
+    ]
+  },
+  "terms": {
+    "metaTitle": "Terms & Conditions",
+    "metaDescription": "The terms that apply to quotes and transport by Ribal Transport: quotes, booking, payment, cancellation, liability and complaints.",
+    "eyebrow": "Terms",
+    "title": "Terms & Conditions",
+    "updated": "Last updated: 22 December 2026",
+    "intro": "These terms apply to every quote and every transport assignment of Ribal Transport. We have kept them short and clear. If something is unclear, ask us before you confirm your booking.",
+    "sections": [
+      {
+        "title": "Who we are",
+        "paragraphs": [
+          "Ribal Transport is registered with the Netherlands Chamber of Commerce (KvK) under number {kvk}. You can reach us by phone or WhatsApp on {phone}.",
+          "In these terms, “we” means Ribal Transport and “you” means the customer: a private individual (consumer) or a business."
+        ]
+      },
+      {
+        "title": "When these terms apply",
+        "paragraphs": [
+          "These terms apply to all our quotes and to all agreements for transport, removals, pickup and delivery, within the Netherlands and internationally.",
+          "Arrangements that differ from these terms only apply if we have confirmed them to you in writing, for example via WhatsApp.",
+          "If you are a consumer, nothing in these terms takes away rights that the law gives you and that cannot be excluded."
+        ]
+      },
+      {
+        "title": "Quotes",
+        "paragraphs": [
+          "Requesting a quote does not commit you to anything.",
+          "We base every quote on the information you give us: the addresses, the type of goods, the dimensions and weight, and anything special about the pickup or delivery address, such as stairs, a lift or a long walking distance.",
+          "If the actual situation differs from that information, the price may change. Where possible, we discuss this with you before we start.",
+          "A quote is valid for the date and the details it mentions, unless we state a different period."
+        ]
+      },
+      {
+        "title": "Booking",
+        "paragraphs": [
+          "The agreement is made when you accept our quote and we have confirmed the date and time to you, for example via WhatsApp.",
+          "Because transport is agreed for a specific date or period, the statutory 14-day cooling-off period for distance contracts does not apply (Article 6:230p of the Dutch Civil Code). Section 8 explains how you can cancel or reschedule."
+        ]
+      },
+      {
+        "title": "What we ask from you",
+        "paragraphs": [
+          "To carry out the transport properly, we ask you to:",
+          "If information turns out to be incorrect or incomplete and this leads to extra costs or damage, these may be for your account."
+        ],
+        "items": [
+          "give us complete and correct information, and tell us in advance about fragile, valuable or unusually heavy items;",
+          "have the goods ready at the agreed time, packed in a way that suits transport, unless we agreed that we do the packing;",
+          "make sure the pickup and delivery addresses can be reached and that you, or someone on your behalf, is present at both;",
+          "tell us about anything that affects access, such as stairs, a lift, a narrow street or limited parking;",
+          "not hand over illegal or dangerous goods, such as explosive, flammable or toxic substances;",
+          "keep cash, jewellery, important documents and other small valuables with you."
+        ]
+      },
+      {
+        "title": "Extra services",
+        "paragraphs": [
+          "Help with carrying, taking furniture apart or putting it together, packing and other extra services are possible by agreement. Tell us what you need when you request your quote.",
+          "We only carry out extra services that we agreed with you in advance. Their price is in your quote, or we agree it with you before we start."
+        ]
+      },
+      {
+        "title": "Price and payment",
+        "paragraphs": [
+          "The price is the amount in the quote you accepted.",
+          "We agree the method and the moment of payment with you when you book.",
+          "Extra work that you ask for during the transport is charged separately, at a price we agree with you first.",
+          "If payment is late, we may charge statutory interest and the collection costs that the law allows."
+        ]
+      },
+      {
+        "title": "Cancelling or rescheduling",
+        "paragraphs": [
+          "You can cancel or reschedule a booked transport. Let us know as early as possible, by phone or WhatsApp.",
+          "Any costs for cancelling or rescheduling are agreed with you when you book. If nothing was agreed, we only charge the costs we have reasonably already made for your booking.",
+          "We may postpone or cancel a transport if circumstances beyond our control make it impossible or unsafe, such as extreme weather, a road closure, a vehicle breakdown or illness. We then contact you as soon as possible to agree on a new time. If that does not suit you, you can cancel free of charge and we refund anything you have already paid for that transport."
+        ]
+      },
+      {
+        "title": "Carrying out the transport",
+        "paragraphs": [
+          "We plan the pickup and delivery at the time we agreed with you. Traffic and other circumstances on the road can cause delays; if we expect to be late, we let you know.",
+          "If nobody is present at the agreed address and time and we cannot reach you, we may charge the reasonable costs of the wasted journey and of a new delivery."
+        ]
+      },
+      {
+        "title": "Liability and insurance",
+        "paragraphs": [
+          "We handle your goods with care. If goods are lost or damaged while they are in our care, our liability is determined by the law that applies to the transport: Book 8 of the Dutch Civil Code for transport and removals within the Netherlands, and the CMR Convention for international road transport. These rules also set the maximum amounts for compensation.",
+          "We are not liable for damage that the law does not attribute to the carrier, for example damage caused by unsuitable packaging that you provided yourself, by incorrect information or by the nature of the goods themselves.",
+          "Insurance is available. Ask us before you book which cover applies to your transport, especially if you are having valuable goods transported.",
+          "Check your goods at delivery. Report visible damage immediately at delivery and other damage as soon as you discover it, via WhatsApp and with photos. Statutory time limits apply to claims, so do not wait.",
+          "These limitations do not apply to damage caused by our intent or deliberate recklessness."
+        ]
+      },
+      {
+        "title": "Complaints",
+        "paragraphs": [
+          "Not satisfied? Let us know as soon as possible, by phone or WhatsApp on {phone}. We look for a solution together with you."
+        ]
+      },
+      {
+        "title": "Your personal data",
+        "paragraphs": [
+          "We handle your personal data as described in our privacy policy on this website."
+        ]
+      },
+      {
+        "title": "Applicable law and disputes",
+        "paragraphs": [
+          "Dutch law applies to our quotes and agreements. For international road transport the CMR Convention applies as well.",
+          "Disputes are submitted to the competent court in the Netherlands. If you are a consumer, you can always choose the court that is competent by law, and you keep the protection of the mandatory law of the country where you live."
+        ]
+      },
+      {
+        "title": "Changes and language",
+        "paragraphs": [
+          "We may change these terms. The version that applied when you accepted our quote applies to your transport.",
+          "These terms are available in Dutch and English. If the two versions differ, the Dutch version prevails."
+        ]
+      }
+    ]
   }
 }

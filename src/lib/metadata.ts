@@ -15,6 +15,15 @@ type PageMetadataOptions = {
   description: string;
 };
 
+/**
+ * Metadata of a page below the home page (privacy, terms): its own short title
+ * (the layout's template adds the brand) plus the shared fields below.
+ */
+export function subpageMetadata(options: Omit<PageMetadataOptions, "title"> & { metaTitle: string }): Metadata {
+  const { metaTitle, ...page } = options;
+  return { title: metaTitle, ...pageMetadata({ ...page, title: `${metaTitle} | ${page.dict.metadata.title}` }) };
+}
+
 /** Canonical URL, language alternates, Open Graph and Twitter fields for one localized page. */
 export function pageMetadata({ locale, dict, path, title, description }: PageMetadataOptions): Metadata {
   const languages = Object.fromEntries(locales.map((code) => [code, `/${code}${path}`]));

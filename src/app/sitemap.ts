@@ -3,7 +3,7 @@ import { siteUrl } from "@/config/site";
 import { locales } from "@/i18n/config";
 
 /** Localized pages; each entry lists its language alternates. */
-const paths = ["", "/privacy"] as const;
+const paths = ["", "/privacy", "/terms"] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap((path) =>

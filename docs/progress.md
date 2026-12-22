@@ -7,9 +7,9 @@ Latest checkpoint first. Each entry: what was done, files, validation, open item
 
 Work of 2026-12-22, on two stacked local branches until the owner approves the push and merge (check `git log main` to see whether it has landed): `fix/business-whatsapp-number` (form → business number, D-038 closed) and `feat/legal-pages-and-faq` (terms and conditions D-069, privacy policy D-068, five new FAQ answers D-070, delegated approvals D-067) and `feat/contact-email` (D-071). The owner approved pushing everything on 2026-12-22.
 
-Address suggestions and "Use my location" (D-072) are built on branch `feat/address-lookup` (check `git log main` to see whether it has landed). They stay switched off on the live site until the owner adds `GOOGLE_MAPS_API_KEY` in Hostinger and redeploys.
+Address suggestions and "Use my location" (D-072) are live since 2026-12-22 (`main` `c5c839e`): the owner added `GOOGLE_MAPS_API_KEY` in Hostinger, enabled billing and a budget alert in Google Cloud, and both lookups were confirmed against the real Google APIs on the live site.
 
-Open: Google Maps key and a first real test of the address lookup (D-072); business address and VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file. Driving distance not built (D-006, PENDING).
+Open: business address and VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file. Driving distance not built (D-006, PENDING).
 
 ---
 
@@ -22,9 +22,11 @@ Branch `fix/location-skip-po-box`, from `main` `2256e4b`.
 
 **Done:** `pickAddress()` skips results typed `post_box` or whose address starts with "Postbus", "PO Box" / "P.O. Box" or "Postfach", and takes the next real address.
 
-**Validation (executed):** nine hand-written result lists pass, including the Groningen text filed as a street address and a street named "Postbuslaan"; typecheck, lint, build passed. Not yet confirmed on the live site: needs a push and a redeploy, then the Groningen point (53.2194, 6.5665) again.
+**Validation (executed):** nine hand-written result lists pass, including the Groningen text filed as a street address and a street named "Postbuslaan"; typecheck, lint, build passed. **Confirmed on the live site after the owner redeployed `c5c839e`:** the Groningen point returns "Oude Ebbingestraat 18b, 9712 HJ Groningen" in both languages; Veluwe, Amsterdam, Rotterdam and open sea unchanged; suggestions and all pages respond.
 
-**Next:** push, redeploy, recheck Groningen; then decide on driving distance (D-006).
+**Still not tested:** the site-wide daily cap; iOS Safari, Firefox and a screen reader; whether quotas (not only a budget alert) are set on the Google key.
+
+**Next:** decide on driving distance (D-006).
 
 ---
 

@@ -12,6 +12,7 @@ src/
   app/
     api/address/suggest/route.ts  POST: address suggestions (Places API (New) Autocomplete), server-side key
     api/address/reverse/route.ts  POST: coordinates → address (Geocoding API), server-side key
+    api/address/distance/route.ts POST: two address texts → driving distance in metres (Routes API), server-side key
     globals.css                 Design tokens (primitives + semantic @theme), base styles, component utilities
     [lang]/
       layout.tsx                Root layout: <html lang>, font, SiteHeader, static params, metadata
@@ -43,7 +44,7 @@ src/
     cx.ts                       Class-name joiner
     audio-cue.ts                Shared Web Audio context: unlock in a gesture, play later, fail silently
     quote-request.ts            Quote model: steps, validation, WhatsApp message and URL (pure functions)
-    address-lookup.ts           Server only: Google calls (suggestAddresses, reverseGeocode), limits, `addressLookupEnabled()`
+    address-lookup.ts           Server only: Google calls (suggestAddresses, reverseGeocode, drivingDistance), limits, `addressLookupEnabled()`
     address-api.ts              Server only: guards shared by the address Route Handlers (key present, same origin, rate limits), JSON helpers
     rate-limit.ts               In-memory fixed-window rate limiter
   i18n/
@@ -84,7 +85,7 @@ Motion APPROVED (D-026); implementation APPROVED by D-067 (D-027, D-028). `Vehic
 - **Used in:** `components/hero/hero.tsx` (the temporary demo route was removed).
 
 ## Quote form and WhatsApp handoff
-Implemented (D-036). The form itself is client-side only: no storage, no analytics, no logging of personal data; the only server calls are the optional address lookups below. `QuoteForm` holds the values in React state; `lib/quote-request.ts` validates each step and builds the message; the last step's submit opens the `wa.me` URL with `window.open` (`noopener`) inside the user gesture. Fallback: a normal "Open WhatsApp again" link in the status panel. A distance line can be added to the message later (D-006).
+Implemented (D-036). The form itself is client-side only: no storage, no analytics, no logging of personal data; the only server calls are the optional address lookups below. `QuoteForm` holds the values in React state; `lib/quote-request.ts` validates each step and builds the message; the last step's submit opens the `wa.me` URL with `window.open` (`noopener`) inside the user gesture. Fallback: a normal "Open WhatsApp again" link in the status panel. When a driving distance is known for the current addresses it is passed to `buildQuoteMessage` as an extra line (D-073).
 
 ## Address lookup (D-072)
 Optional; on only when `GOOGLE_MAPS_API_KEY` is set **at build time** (the quote section is prerendered, so `addressLookupEnabled()` is evaluated during `npm run build`; after adding or removing the key, redeploy). Without it `AddressField` renders the plain input and both endpoints answer 503.
@@ -97,8 +98,10 @@ Optional; on only when `GOOGLE_MAPS_API_KEY` is set **at build time** (the quote
 - **Attribution:** the text "Google Maps" (`translate="no"`, weight 400, token `fg-attribution`) under the suggestion list and under a location-filled address, as Google's policy requires when no map is shown.
 - **Accessibility:** WAI-ARIA combobox with a listbox popup (`aria-expanded`, `aria-controls`, `aria-activedescendant`), arrow keys / Enter / Escape, a polite live region with the number of suggestions, 44 px options.
 
-## Planned integrations
-- **Driving distance (PENDING, D-006):** Routes API through a server Route Handler, reusing the key and the guards of the address lookup (D-072). Never fabricate distance on failure.
+## Driving distance (D-073)
+Same switch, key, guards and logging rules as the address lookup. `QuoteForm.loadDistance()` posts `{ origin, destination, language }` to `/api/address/distance` when the route step is completed, once per pair of cleaned address texts (a failed request may be retried on the next visit to the step; a newer request aborts the older one). The server calls `POST routes.googleapis.com/directions/v2:computeRoutes` (`origin.address` / `destination.address`, `travelMode: DRIVE`, `routingPreference: TRAFFIC_UNAWARE`, `regionCode: nl`, field mask `routes.distanceMeters`, 6 s timeout) and answers `{ meters: number | null }` (`null` = no route). Limits: both texts 5–200 characters; 10 requests per minute per IP; 500 calls to Google per day.
+
+The request is made a step early on purpose: `window.open` for WhatsApp must run inside the final submit click, so the handler cannot wait for a network answer. The state keeps the two address texts with the metres, and the distance is used only while they still match the form, so an edited address can never carry an old distance. `formatKilometers()` in `lib/quote-request.ts` formats the value; without an answer nothing is shown and the message has no distance line. Never fabricate a distance.
 
 ## Assets
 All under `public/images/`. Raster files are lossless WebP masters; `next/image` serves resized, optimized variants. Owner-supplied set from 2026-12-07 (corrected version), updated by the drive-in package (`ribal-assets (2).zip`, 21:14): branded vans with a larger, full-side logo, plus wheel layers. Package notes: [reference/ASSETS.md](../reference/ASSETS.md).

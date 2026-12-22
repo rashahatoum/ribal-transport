@@ -9,7 +9,40 @@ Work of 2026-12-22, on two stacked local branches until the owner approves the p
 
 Address suggestions and "Use my location" (D-072) are live since 2026-12-22 (`main` `c5c839e`): the owner added `GOOGLE_MAPS_API_KEY` in Hostinger, enabled billing and a budget alert in Google Cloud, and both lookups were confirmed against the real Google APIs on the live site.
 
-Open: business address and VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file. Driving distance not built (D-006, PENDING).
+Driving distance (D-073) is built on branch `feat/route-distance` (check `git log main`). It shows nothing until the owner enables Routes API in Google Cloud and adds it to the key's API restrictions; no redeploy is needed for that, only for the code.
+
+Open: Routes API on the Google key and a first real test of the distance (D-073); business address and VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file.
+
+---
+
+## 2026-12-22 — Driving distance; last-step buttons on narrow phones
+Branch `feat/route-distance`, from `main` `30ccf25`.
+
+**Owner:** "add the distance".
+
+**Done (D-073)**
+- `drivingDistance()` in `lib/address-lookup.ts` (Routes API); Route Handler `app/api/address/distance`; `distance` limits in `lib/address-api.ts`.
+- `QuoteForm`: requests the distance when the route step is completed, shows it under the buttons on the last step, passes it to `buildQuoteMessage`; `formatKilometers()` and the optional distance line in `lib/quote-request.ts`. `postJson` and `GoogleMapsAttribution` are now exported from `address-field.tsx` and reused.
+- Messages `quoteForm.distance`, `quoteForm.message.distance` (EN + NL); privacy policy sentence about the distance calculation.
+- **Bug found while testing, already on the live site:** on the last step the row with Back and "Versturen via WhatsApp" was 415 px wide inside a 301 px card at a 390 px viewport, so the page scrolled sideways (confirmed on ribaltransport.nl before the fix). The row now wraps in reverse below `sm` and the primary button may shrink and wrap its text.
+
+**Validation (executed, local production builds)**
+- `npm run typecheck`, `npm run lint`, `npm run build` passed (19 static pages; three dynamic address routes). The placeholder key does not appear in `.next`.
+- Endpoint with a placeholder key: 403 without origin headers or cross-site; 400 for a missing, too short, too long or non-string address; 502 because Google rejects the key; `GET` 405; 10 of 14 burst requests from one IP served, 4 answered 429; the log held only `address distance: Routes failed with status 400`, no address or key. Without a key: 503.
+- Browser (Chrome, device emulation 320 / 360 / 390 / 768 / 1440, endpoints replaced by canned answers): no request before Next; one request with the cleaned addresses; line "Afstand over de weg: ongeveer 57 km" with the attribution in `rgb(94, 94, 94)`, weight 400; no second request for unchanged addresses; after an edit a new request and "7,4 km"; the WhatsApp message carries "Afstand over de weg: ongeveer 7,4 km (Google Maps)" after the "Naar" line and the reopen link carries it too; sending before a slow answer arrives gives a message without a distance and the line appears afterwards; no route and a server failure give no line and no distance in the message; the same addresses are retried after a failure; no exceptions.
+- Layout: no horizontal overflow at any of the five widths on the route and last steps (before the fix 459 px at 390). Below `sm` the send button sits on its own row above Back, 56 px high; from 768 both share one row.
+- `formatKilometers`: 40 m → "0,1", 7,420 m → "7,4" (nl) / "7.4" (en), 57,300 m → "57", 1,234,567 m → "1.235" (nl).
+- Build without a key: no distance request, no line, no distance in the message.
+
+**Not validated**
+- The real Routes API: the request and response shapes follow the official documentation but have not run against Google (Routes API was not enabled on the key). In particular it is not known what Google answers for an address text it cannot place (an empty result or an error); both end as "no distance".
+- How well free-typed, incomplete addresses are placed by Google, and therefore how often the distance is wrong.
+- The price per 1,000 requests beyond the free monthly allowance (10,000 for the Essentials tier per Google's billing page) was not looked up.
+- Real phones, Safari, Firefox, screen reader.
+
+**Owner action needed:** enable Routes API in Google Cloud and add it to the key's API restrictions.
+
+**Next:** after deployment, test real routes on the live site (short, long, unknown address, both languages).
 
 ---
 

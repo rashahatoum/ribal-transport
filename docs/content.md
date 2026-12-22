@@ -10,6 +10,7 @@ From the client's card. **Verify all of it before production.**
 | Company | Ribal Transport | APPROVED |
 | WhatsApp | +31 6 85 00 64 33 (`https://wa.me/31685006433`) | APPROVED (also the quote form's target since 2026-12-22, D-038) |
 | KvK | 42051632 | APPROVED (owner, D-053) |
+| Email | info@ribaltransport.nl | APPROVED (owner, 2026-12-22, D-071) |
 | Coverage | Within the Netherlands and internationally; private and business customers | APPROVED (owner's About text, 2026-12-09); exact countries/regions not specified |
 | Response time | Replies within 24 hours | APPROVED (owner, 2026-12-22, D-070); published in the FAQ, "How it works" and the form status |
 | Values | Reliable, punctual, safe, flexible, tailored, professional | APPROVED (no supporting statistics) |
@@ -18,7 +19,7 @@ From the client's card. **Verify all of it before production.**
 | Payment | Agreed with the customer per job | APPROVED (owner, 2026-12-22, D-070); no methods or terms published |
 | Cancellation | Possible | APPROVED (owner, 2026-12-22, D-070); no fees or deadlines given, so none are published |
 | Insurance | Available | APPROVED (owner, 2026-12-22, D-070); insurer, cover and amounts not given, so none are published |
-| Address, email, VAT number | Not provided | Open: Dutch law expects them on a business website (see D-068) |
+| Address, VAT number | Not provided | Open: Dutch law expects them on a business website (see D-068) |
 
 Do not invent reviews, ratings, certifications, insurance details, statistics or years of experience.
 

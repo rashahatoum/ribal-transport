@@ -1,10 +1,11 @@
+import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
 import { PhoneIcon } from "@phosphor-icons/react/dist/ssr/Phone";
 import { WhatsappLogoIcon } from "@phosphor-icons/react/dist/ssr/WhatsappLogo";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
-import { businessPhone, company } from "@/config/contact";
+import { businessEmail, businessPhone, company } from "@/config/contact";
 import { homeAnchor, primaryNav, quoteHref, sectionIds } from "@/config/navigation";
 import { services } from "@/config/services";
 import { localeCodes, locales } from "@/i18n/config";
@@ -110,6 +111,15 @@ export async function SiteFooter() {
                   <span>
                     <span className="sr-only">{t.phoneLabel}: </span>
                     {businessPhone.display}
+                  </span>
+                </a>
+              </li>
+              <li>
+                <a href={`mailto:${businessEmail}`} className={`group inline-flex items-center gap-2.5 ${linkClass}`}>
+                  <EnvelopeSimpleIcon aria-hidden="true" className="size-5 shrink-0 text-fg-accent-inverse" />
+                  <span>
+                    <span className="sr-only">{t.emailLabel}: </span>
+                    {businessEmail}
                   </span>
                 </a>
               </li>

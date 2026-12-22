@@ -14,3 +14,6 @@ export const businessPhone = {
   number: "31685006433",
   display: "+31 6 85 00 64 33",
 } as const;
+
+/** Business email address (owner, 2026-12-22): footer, legal pages, structured data. */
+export const businessEmail = "info@ribaltransport.nl";

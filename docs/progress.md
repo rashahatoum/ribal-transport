@@ -5,9 +5,20 @@ Latest checkpoint first. Each entry: what was done, files, validation, open item
 ## Current phase
 **The site is live at `https://ribaltransport.nl`**: a Hostinger Node.js app that builds from GitHub `main` (D-061, D-063–D-066), so a push to `main` can redeploy it. All landing sections, the footer, SEO metadata and the quote form with WhatsApp handoff are built; the history is in the entries below.
 
-Work of 2026-12-22, on two stacked local branches until the owner approves the push and merge (check `git log main` to see whether it has landed): `fix/business-whatsapp-number` (form → business number, D-038 closed) and `feat/legal-pages-and-faq` (terms and conditions D-069, privacy policy D-068, five new FAQ answers D-070, delegated approvals D-067).
+Work of 2026-12-22, on two stacked local branches until the owner approves the push and merge (check `git log main` to see whether it has landed): `fix/business-whatsapp-number` (form → business number, D-038 closed) and `feat/legal-pages-and-faq` (terms and conditions D-069, privacy policy D-068, five new FAQ answers D-070, delegated approvals D-067) and `feat/contact-email` (D-071). The owner approved pushing everything on 2026-12-22.
 
-Open: business address, email and VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file. Maps not built (D-006, PENDING).
+Open: business address and VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file. Maps not built (D-006, PENDING).
+
+---
+
+## 2026-12-22 — Business email
+Branch `feat/contact-email`, stacked on `feat/legal-pages-and-faq` (`ac42a2a`).
+
+**Owner:** add the email address info@ribaltransport.nl; push everything.
+
+**Done:** `businessEmail` in `config/contact.ts`; footer contact column (mailto, `footer.emailLabel`); `{email}` in the contact lines of the privacy policy and the terms (section 1 and complaints); JSON-LD `email`; privacy policy mentions email as contact data and the email provider as recipient (D-071).
+
+**Validation (executed, local production build, Chrome with device emulation):** `npm run typecheck`, `npm run lint`, `npm run build` passed; footer at 390 / 768 / 1440 and both legal pages at 390: no horizontal overflow, no exceptions, `{email}` filled. DNS: the domain's MX records point to Hostinger mail. Not tested: sending a real email to the address.
 
 ---
 

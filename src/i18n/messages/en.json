@@ -27,7 +27,11 @@
   "hero": {
     "eyebrow": "Private & business transport",
     "title": "Reliable transport, across the Netherlands and beyond",
-    "lead": "Furniture, goods, moves and business deliveries. Tell us what needs moving and receive a personal quote via WhatsApp."
+    "lead": "Furniture, goods, moves and business deliveries. Tell us what needs moving and receive a personal quote via WhatsApp.",
+    "assurances": [
+      "Reply within 24 hours",
+      "No-obligation quote"
+    ]
   },
   "quoteSection": {
     "eyebrow": "Your quote",

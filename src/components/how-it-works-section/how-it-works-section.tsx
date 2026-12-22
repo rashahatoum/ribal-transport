@@ -24,7 +24,7 @@ export async function HowItWorksSection() {
   return (
     <section id={sectionIds.howItWorks} aria-labelledby="how-title" className="border-t border-line-inverse py-section">
       <Container>
-        <div className="max-w-2xl">
+        <div className="reveal max-w-2xl">
           <p className="text-eyebrow text-fg-accent-inverse">{t.eyebrow}</p>
           <h2 id="how-title" className="mt-4 text-heading-xl">
             {t.title}

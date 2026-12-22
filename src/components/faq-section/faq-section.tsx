@@ -14,7 +14,7 @@ export async function FaqSection() {
   return (
     <section id={sectionIds.faq} aria-labelledby="faq-title" className="border-t border-line-inverse py-section">
       <Container>
-        <div className="max-w-2xl">
+        <div className="reveal max-w-2xl">
           <p className="text-eyebrow text-fg-accent-inverse">{t.eyebrow}</p>
           <h2 id="faq-title" className="mt-4 text-heading-xl">
             {t.title}

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import { Container } from "@/components/ui/container";
 import { sectionIds } from "@/config/navigation";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -16,7 +17,7 @@ export async function AboutSection() {
   return (
     <section id={sectionIds.about} aria-labelledby="about-title" className="border-t border-line-inverse py-section">
       <Container className="grid grid-cols-1 gap-x-16 gap-y-10 lg:grid-cols-2 lg:items-stretch">
-        <div className="relative aspect-video overflow-hidden rounded-panel shadow-lg ring-1 ring-line-inverse lg:aspect-auto lg:min-h-[32rem]">
+        <div className="reveal relative aspect-video overflow-hidden rounded-panel shadow-lg ring-1 ring-line-inverse lg:aspect-auto lg:min-h-[32rem]">
           <Image
             src="/images/about/ribal-delivery-doorstep.webp"
             alt={t.imageAlt}
@@ -26,7 +27,7 @@ export async function AboutSection() {
           />
         </div>
 
-        <div className="lg:py-4">
+        <div className="reveal lg:py-4" style={{ "--reveal-i": 1 } as CSSProperties}>
           <p className="text-eyebrow text-fg-accent-inverse">{t.eyebrow}</p>
           <h2 id="about-title" className="mt-4 text-heading-xl">
             {t.titleLead} <span className="text-fg-accent-inverse">{t.titleAccent}</span>

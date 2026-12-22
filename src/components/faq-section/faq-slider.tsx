@@ -4,6 +4,7 @@ import { ArrowLeftIcon } from "@phosphor-icons/react/dist/csr/ArrowLeft";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/csr/ArrowRight";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { VanCard } from "@/components/brand/van-card";
+import { QuestionPicker } from "./question-picker";
 
 type FaqItem = { q: string; a: string };
 
@@ -34,7 +35,6 @@ export function FaqSlider({ items, labels }: FaqSliderProps) {
   const trackRef = useRef<HTMLUListElement>(null);
   const frameRef = useRef(0);
   const trackId = useId();
-  const jumpId = useId();
   const [index, setIndex] = useState(0);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -89,23 +89,8 @@ export function FaqSlider({ items, labels }: FaqSliderProps) {
 
   return (
     <div>
-      <div className="mb-8 max-w-md lg:mb-10">
-        <label htmlFor={jumpId} className="text-label text-fg-inverse">
-          {labels.jump}
-        </label>
-        {/* Shows the question in view and jumps to the chosen one. Option colours are set for the native list. */}
-        <select
-          id={jumpId}
-          value={index}
-          onChange={(event) => goTo(Number(event.target.value))}
-          className="mt-2 h-12 w-full cursor-pointer truncate rounded-control bg-inverse-raised px-4 text-body text-fg-inverse ring-1 ring-line-inverse transition-shadow duration-(--duration-base) hover:ring-fg-accent-inverse/60 [&>option]:bg-surface [&>option]:text-fg"
-        >
-          {items.map((item, i) => (
-            <option key={item.q} value={i}>
-              {String(i + 1).padStart(2, "0")}. {item.q}
-            </option>
-          ))}
-        </select>
+      <div className="mb-8 lg:mb-10">
+        <QuestionPicker label={labels.jump} questions={items.map((item) => item.q)} current={index} onSelect={goTo} />
       </div>
 
       <ul

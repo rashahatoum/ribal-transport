@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowsClockwiseIcon } from "@phosphor-icons/react/dist/ssr/ArrowsClockwise";
 import { ClockIcon } from "@phosphor-icons/react/dist/ssr/Clock";
 import { HandshakeIcon } from "@phosphor-icons/react/dist/ssr/Handshake";
@@ -30,7 +31,7 @@ export async function WhyUsSection() {
   return (
     <section aria-labelledby="why-title" className="border-t border-line-inverse py-section">
       <Container className="grid grid-cols-1 gap-x-16 gap-y-12 lg:grid-cols-2">
-        <div>
+        <div className="reveal">
           <p className="text-eyebrow text-fg-accent-inverse">{t.eyebrow}</p>
           <h2 id="why-title" className="mt-4 text-heading-xl">
             {t.titleLead} <span className="text-fg-accent-inverse lg:block">{t.titleAccent}</span>
@@ -39,8 +40,8 @@ export async function WhyUsSection() {
         </div>
 
         <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2">
-          {values.map(({ key, Icon }) => (
-            <li key={key}>
+          {values.map(({ key, Icon }, index) => (
+            <li key={key} className="reveal" style={{ "--reveal-i": index % 2 } as CSSProperties}>
               <IconCard variant="plain" icon={<Icon aria-hidden="true" />} title={t.values[key].title} text={t.values[key].text} />
             </li>
           ))}

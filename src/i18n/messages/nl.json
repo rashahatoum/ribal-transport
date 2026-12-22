@@ -27,7 +27,11 @@
   "hero": {
     "eyebrow": "Particulier & zakelijk transport",
     "title": "Betrouwbaar transport, in Nederland en daarbuiten",
-    "lead": "Meubels, goederen, verhuizingen en zakelijke leveringen. Vertel ons wat er vervoerd moet worden en ontvang een persoonlijke offerte via WhatsApp."
+    "lead": "Meubels, goederen, verhuizingen en zakelijke leveringen. Vertel ons wat er vervoerd moet worden en ontvang een persoonlijke offerte via WhatsApp.",
+    "assurances": [
+      "Reactie binnen 24 uur",
+      "Vrijblijvende offerte"
+    ]
   },
   "quoteSection": {
     "eyebrow": "Jouw offerte",

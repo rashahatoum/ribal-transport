@@ -22,6 +22,7 @@ import {
   quoteSteps,
   validateStep,
   whatsappUrl,
+  type GoodsType,
   type QuoteErrors,
   type QuoteRequest,
   type QuoteStep,
@@ -56,6 +57,8 @@ export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: Quo
   const [errors, setErrors] = useState<QuoteErrors>({});
   const [attempt, setAttempt] = useState(0);
   const [opened, setOpened] = useState(false);
+  // Which way the last step change went, for the slide-in of the new step.
+  const [direction, setDirection] = useState<"forward" | "back" | null>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const movedRef = useRef(false);
@@ -91,6 +94,24 @@ export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: Quo
 
   useEffect(() => () => distanceRequest.current?.controller.abort(), []);
 
+  // A link elsewhere on the page (a service card) can name the kind of goods
+  // it stands for; following it to the form preselects that type.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const value = (event.target as Element | null)?.closest?.("[data-quote-goods]")?.getAttribute("data-quote-goods");
+      if (!value || !(goodsTypes as readonly string[]).includes(value)) return;
+      setData((current) => ({ ...current, goodsType: value as GoodsType }));
+      setErrors((current) => {
+        if (!("goodsType" in current)) return current;
+        const next = { ...current };
+        delete next.goodsType;
+        return next;
+      });
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, []);
+
   // After a failed "Next", focus the first invalid field.
   useEffect(() => {
     if (attempt > 0) formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
@@ -118,6 +139,7 @@ export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: Quo
     movedRef.current = true;
     setErrors({});
     setOpened(false);
+    if (index !== stepIndex) setDirection(index > stepIndex ? "forward" : "back");
     setStepIndex(index);
   }
 
@@ -198,6 +220,8 @@ export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: Quo
       </div>
 
       <form ref={formRef} noValidate onSubmit={handleSubmit} aria-describedby={hasErrors ? summaryId : undefined} className="mt-7">
+        {/* Keyed by step: the new step's heading and fields slide in together. */}
+        <div key={step} className={direction === "forward" ? "step-enter-forward" : direction === "back" ? "step-enter-back" : undefined}>
         <h3 ref={headingRef} tabIndex={-1} className="text-heading-sm outline-none">
           {labels.headings[step]}
         </h3>
@@ -335,6 +359,7 @@ export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: Quo
               </MeasureGroup>
             </>,
           )}
+        </div>
         </div>
 
         {/* On a narrow phone the long last-step label does not fit beside Back: it then takes its own row above it, and wraps its text only as a last resort. */}

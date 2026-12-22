@@ -1,3 +1,4 @@
+import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
 import type { CSSProperties } from "react";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
@@ -9,7 +10,8 @@ import { getDictionary } from "@/i18n/dictionaries";
 const heroVehicle = "transit";
 
 /**
- * Hero: value proposition, a CTA to the quote section and the white van.
+ * Hero: value proposition, a CTA to the quote section with two short
+ * assurances under it, and the white van.
  * - Phones: text → van cropped after the logo's R (bleeds off the right edge)
  *   → CTA. Tablets: same order, full van.
  * - Desktop (lg): text + CTA on the left (5 columns), a large van on the right
@@ -48,15 +50,20 @@ export async function Hero() {
           </div>
         </div>
 
-        <ButtonLink
-          href={quoteHref}
-          size="lg"
-          arrow
-          data-quote-bar-hide
-          className="w-full sm:w-auto sm:justify-self-start lg:col-start-1 lg:row-start-2 lg:self-start"
-        >
-          {dict.header.cta}
-        </ButtonLink>
+        <div className="lg:col-start-1 lg:row-start-2 lg:self-start">
+          <ButtonLink href={quoteHref} size="lg" arrow data-quote-bar-hide className="w-full sm:w-auto">
+            {dict.header.cta}
+          </ButtonLink>
+          {/* What the button leads to, in two confirmed facts. */}
+          <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-body-sm text-fg-inverse-muted">
+            {t.assurances.map((item) => (
+              <li key={item} className="flex items-center gap-2">
+                <CheckIcon aria-hidden="true" weight="bold" className="size-4 shrink-0 text-fg-accent-inverse" />
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
       </Container>
     </section>
   );

@@ -16,19 +16,21 @@ type StepProgressProps = {
   selectLabel?: (step: string) => string;
 };
 
-/** Segmented progress indicator: done and current segments in gold. */
+/** Segmented progress indicator: done and current segments fill with gold. */
 export function StepProgress({ steps, current, label, onSelect, selectLabel }: StepProgressProps) {
   return (
     <ol aria-label={label} className="grid gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
       {steps.map((step, index) => {
         const bar = (
-          <span
-            aria-hidden="true"
-            className={cx(
-              "block h-1 rounded-full transition-colors duration-(--duration-slow)",
-              index <= current ? "bg-accent" : "bg-line",
-            )}
-          />
+          // The gold fill grows from the left when a step is reached and shrinks back when it is left.
+          <span aria-hidden="true" className="block h-1 overflow-hidden rounded-full bg-line">
+            <span
+              className={cx(
+                "block h-full origin-left rounded-full bg-accent transition-transform duration-(--duration-slow) ease-out",
+                index <= current ? "scale-x-100" : "scale-x-0",
+              )}
+            />
+          </span>
         );
         const name = "mt-2 block text-body-sm";
         return (

@@ -1,0 +1,110 @@
+/*
+ * StepTimeline "trip": while the timeline scrolls through the screen, the
+ * road between the steps fills with gold, a marker drives along it (a dot on
+ * the vertical road, a van on the horizontal one) and every badge lights up
+ * when the marker arrives. Shapes and motion only; colours come from Tailwind
+ * token classes in step-timeline.tsx. Animates `transform` and `opacity`.
+ *
+ *   --trip      0 → 1, driven by the scroll position (set by the animation)
+ *   --segments  number of road segments (steps - 1), set inline on the list
+ *   --i         index of the step, set inline on each item
+ *
+ * Without scroll-driven animations, or with reduced motion, none of the
+ * extra layers render and the timeline keeps its static look.
+ */
+@property --trip {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.travelled,
+.marker,
+.arrived {
+  display: none;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .trip {
+      animation: trip linear both;
+      animation-timeline: view();
+      /* From "just on screen" until the list has climbed to the upper part of it. */
+      animation-range: cover 22% cover 62%;
+    }
+
+    .step {
+      /* 0 → 1 while the marker crosses the road after this step. */
+      --seg: clamp(0, var(--trip) * var(--segments) - var(--i), 1);
+    }
+
+    /* Vertical road (phones, tablets): the border sits just left of the padding box. */
+    .travelled {
+      display: block;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: -2px;
+      width: 2px;
+      transform: scaleY(var(--seg));
+      transform-origin: top left;
+    }
+
+    .marker {
+      display: block;
+      position: absolute;
+      top: calc(var(--seg) * 100%);
+      left: -1px;
+      transform: translate(-50%, -50%);
+      /* Only on the road: it leaves one badge and disappears into the next. */
+      opacity: min(clamp(0, var(--seg) * 30, 1), clamp(0, (1 - var(--seg)) * 30, 1));
+    }
+
+    .van {
+      display: none;
+    }
+
+    /* The first badge is lit from the start; the others when the marker arrives. */
+    .arrived {
+      display: grid;
+      opacity: clamp(0, (var(--trip) * var(--segments) - var(--i)) * 25 + 1, 1);
+    }
+
+    /* Horizontal road (lg): the border sits just above the padding box. */
+    @media (min-width: 64rem) {
+      .travelled {
+        top: -2px;
+        right: 0;
+        bottom: auto;
+        left: 0;
+        width: auto;
+        height: 2px;
+        transform: scaleX(var(--seg));
+      }
+
+      .marker {
+        top: -1px;
+        left: calc(var(--seg) * 100%);
+      }
+
+      .dot {
+        display: none;
+      }
+
+      /* The van rides on the line instead of being centred on it. */
+      .van {
+        display: block;
+        transform: translate(-50%, -80%);
+      }
+    }
+  }
+}
+
+@keyframes trip {
+  from {
+    --trip: 0;
+  }
+  to {
+    --trip: 1;
+  }
+}

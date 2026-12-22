@@ -13,6 +13,21 @@ Open: Google Maps key and a first real test of the address lookup (D-072); busin
 
 ---
 
+## 2026-12-22 — Address lookup live: suggestions work, location lookup refused by Google
+Branch `fix/address-lookup-diagnostics`, from `main` `0328f83`.
+
+**Live check (ribaltransport.nl, after the owner added the key, redeployed and set the key's application restriction to "None"):** `/api/address/suggest` returns real Google suggestions (200, e.g. "Damrak 1, Amsterdam"), so the Places response parsing is now confirmed against the live API. `/api/address/reverse` returns 502 for valid coordinates: Google refuses the Geocoding request. Earlier, with the "Websites" restriction on the key, both endpoints returned 502.
+
+**Cause:** not confirmed. The reason is only in the Hostinger runtime log. Most likely the Geocoding API is not enabled for the project or not in the key's API restriction list.
+
+**Done:** when Google refuses the key (Geocoding `REQUEST_DENIED` / `OVER_QUERY_LIMIT`, Places 403 / 429) its explanation is now appended to the logged error (`lib/address-lookup.ts`). Those messages describe the key and project; input, coordinates and the key are still never logged.
+
+**Validation (executed, local production build with a placeholder key):** typecheck, lint, build passed; log line `address reverse: Geocoding failed with status REQUEST_DENIED: The provided API key is invalid.`; no address, coordinates or key in the log. Places answers an invalid key with 400, which is deliberately not expanded (a 400 can also be about the request).
+
+**Next:** owner checks the Geocoding API in Google Cloud (enabled + in the key's API list); retest `/api/address/reverse` on the live site and on a phone.
+
+---
+
 ## 2026-12-22 — Address suggestions and "Use my location"
 Branch `feat/address-lookup`, from `main` `3ad0e27`.
 

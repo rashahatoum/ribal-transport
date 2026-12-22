@@ -5,6 +5,10 @@ import type { Locale } from "@/i18n/config";
  * only from our own Route Handlers, so the API key stays on the server and the
  * visitor's browser never contacts Google directly. Nothing is stored or
  * logged here: never log the input, the coordinates or the request URL.
+ *
+ * When Google refuses the key (API not enabled, key restriction, billing,
+ * quota) its explanation is added to the thrown error, so the server log says
+ * what to fix. Those messages describe the key and the project, not the request.
  */
 
 const PLACES_AUTOCOMPLETE_URL = "https://places.googleapis.com/v1/places:autocomplete";
@@ -45,7 +49,10 @@ export async function suggestAddresses(input: string, language: Locale): Promise
     signal: AbortSignal.timeout(TIMEOUT_MS),
     cache: "no-store",
   });
-  if (!response.ok) throw new Error(`Places autocomplete failed with status ${response.status}`);
+  if (!response.ok) {
+    const refusal = response.status === 403 || response.status === 429 ? await placesErrorMessage(response) : "";
+    throw new Error(`Places autocomplete failed with status ${response.status}${refusal}`);
+  }
 
   const data = (await response.json()) as AutocompleteResponse;
   return (data.suggestions ?? [])
@@ -54,8 +61,23 @@ export async function suggestAddresses(input: string, language: Locale): Promise
     .slice(0, addressLimits.maxSuggestions);
 }
 
+/** Google's reason for refusing the key, as ": reason", or "" when it gave none. */
+async function placesErrorMessage(response: Response): Promise<string> {
+  try {
+    const body = (await response.json()) as { error?: { status?: string; message?: string } };
+    const reason = [body.error?.status, body.error?.message].filter(Boolean).join(" ");
+    return reason ? `: ${reason.slice(0, 300)}` : "";
+  } catch {
+    return "";
+  }
+}
+
+/** Statuses that are about the key or the quota, never about the request. */
+const keyProblemStatuses = ["REQUEST_DENIED", "OVER_QUERY_LIMIT", "OVER_DAILY_LIMIT"];
+
 type GeocodeResponse = {
   status?: string;
+  error_message?: string;
   results?: Array<{ formatted_address?: string; types?: string[] }>;
 };
 
@@ -71,7 +93,10 @@ export async function reverseGeocode(latitude: number, longitude: number, langua
 
   const data = (await response.json()) as GeocodeResponse;
   if (data.status === "ZERO_RESULTS") return null;
-  if (data.status !== "OK") throw new Error(`Geocoding failed with status ${data.status ?? "unknown"}`);
+  if (data.status !== "OK") {
+    const refusal = data.status && keyProblemStatuses.includes(data.status) && data.error_message ? `: ${data.error_message.slice(0, 300)}` : "";
+    throw new Error(`Geocoding failed with status ${data.status ?? "unknown"}${refusal}`);
+  }
 
   const match = (data.results ?? []).find((result) => result.types?.some((type) => usefulResultTypes.includes(type)));
   return match?.formatted_address ?? null;

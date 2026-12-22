@@ -4,7 +4,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 
 /**
  * schema.org structured data for search engines. Only confirmed company facts:
- * name, registered name, address, phone, email, KvK, coverage, services. No hours or ratings (not provided).
+ * name, registered name, address, phone, email, KvK, VAT number, coverage, services. No hours or ratings (not provided).
  */
 export async function BusinessJsonLd() {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
@@ -29,6 +29,7 @@ export async function BusinessJsonLd() {
     telephone: `+${businessPhone.number}`,
     email: businessEmail,
     identifier: { "@type": "PropertyValue", propertyID: "KvK", value: company.kvk },
+    vatID: company.vat,
     areaServed: [{ "@type": "Country", name: "Netherlands" }, "International"],
     knowsAbout: Object.values(dict.services.items).map((item) => item.title),
     inLanguage: locale,

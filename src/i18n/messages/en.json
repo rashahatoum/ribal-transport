@@ -327,6 +327,7 @@
     "phoneLabel": "Phone",
     "emailLabel": "Email",
     "addressLabel": "Address",
+    "vatLabel": "VAT",
     "privacy": "Privacy",
     "terms": "Terms"
   },
@@ -344,7 +345,7 @@
       {
         "title": "Who is responsible",
         "paragraphs": [
-          "{legalName} (“Ribal Transport”), {address}, the Netherlands, registered with the Netherlands Chamber of Commerce (KvK) under number {kvk}, is the controller for the processing described in this policy.",
+          "{legalName} (“Ribal Transport”), {address}, the Netherlands, registered with the Netherlands Chamber of Commerce (KvK) under number {kvk} (VAT number {vat}), is the controller for the processing described in this policy.",
           "For questions about privacy, or to exercise your rights, contact us by email at {email} or by phone or WhatsApp on {phone}."
         ]
       },
@@ -442,7 +443,7 @@
       {
         "title": "Who we are",
         "paragraphs": [
-          "Ribal Transport is {legalName}, {address}, the Netherlands, registered with the Netherlands Chamber of Commerce (KvK) under number {kvk}. You can reach us by phone or WhatsApp on {phone} and by email at {email}.",
+          "Ribal Transport is {legalName}, {address}, the Netherlands, registered with the Netherlands Chamber of Commerce (KvK) under number {kvk} (VAT number {vat}). You can reach us by phone or WhatsApp on {phone} and by email at {email}.",
           "In these terms, “we” means Ribal Transport and “you” means the customer: a private individual (consumer) or a business."
         ]
       },

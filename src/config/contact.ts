@@ -5,6 +5,8 @@ export const company = {
   legalName: "Ribal Transport NL V.O.F.",
   /** Chamber of Commerce number, confirmed by the owner (2026-12-09). */
   kvk: "42051632",
+  /** VAT identification number (btw-id), as given by the owner on 2026-12-22. */
+  vat: "NL869484916B0",
   /** Business address (owner, 2026-12-22): footer, legal pages, structured data. */
   address: {
     street: "Hertogshoef 218",

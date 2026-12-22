@@ -18,7 +18,7 @@ const COPYRIGHT_YEAR = 2026;
 /**
  * Site footer on every page: a closing call-to-action band (quote + direct
  * WhatsApp), four columns (brand, site links, services, contact with the
- * business address) and a bottom bar (copyright with the registered name, KvK,
+ * business address) and a bottom bar (copyright with the registered name, KvK, VAT number,
  * privacy, terms, language). Opens with the dashed gold road
  * line that also closes the navbar.
  */
@@ -141,7 +141,7 @@ export async function SiteFooter() {
         {/* Bottom bar */}
         <div className="flex flex-col gap-4 border-t border-line-inverse py-6 text-body-sm text-fg-inverse-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {COPYRIGHT_YEAR} {company.legalName} · KvK {company.kvk}
+            © {COPYRIGHT_YEAR} {company.legalName} · KvK {company.kvk} · {t.vatLabel} {company.vat}
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href={`/${locale}/privacy`} className="transition-colors duration-(--duration-base) hover:text-fg-inverse">

@@ -26,6 +26,7 @@ export default async function PrivacyPage() {
         legalName: company.legalName,
         address: companyAddressLine,
         kvk: company.kvk,
+        vat: company.vat,
         phone: businessPhone.display,
         email: businessEmail,
       }}

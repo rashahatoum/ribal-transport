@@ -27,6 +27,7 @@ export default async function TermsPage() {
         legalName: company.legalName,
         address: companyAddressLine,
         kvk: company.kvk,
+        vat: company.vat,
         phone: businessPhone.display,
         email: businessEmail,
       }}

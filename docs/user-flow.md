@@ -30,7 +30,8 @@ The quote form must not be duplicated unnecessarily. CTAs scroll to `#quote`.
 - Desktop: the navbar marks the section being read (D-078).
 - Phones, home page: a bottom bar with "Request a quote" and WhatsApp appears once the hero button has scrolled away, and hides at the quote section and at the footer (D-079).
 - An unknown address below `/nl` or `/en` shows a not-found page in that language with links to the home page and the quote form (D-083).
-- FAQ: besides the arrows and swiping, a select above the slider jumps straight to any question (D-082).
+- FAQ: besides the arrows and swiping, a question picker above the slider jumps straight to any question (D-082, D-085).
+- A service card leads to the quote form and preselects its goods type; the customer can still change it on the shipment step (D-090).
 
 ## Quote flow
 Implemented (D-033–D-036, D-039) in `components/quote-form/quote-form.tsx`. Three steps; no review step.

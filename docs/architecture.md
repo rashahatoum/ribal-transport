@@ -26,7 +26,7 @@ src/
     how-it-works-section/       HowItWorksSection (#how-it-works): intro, four-step timeline, CTA
     why-us-section/             WhyUsSection: card slogan, six brand values (IconCard plain)
     about-section/              AboutSection (#about): owner photo + owner text
-    faq-section/                FaqSection (#faq, server) + FaqSlider (client: scroll-snap track, buttons, counter, wheel roll)
+    faq-section/                FaqSection (#faq, server) + FaqSlider (client: scroll-snap track, buttons, counter, wheel roll) + QuestionPicker (client: jump list in the site's look, D-085)
     ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress, IconCard, StepTimeline, LegalDocument (long-form legal page: intro, titled sections, optional bullet list, `{placeholder}` values)
     brand/                      Logo (light/dark tone); VanCard (van-shaped card + CSS module: cab, wheels, bob)
     language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer), LocaleLink (client: link to the same page in another locale, D-077)
@@ -41,7 +41,7 @@ src/
   config/
     navigation.ts               Section ids, primary nav items, quote anchor (shared by header, sections, footer)
     vehicles.ts                 Vehicle photos, wheel-layer geometry, drive-in timing, horn (typed)
-    services.ts                 The five services: message key + Phosphor icon name, in card order
+    services.ts                 The five services: message key + Phosphor icon name + the goods type the quote form preselects (D-090), in card order
     contact.ts                  Company name, registered name, address, KvK, VAT number, the business phone/WhatsApp number (wa.me format and display) and the business email
   lib/
     cx.ts                       Class-name joiner
@@ -61,7 +61,7 @@ docs/
 **Shared first** (D-025): anything likely to be reused (buttons, containers, logo, language switching, navigation data) lives in a shared folder, and feature folders (`site-header`, later `hero`, `services` …) only compose it. Shared components stay small and typed, take content as props (no copy inside), and are Server Components unless they need state.
 
 ## Rendering
-- Server Components by default. Client components: `MobileMenu` (open/close; its content is server-rendered and passed as `children`), `LanguageDropdown` (open/close) and `DriveInButton` (drive state + horn; the photo and wheel layers are server-rendered `children`). All are small and hold UI state only. Added by the UX pass (D-077–D-079): `LocaleLink` (reads the pathname), `NavLinks` and `QuoteBarShell` (one IntersectionObserver each; the bar's content is server-rendered `children`). `QuoteBarShell` hides the bar while any element marked `data-quote-bar-hide` (hero CTA, `#quote`, footer) is on screen; a 100px top margin on the observer leaves out the strip under the sticky navbar.
+- Server Components by default. Client components: `MobileMenu` (open/close; its content is server-rendered and passed as `children`), `LanguageDropdown` (open/close) and `DriveInButton` (drive state + horn; the photo and wheel layers are server-rendered `children`). All are small and hold UI state only. Added by the UX pass (D-077–D-079): `LocaleLink` (reads the pathname), `NavLinks` and `QuoteBarShell` (one IntersectionObserver each; the bar's content is server-rendered `children`). `QuoteBarShell` hides the bar while any element marked `data-quote-bar-hide` (hero CTA, `#quote`, footer) is on screen; a 100px top margin on the observer leaves out the strip under the sticky navbar. Second pass (D-085–D-090): `QuestionPicker` is the only new client component. The timeline trip (`components/ui/step-timeline.module.css`) and the `reveal` utility are CSS scroll-driven animations with no script. A service card names its goods type in `data-quote-goods`; `QuoteForm` listens for clicks on such links at document level and preselects the type, so the server-rendered cards and the client form need no shared state.
 - Both locales are prerendered as static HTML (`generateStaticParams` in the root layout). With Cache Components, `generateStaticParams` must return at least one param and `dynamicParams` is not supported. Unknown locale values call `notFound()`. Unknown paths below a valid locale reach `[lang]/[...rest]/page.tsx`, which calls `notFound()` so that `[lang]/not-found.tsx` renders inside the root layout (D-083). The response has status 404 and `noindex`; the HTML sent is the framework's error shell and the page is drawn in the browser, so it needs JavaScript. Paths under `/api` are not affected.
 
 ## Localization

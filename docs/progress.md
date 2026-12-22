@@ -11,9 +11,41 @@ Address suggestions and "Use my location" (D-072) are live since 2026-12-22 (`ma
 
 Driving distance (D-073) is live since 2026-12-22 (`main` `46c0114`) and confirmed against the real Routes API.
 
-UX pass (D-077–D-084, all PROPOSED) is committed on the local branch `feat/ux-improvements`; check `git log main` to see whether it has been merged. `main` `572c61c` (VAT number, D-076) was pushed on 2026-12-22; the owner had not yet confirmed its redeploy.
+UX passes of 2026-12-22 are committed on the local branch `feat/ux-improvements` (check `git log main` to see whether it has been merged): the first (D-077–D-084) was approved by the owner after a local preview; the second (D-085–D-090, UI and animation) is PROPOSED. `main` `572c61c` (VAT number, D-076) was pushed on 2026-12-22; the owner had not yet confirmed its redeploy.
 
 Open: a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file.
+
+---
+
+## 2026-12-22 — Second pass: UI and animation inside the identity
+Branch `feat/ux-improvements` (continues the entry below).
+
+**Owner after the local preview:** "okay good changes now change the UI and the dropdown in the FAQ is not like the webstie desgin it is defualt looking so now improve the UI the animation and everything you can". D-077–D-084 marked APPROVED (the native select of D-082 is replaced by D-085).
+
+**Done (all PROPOSED):**
+- D-085: FAQ question picker in the site's look (`QuestionPicker`) instead of the native select.
+- D-086: "How it works" road fills with gold behind a van (desktop) or dot (phones) while scrolling; badges light up on arrival.
+- D-087: CSS scroll reveal for section intros, service cards, values, About.
+- D-088: form steps slide in, progress fill animates, buttons react to press, gold glow on the primary button.
+- D-089: two assurances under the hero button.
+- D-090: service cards link to the quote form and preselect the goods type.
+
+**Files:** new `components/faq-section/question-picker.tsx`, `components/ui/step-timeline.module.css`; changed `globals.css`, `ui/step-timeline.tsx`, `ui/step-progress.tsx`, `ui/icon-card.tsx`, `quote-form.tsx`, `hero.tsx`, `faq-slider.tsx`, `faq-section.tsx`, `services-section.tsx`, `how-it-works-section.tsx`, `why-us-section.tsx`, `about-section.tsx`, `config/services.ts`, `en.json`, `nl.json`. No new dependency.
+
+**Validation (executed, local production build, headless Chrome at 1440 and 390px):** typecheck, lint and build passed, with and without a Maps key.
+- Picker: no native select left; ArrowDown opens it with focus on the current entry; End, Home and arrows move; Enter on 09 closes it, returns focus to the control and rolls the slider to that question; the control follows the Next arrow; Escape and an outside click close it. First version left focus on the control (the panel was still hidden when focus was moved); fixed by showing the panel at once on opening.
+- Timeline: `--trip` runs 0 → 1 while the list climbs from about 70% to 30% of the screen (desktop) and badges 2–4 light up in order; first badge lit from the start. With reduced motion emulated, none of the extra layers render.
+- Reveal: service cards are at opacity 0 just before entering and 1 once in view; with reduced motion emulated they are at 1 from the start.
+- Form: following the "Verhuizingen" card lands on `#quote` and the shipment step shows "Verhuizing" selected; forward and back apply the matching slide class; progress fill scales are 1 / 1 / 0 on step 2.
+- No horizontal overflow at 320 / 360 / 390 / 768 / 1024 / 1280 / 1440; no script errors.
+- Regression with canned Google answers: suggestions, "Use my location", denied location, distance line, WhatsApp message and retry still pass; the first-pass checks (404, language links, navbar marker, quote bar, step buttons) still pass.
+- Screenshots of the hero, services, timeline (both layouts, plus an enlargement of the van), picker (open, both widths) and a step mid-slide were looked at by eye.
+
+**Not validated:** Safari and Firefox (scroll-driven animations need a recent Safari; Firefox shows the static design unless it supports them), real phones, a screen reader, the feel of the motion on a slow device, the live site (not deployed). On phones the open picker panel can reach under the bottom quote bar.
+
+**Known and left as is:** without JavaScript the quote form submits by GET and puts name and phone in the address bar (found during the local preview; older than these passes; offered to the owner, no answer yet).
+
+**Next:** owner reviews the second pass in the local preview; then push, merge, redeploy and repeat the checks on the live site.
 
 ---
 

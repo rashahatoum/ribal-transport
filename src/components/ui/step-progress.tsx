@@ -7,14 +7,21 @@ type StepProgressProps = {
   current: number;
   /** Accessible name of the list, e.g. "Progress". */
   label: string;
+  /**
+   * Makes the finished steps buttons that go back to that step. Steps ahead
+   * stay plain text: they can only be reached through the form's own checks.
+   */
+  onSelect?: (index: number) => void;
+  /** Accessible name of such a button, e.g. "Back to step: Route". Required with `onSelect`. */
+  selectLabel?: (step: string) => string;
 };
 
 /** Segmented progress indicator: done and current segments in gold. */
-export function StepProgress({ steps, current, label }: StepProgressProps) {
+export function StepProgress({ steps, current, label, onSelect, selectLabel }: StepProgressProps) {
   return (
     <ol aria-label={label} className="grid gap-2" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
-      {steps.map((step, index) => (
-        <li key={step} aria-current={index === current ? "step" : undefined}>
+      {steps.map((step, index) => {
+        const bar = (
           <span
             aria-hidden="true"
             className={cx(
@@ -22,16 +29,31 @@ export function StepProgress({ steps, current, label }: StepProgressProps) {
               index <= current ? "bg-accent" : "bg-line",
             )}
           />
-          <span
-            className={cx(
-              "mt-2 block text-body-sm",
-              index === current ? "font-semibold text-fg" : "text-fg-muted",
+        );
+        const name = "mt-2 block text-body-sm";
+        return (
+          <li key={step} aria-current={index === current ? "step" : undefined}>
+            {onSelect && index < current ? (
+              <button
+                type="button"
+                onClick={() => onSelect(index)}
+                aria-label={selectLabel?.(step)}
+                className="group block w-full pb-1 text-left"
+              >
+                {bar}
+                <span className={cx(name, "text-fg-muted underline-offset-4 transition-colors duration-(--duration-base) group-hover:text-fg group-hover:underline")}>
+                  {step}
+                </span>
+              </button>
+            ) : (
+              <>
+                {bar}
+                <span className={cx(name, index === current ? "font-semibold text-fg" : "text-fg-muted")}>{step}</span>
+              </>
             )}
-          >
-            {step}
-          </span>
-        </li>
-      ))}
+          </li>
+        );
+      })}
     </ol>
   );
 }

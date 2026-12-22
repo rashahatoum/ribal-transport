@@ -4,6 +4,7 @@ import { PhoneIcon } from "@phosphor-icons/react/dist/ssr/Phone";
 import { WhatsappLogoIcon } from "@phosphor-icons/react/dist/ssr/WhatsappLogo";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
+import { LocaleLink } from "@/components/language-switcher/locale-link";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Container } from "@/components/ui/container";
 import { businessEmail, businessPhone, company } from "@/config/contact";
@@ -29,7 +30,7 @@ export async function SiteFooter() {
   const linkClass = "text-body-sm text-fg-inverse-muted transition-colors duration-(--duration-base) hover:text-fg-inverse";
 
   return (
-    <footer className="mt-auto border-t-2 border-dashed border-fg-accent-inverse/60 bg-inverse-raised/40">
+    <footer data-quote-bar-hide className="mt-auto border-t-2 border-dashed border-fg-accent-inverse/60 bg-inverse-raised/40">
       <Container>
         {/* Closing call to action */}
         <div className="flex flex-col gap-8 border-b border-line-inverse py-14 lg:flex-row lg:items-center lg:justify-between lg:py-16">
@@ -153,16 +154,14 @@ export async function SiteFooter() {
             <ul aria-label={dict.header.languageLabel} className="flex items-center gap-3">
               {locales.map((code) => (
                 <li key={code}>
-                  <Link
-                    href={`/${code}`}
-                    hrefLang={code}
-                    lang={code}
+                  <LocaleLink
+                    locale={code}
                     aria-current={code === locale ? "true" : undefined}
                     className={code === locale ? "text-label text-fg-inverse" : "text-label transition-colors hover:text-fg-inverse"}
                   >
                     {localeCodes[code]}
                     <span className="sr-only"> ({dict.header.languages[code]})</span>
-                  </Link>
+                  </LocaleLink>
                 </li>
               ))}
             </ul>

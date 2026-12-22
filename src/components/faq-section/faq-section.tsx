@@ -23,7 +23,7 @@ export async function FaqSection() {
         </div>
 
         <div className="mt-12 lg:mt-14">
-          <FaqSlider items={t.items} labels={{ region: t.region, prev: t.prev, next: t.next }} />
+          <FaqSlider items={t.items} labels={{ region: t.region, prev: t.prev, next: t.next, jump: t.jump }} />
         </div>
       </Container>
     </section>

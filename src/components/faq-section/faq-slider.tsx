@@ -9,7 +9,7 @@ type FaqItem = { q: string; a: string };
 
 type FaqSliderProps = {
   items: FaqItem[];
-  labels: { region: string; prev: string; next: string };
+  labels: { region: string; prev: string; next: string; jump: string };
 };
 
 /** Wheel diameter in px (VanCard `size-12`): rolling without slip. */
@@ -24,14 +24,17 @@ function stepOf(track: HTMLElement): number {
 
 /**
  * Horizontal FAQ slider of van-shaped cards. Native scroll with snap points
- * (touch, trackpad, keyboard when focused) plus previous/next buttons. While
- * the track scrolls, the wheels roll by the distance travelled. All answers
- * are in the DOM and readable without interaction.
+ * (touch, trackpad, keyboard when focused) plus previous/next buttons and a
+ * list of all questions that drives straight to one, so nobody has to page
+ * through every van to find theirs. While the track scrolls, the wheels roll
+ * by the distance travelled. All answers are in the DOM and readable without
+ * interaction.
  */
 export function FaqSlider({ items, labels }: FaqSliderProps) {
   const trackRef = useRef<HTMLUListElement>(null);
   const frameRef = useRef(0);
   const trackId = useId();
+  const jumpId = useId();
   const [index, setIndex] = useState(0);
   const [atStart, setAtStart] = useState(true);
   const [atEnd, setAtEnd] = useState(false);
@@ -69,7 +72,13 @@ export function FaqSlider({ items, labels }: FaqSliderProps) {
     if (!track) return;
     // From the end state (index = last), "previous" steps back from the first fully visible card.
     const from = atEnd && direction < 0 ? Math.round(track.scrollLeft / stepOf(track)) : index;
-    const target = track.children[Math.max(0, Math.min(items.length - 1, from + direction))] as HTMLElement;
+    goTo(from + direction);
+  }
+
+  function goTo(position: number) {
+    const track = trackRef.current;
+    if (!track) return;
+    const target = track.children[Math.max(0, Math.min(items.length - 1, position))] as HTMLElement;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // The track is the offset parent (`relative`), so offsetLeft is measured from its padding edge.
     const left = target.offsetLeft - (parseFloat(getComputedStyle(track).scrollPaddingLeft) || 0);
@@ -80,6 +89,25 @@ export function FaqSlider({ items, labels }: FaqSliderProps) {
 
   return (
     <div>
+      <div className="mb-8 max-w-md lg:mb-10">
+        <label htmlFor={jumpId} className="text-label text-fg-inverse">
+          {labels.jump}
+        </label>
+        {/* Shows the question in view and jumps to the chosen one. Option colours are set for the native list. */}
+        <select
+          id={jumpId}
+          value={index}
+          onChange={(event) => goTo(Number(event.target.value))}
+          className="mt-2 h-12 w-full cursor-pointer truncate rounded-control bg-inverse-raised px-4 text-body text-fg-inverse ring-1 ring-line-inverse transition-shadow duration-(--duration-base) hover:ring-fg-accent-inverse/60 [&>option]:bg-surface [&>option]:text-fg"
+        >
+          {items.map((item, i) => (
+            <option key={item.q} value={i}>
+              {String(i + 1).padStart(2, "0")}. {item.q}
+            </option>
+          ))}
+        </select>
+      </div>
+
       <ul
         ref={trackRef}
         id={trackId}

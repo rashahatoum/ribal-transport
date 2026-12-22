@@ -1,7 +1,7 @@
 import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check";
-import Link from "next/link";
 import { localeCodes, locales, type Locale } from "@/i18n/config";
 import { cx } from "@/lib/cx";
+import { LocaleLink } from "./locale-link";
 
 type LanguageListProps = {
   locale: Locale;
@@ -23,10 +23,8 @@ export function LanguageList({ locale, label, names }: LanguageListProps) {
           const isCurrent = code === locale;
           return (
             <li key={code} className="border-b border-line-inverse">
-              <Link
-                href={`/${code}`}
-                hrefLang={code}
-                lang={code}
+              <LocaleLink
+                locale={code}
                 aria-current={isCurrent ? "true" : undefined}
                 className={cx(
                   "flex min-h-12 items-center justify-between text-body-lg font-medium transition-colors duration-(--duration-base)",
@@ -38,7 +36,7 @@ export function LanguageList({ locale, label, names }: LanguageListProps) {
                   <span className="sr-only"> ({names[code]})</span>
                 </span>
                 {isCurrent && <CheckIcon aria-hidden="true" weight="bold" className="size-5 text-fg-accent-inverse" />}
-              </Link>
+              </LocaleLink>
             </li>
           );
         })}

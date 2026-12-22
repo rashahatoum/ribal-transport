@@ -188,7 +188,13 @@ export function QuoteForm({ labels, whatsappNumber, addressLookupLanguage }: Quo
       </div>
 
       <div className="mt-5">
-        <StepProgress steps={stepNames} current={stepIndex} label={labels.progressLabel} />
+        <StepProgress
+          steps={stepNames}
+          current={stepIndex}
+          label={labels.progressLabel}
+          onSelect={goTo}
+          selectLabel={(name) => labels.stepBack.replace("{step}", name)}
+        />
       </div>
 
       <form ref={formRef} noValidate onSubmit={handleSubmit} aria-describedby={hasErrors ? summaryId : undefined} className="mt-7">

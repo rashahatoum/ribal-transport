@@ -8,6 +8,7 @@ import { Container } from "@/components/ui/container";
 import { homeAnchor, primaryNav, quoteHref } from "@/config/navigation";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { MobileMenu } from "./mobile-menu";
+import { NavLinks } from "./nav-links";
 
 export async function SiteHeader() {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
@@ -29,18 +30,7 @@ export async function SiteHeader() {
           </Link>
 
           <nav aria-label={t.primaryNavLabel} className="hidden flex-1 justify-center nav:flex">
-            <ul className="flex items-center gap-8 whitespace-nowrap">
-              {primaryNav.map(({ key, href }) => (
-                <li key={key}>
-                  <a
-                    href={homeAnchor(locale, href)}
-                    className="lane-underline text-nav text-fg-muted transition-colors duration-(--duration-base) hover:text-fg"
-                  >
-                    {t.nav[key]}
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <NavLinks items={primaryNav.map(({ key, href }) => ({ id: href.slice(1), href: homeAnchor(locale, href), label: t.nav[key] }))} />
           </nav>
 
           <div className="ml-auto flex items-center gap-3 nav:ml-0 nav:gap-4">

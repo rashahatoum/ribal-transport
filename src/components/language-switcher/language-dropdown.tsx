@@ -3,10 +3,10 @@
 import { CaretDownIcon } from "@phosphor-icons/react/dist/csr/CaretDown";
 import { CheckIcon } from "@phosphor-icons/react/dist/csr/Check";
 import { GlobeSimpleIcon } from "@phosphor-icons/react/dist/csr/GlobeSimple";
-import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { localeCodes, locales, type Locale } from "@/i18n/config";
 import { cx } from "@/lib/cx";
+import { LocaleLink } from "./locale-link";
 
 type LanguageDropdownProps = {
   locale: Locale;
@@ -20,7 +20,7 @@ type LanguageDropdownProps = {
 
 /**
  * Disclosure-pattern language picker: a button reveals a short list of language
- * links. Closes on Escape (focus returns to the button), outside click, focus
+ * links to the current page in each language. Closes on Escape (focus returns to the button), outside click, focus
  * leaving the component, or choosing a language. For light surfaces (beige navbar).
  */
 export function LanguageDropdown({ locale, label, names, align = "end" }: LanguageDropdownProps) {
@@ -80,7 +80,7 @@ export function LanguageDropdown({ locale, label, names, align = "end" }: Langua
         id={panelId}
         data-open={open}
         className={cx(
-          "invisible absolute top-[calc(100%+0.625rem)] z-10 min-w-36translate-y-1 rounded-control bg-surface p-1.5 opacity-0 shadow-lg ring-1 ring-line transition-[opacity,transform,visibility] duration-(--duration-base) ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100",
+          "invisible absolute top-[calc(100%+0.625rem)] z-10 min-w-36 translate-y-1 rounded-control bg-surface p-1.5 opacity-0 shadow-lg ring-1 ring-line transition-[opacity,transform,visibility] duration-(--duration-base) ease-out data-[open=true]:visible data-[open=true]:translate-y-0 data-[open=true]:opacity-100",
           align === "end" ? "right-0 origin-top-right" : "left-0 origin-top-left",
         )}
       >
@@ -92,10 +92,8 @@ export function LanguageDropdown({ locale, label, names, align = "end" }: Langua
             const isCurrent = code === locale;
             return (
               <li key={code}>
-                <Link
-                  href={`/${code}`}
-                  hrefLang={code}
-                  lang={code}
+                <LocaleLink
+                  locale={code}
                   aria-current={isCurrent ? "true" : undefined}
                   onClick={() => setOpen(false)}
                   className={cx(
@@ -110,7 +108,7 @@ export function LanguageDropdown({ locale, label, names, align = "end" }: Langua
                     <span className="sr-only"> ({names[code]})</span>
                   </span>
                   {isCurrent && <CheckIcon aria-hidden="true" weight="bold" className="size-4 text-fg-accent" />}
-                </Link>
+                </LocaleLink>
               </li>
             );
           })}

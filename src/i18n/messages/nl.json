@@ -32,12 +32,30 @@
   "quoteSection": {
     "eyebrow": "Jouw offerte",
     "title": "Vertel ons wat er vervoerd moet worden",
-    "lead": "Laat je gegevens, de route en de lading achter. Daarna opent WhatsApp met je aanvraag klaar om te versturen, en wij reageren met een persoonlijke offerte."
+    "lead": "Laat je gegevens, de route en de lading achter. Daarna opent WhatsApp met je aanvraag klaar om te versturen, en wij reageren met een persoonlijke offerte.",
+    "points": [
+      {
+        "title": "Reactie binnen 24 uur",
+        "text": "We antwoorden via WhatsApp met een persoonlijke offerte."
+      },
+      {
+        "title": "Jij beslist",
+        "text": "Je bevestigt pas als de offerte je bevalt."
+      },
+      {
+        "title": "Foto's helpen",
+        "text": "Heb je foto's van de spullen? Stuur ze mee in de WhatsApp-chat."
+      }
+    ]
+  },
+  "quoteBar": {
+    "label": "Offerte aanvragen"
   },
   "quoteForm": {
     "title": "Offerte aanvragen",
     "stepOf": "Stap {current} van {total}",
     "progressLabel": "Voortgang",
+    "stepBack": "Terug naar stap: {step}",
     "steps": {
       "contact": "Gegevens",
       "route": "Route",
@@ -57,11 +75,11 @@
     },
     "pickup": {
       "label": "Ophaaladres",
-      "placeholder": "Straat, huisnummer, postcode, plaats"
+      "placeholder": "Straat, huisnummer, plaats"
     },
     "delivery": {
       "label": "Afleveradres",
-      "placeholder": "Straat, huisnummer, postcode, plaats"
+      "placeholder": "Straat, huisnummer, plaats"
     },
     "address": {
       "suggestions": "Adressuggesties",
@@ -241,6 +259,7 @@
     "region": "Veelgestelde vragen",
     "prev": "Vorige vraag",
     "next": "Volgende vraag",
+    "jump": "Ga naar een vraag",
     "items": [
       {
         "q": "Hoe vraag ik een offerte aan?",
@@ -333,6 +352,12 @@
   },
   "legal": {
     "back": "Terug naar de homepage"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Pagina niet gevonden",
+    "text": "Deze pagina bestaat niet of is verplaatst. Ga terug naar de homepage of vraag direct een offerte aan.",
+    "home": "Terug naar de homepage"
   },
   "privacy": {
     "metaTitle": "Privacyverklaring",

@@ -52,6 +52,7 @@ export async function Hero() {
           href={quoteHref}
           size="lg"
           arrow
+          data-quote-bar-hide
           className="w-full sm:w-auto sm:justify-self-start lg:col-start-1 lg:row-start-2 lg:self-start"
         >
           {dict.header.cta}

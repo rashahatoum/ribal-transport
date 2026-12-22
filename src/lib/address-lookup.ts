@@ -29,11 +29,23 @@ const usefulResultTypes = ["street_address", "premise", "subpremise", "route"];
 
 type GeocodeResult = { formatted_address?: string; types?: string[] };
 
+/**
+ * Google also files PO boxes under the address types ("Postbus 1347, 9701 BH
+ * Groningen" came back for a point in a city centre). Nothing can be collected
+ * from or delivered to a PO box, so those results are skipped.
+ */
+const poBoxPattern = /^\s*(postbus|p\.?\s?o\.?\s?box|postfach)\b/i;
+
+function isDrivable(result: GeocodeResult): result is GeocodeResult & { formatted_address: string } {
+  if (!result.formatted_address || result.types?.includes("post_box")) return false;
+  return !poBoxPattern.test(result.formatted_address);
+}
+
 /** The best drivable address among Google's reverse-geocoding results, or `null`. */
 export function pickAddress(results: GeocodeResult[]): string | null {
   for (const type of usefulResultTypes) {
-    const match = results.find((result) => result.types?.includes(type) && result.formatted_address);
-    if (match?.formatted_address) return match.formatted_address;
+    const match = results.filter(isDrivable).find((result) => result.types?.includes(type));
+    if (match) return match.formatted_address;
   }
   return null;
 }

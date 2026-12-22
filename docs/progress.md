@@ -13,6 +13,21 @@ Open: Google Maps key and a first real test of the address lookup (D-072); busin
 
 ---
 
+## 2026-12-22 — Location lookup: live recheck, PO boxes skipped
+Branch `fix/location-skip-po-box`, from `main` `2256e4b`.
+
+**Live recheck after the owner redeployed `2256e4b`:** the Veluwe point now returns a street name ("Lijkweg, 6731 AV Hoenderloo") instead of a plus code; Amsterdam, Rotterdam, Utrecht and Eindhoven return street addresses; open sea returns `null`; suggestions work. The eleventh lookup within a minute from one IP was answered 429, so the per-visitor limit works on Hostinger. The owner created a budget alert in Google Cloud.
+
+**Still wrong:** the Groningen point still returned "Postbus 1347, 9701 BH Groningen" (same text in English), so Google files that PO box under one of the address types. Points about 100 m away return normal addresses.
+
+**Done:** `pickAddress()` skips results typed `post_box` or whose address starts with "Postbus", "PO Box" / "P.O. Box" or "Postfach", and takes the next real address.
+
+**Validation (executed):** nine hand-written result lists pass, including the Groningen text filed as a street address and a street named "Postbuslaan"; typecheck, lint, build passed. Not yet confirmed on the live site: needs a push and a redeploy, then the Groningen point (53.2194, 6.5665) again.
+
+**Next:** push, redeploy, recheck Groningen; then decide on driving distance (D-006).
+
+---
+
 ## 2026-12-22 — Address lookup live: suggestions work, location lookup refused by Google
 Branch `fix/address-lookup-diagnostics`, from `main` `0328f83`.
 

@@ -49,6 +49,6 @@ APPROVED (D-002).
 | Address lookup labels (`quoteForm.address`), distance labels (`quoteForm.distance`, `quoteForm.message.distance`) and the Google Maps paragraph in the privacy policy (D-072, D-073) | Written 2026-12-22 | New translation, not yet seen by the owner |
 | Footer, SEO metadata | APPROVED (D-067) | APPROVED (owner, 2026-12-22) |
 | UX pass (D-079–D-084): quote bar label, "what to expect" list (`quoteSection.points`), "Back to step" label, FAQ "Go to a question", not-found page, shortened address placeholder | Written 2026-12-22; the owner approved the changes after viewing the local preview ("okay good changes") | Same; new translations, not proofread by the owner |
-| Hero assurances (`hero.assurances`, D-089) | Written 2026-12-22, PROPOSED | New translation, not yet seen by the owner |
+| Hero assurances (`hero.assurances`, D-089) | Written 2026-12-22; live since 2026-12-22, owner: "all works" | Same; new translation, not proofread by the owner |
 
 The owner accepted the Dutch copy on 2026-12-22 ("the text is good"). Text added after that date is a new translation until the owner has seen it.

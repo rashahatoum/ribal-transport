@@ -11,9 +11,28 @@ Address suggestions and "Use my location" (D-072) are live since 2026-12-22 (`ma
 
 Driving distance (D-073) is live since 2026-12-22 (`main` `46c0114`) and confirmed against the real Routes API.
 
-UX passes of 2026-12-22 were merged into `main` on 2026-12-22 on the owner's "push everything" and wait for a redeploy on Hostinger: the first (D-077–D-084) was approved by the owner after a local preview; the second (D-085–D-090, UI and animation) is published as PROPOSED until the owner confirms it on the live site. `main` `572c61c` (VAT number, D-076) was pushed on 2026-12-22; the owner had not yet confirmed its redeploy.
+The UX passes of 2026-12-22 (D-077–D-090) are live since 2026-12-22 (`main` `dd6cb9f`), together with the VAT number (D-076): the owner redeployed and confirmed "all works"; the checks were repeated on the live site (entry below).
 
 Open: a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file.
+
+---
+
+## 2026-12-22 — UX passes confirmed on the live site
+Branch `docs/ux-live-check`, from `main` `dd6cb9f`. Docs only.
+
+**Owner after the redeploy:** "all works". D-085–D-090 marked APPROVED.
+
+**Live checks (executed against `https://ribaltransport.nl`, headless Chrome, 1440 and 390px):**
+- The home page carries the new build and the VAT number; an unknown path answers 404.
+- Hero assurances, linked service cards with their goods types, the timeline trip (same progress values as locally), the scroll reveal, the question picker (keyboard: open, End, Home, arrows, Enter on 09, Escape; outside click; follows the Next arrow), the step slide and the progress fill all behave as in the local build. With reduced motion emulated the static design shows.
+- No horizontal overflow at 320 / 360 / 390 / 768 / 1024 / 1280 / 1440.
+- Full form pass with the real Google key in NL (390px) and EN (1440px): a real suggestion is offered and chosen, the distance line reads about 80 km for Damrak 1, Amsterdam → Coolsingel 40, Rotterdam, and the WhatsApp message contains it.
+
+**Observed, not caused by the app:** the very first request of a fresh headless browser got a 403 with an empty body from Hostinger's CDN (`server: hcdn`, no Next.js headers) and the page then loaded normally on the automatic retry; plain requests and later visits get 200. It looks like the host's bot check. If real visitors or Google ever report a 403, look at the CDN/security settings in hPanel, not at the code.
+
+**Not validated:** Safari, Firefox, real phones, a screen reader.
+
+**Open:** the no-JavaScript form fallback (GET with name and phone in the address bar) noted in the entry below; per-API quotas in Google Cloud; legal review; Search Console; copyright year in January.
 
 ---
 

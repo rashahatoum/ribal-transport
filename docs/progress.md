@@ -11,7 +11,46 @@ Address suggestions and "Use my location" (D-072) are live since 2026-12-22 (`ma
 
 Driving distance (D-073) is live since 2026-12-22 (`main` `46c0114`) and confirmed against the real Routes API.
 
+UX pass (D-077–D-084, all PROPOSED) is committed on the local branch `feat/ux-improvements`; check `git log main` to see whether it has been merged. `main` `572c61c` (VAT number, D-076) was pushed on 2026-12-22; the owner had not yet confirmed its redeploy.
+
 Open: a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file.
+
+---
+
+## 2026-12-22 — UX pass without touching the visual identity
+Branch `feat/ux-improvements`, from `main` `572c61c`.
+
+**Owner:** "make improve to the UX UI but the main thing do not change the visual identity".
+
+**Method:** the live site was reviewed section by section at 1440 and 390 px. Chosen: changes to how the page is used, none to how it looks (colors, type, logo, van, section order and the hero are untouched). All eight are PROPOSED.
+
+**Done:**
+- D-077: language switchers keep the current page (`LocaleLink`); dropdown panel class typo fixed.
+- D-078: desktop navbar marks the section being read (`NavLinks`).
+- D-079: phone-only bottom quote bar on the home page (`QuoteBar`, `QuoteBarShell`).
+- D-080: three-line "what to expect" list beside the form (below it on phones).
+- D-081: finished steps in `StepProgress` are buttons back to that step.
+- D-082: "Go to a question" select above the FAQ slider.
+- D-083: localized not-found page (`[lang]/not-found.tsx`, `[lang]/[...rest]/page.tsx`).
+- D-084: shorter address placeholder, which no longer gets cut off on phones.
+
+**Files:** new `components/language-switcher/locale-link.tsx`, `components/site-header/nav-links.tsx`, `components/quote-bar/`, `app/[lang]/not-found.tsx`, `app/[lang]/[...rest]/page.tsx`; changed `app/[lang]/page.tsx`, `hero.tsx`, `quote-section.tsx`, `quote-form.tsx`, `ui/step-progress.tsx`, `faq-section.tsx`, `faq-slider.tsx`, `language-dropdown.tsx`, `language-list.tsx`, `site-header.tsx`, `site-footer.tsx`, `en.json`, `nl.json`. No new dependency.
+
+**Validation (executed, local production build, headless Chrome):** typecheck, lint and build passed, with and without a Maps key (22 static pages; home, privacy and terms are still static).
+- Language: on `/nl/terms` all three switchers point to `/en/terms`; dropdown panel 144px wide.
+- Navbar: no marker at the top, in the quote section or at the page end; the right link is marked in Services, How it works, About and FAQ.
+- Quote bar at 390px: hidden at the top, at `#quote` and at the footer; shown at `#services` and `#faq`; tapping it goes to `#quote` and it hides; not rendered at 768px or on the privacy page. First version stayed hidden at `#services` (the tail of the quote section under the sticky navbar counted as visible); fixed with the observer's top margin.
+- Quote section at 1440px: list directly under the intro, form card on the right; at 390px the order is intro, form, list.
+- Steps: no buttons on step 1; on step 2 the first step is a button "Terug naar stap: Gegevens" that returns to step 1 with name and phone kept and focus on the heading.
+- FAQ: 14 options; choosing 09 rolls to that question and the select follows the Next arrow, at 390 and 1440px.
+- Not found: `/nl/x` and `/en/x` answer 404 with `noindex` and show the page in the right language with header and footer; `/xx/yy` still redirects to `/nl/xx/yy`; `/api/nope` is still a plain 404.
+- No horizontal overflow at 320 / 390 / 768 / 1280 / 1440 on home and terms; no script errors.
+- Regression: the earlier form tests (suggestions, "Use my location", denied location, distance line, WhatsApp message, retry) pass against this build with canned Google answers at 320–1440px.
+- Screenshots of the quote section, bar, FAQ, steps, navbar marker and not-found page were looked at by eye.
+
+**Not validated:** real phones (iPhone Safari, Android), Firefox, a screen reader, the look of the native select's open list on each platform, and the live site (not deployed). The not-found page stays empty without JavaScript (D-083). The new Dutch strings are translations the owner has not seen.
+
+**Next:** owner looks at the changes and approves or rejects each; then push, merge, redeploy and repeat the checks on the live site.
 
 ---
 

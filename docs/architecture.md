@@ -19,6 +19,8 @@ src/
       page.tsx                  Home page: hero, quote, services, how it works, why us, about, FAQ, JSON-LD
       privacy/page.tsx          Privacy policy (LegalDocument + `privacy.*` messages)
       terms/page.tsx            Terms and conditions (LegalDocument, numbered sections + `terms.*` messages)
+      not-found.tsx             Not-found page in the site layout and language (D-083)
+      [...rest]/page.tsx        Catch-all: calls notFound() for every unknown path below a locale
   components/
     services-section/           ServicesSection (#services): intro, service cards, CTA
     how-it-works-section/       HowItWorksSection (#how-it-works): intro, four-step timeline, CTA
@@ -27,8 +29,9 @@ src/
     faq-section/                FaqSection (#faq, server) + FaqSlider (client: scroll-snap track, buttons, counter, wheel roll)
     ui/                         Shared generic primitives: ButtonLink, Container, TextField/SelectField/TextAreaField, StepProgress, IconCard, StepTimeline, LegalDocument (long-form legal page: intro, titled sections, optional bullet list, `{placeholder}` values)
     brand/                      Logo (light/dark tone); VanCard (van-shaped card + CSS module: cab, wheels, bob)
-    language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer)
-    site-header/                Navbar composition (server) + MobileMenu (client)
+    language-switcher/          LanguageDropdown (client, desktop), LanguageList (server, menus/footer), LocaleLink (client: link to the same page in another locale, D-077)
+    site-header/                Navbar composition (server) + MobileMenu (client) + NavLinks (client: marks the section being read, D-078)
+    quote-bar/                  QuoteBar (server) + QuoteBarShell (client): phone-only bottom bar on the home page (D-079)
     site-footer/                Footer: CTA band, link columns, contact, KvK, privacy, terms, language (server)
     seo/                        BusinessJsonLd (schema.org structured data, server)
     vehicle-drive-in/           VehicleDriveIn (server) + DriveInButton (client) + CSS module with the keyframes
@@ -58,8 +61,8 @@ docs/
 **Shared first** (D-025): anything likely to be reused (buttons, containers, logo, language switching, navigation data) lives in a shared folder, and feature folders (`site-header`, later `hero`, `services` …) only compose it. Shared components stay small and typed, take content as props (no copy inside), and are Server Components unless they need state.
 
 ## Rendering
-- Server Components by default. Client components: `MobileMenu` (open/close; its content is server-rendered and passed as `children`), `LanguageDropdown` (open/close) and `DriveInButton` (drive state + horn; the photo and wheel layers are server-rendered `children`). All are small and hold UI state only.
-- Both locales are prerendered as static HTML (`generateStaticParams` in the root layout). With Cache Components, `generateStaticParams` must return at least one param and `dynamicParams` is not supported. Unknown locale values call `notFound()`.
+- Server Components by default. Client components: `MobileMenu` (open/close; its content is server-rendered and passed as `children`), `LanguageDropdown` (open/close) and `DriveInButton` (drive state + horn; the photo and wheel layers are server-rendered `children`). All are small and hold UI state only. Added by the UX pass (D-077–D-079): `LocaleLink` (reads the pathname), `NavLinks` and `QuoteBarShell` (one IntersectionObserver each; the bar's content is server-rendered `children`). `QuoteBarShell` hides the bar while any element marked `data-quote-bar-hide` (hero CTA, `#quote`, footer) is on screen; a 100px top margin on the observer leaves out the strip under the sticky navbar.
+- Both locales are prerendered as static HTML (`generateStaticParams` in the root layout). With Cache Components, `generateStaticParams` must return at least one param and `dynamicParams` is not supported. Unknown locale values call `notFound()`. Unknown paths below a valid locale reach `[lang]/[...rest]/page.tsx`, which calls `notFound()` so that `[lang]/not-found.tsx` renders inside the root layout (D-083). The response has status 404 and `noindex`; the HTML sent is the framework's error shell and the page is drawn in the browser, so it needs JavaScript. Paths under `/api` are not affected.
 
 ## Localization
 APPROVED by D-067 (D-022, D-023).
@@ -67,7 +70,7 @@ APPROVED by D-067 (D-022, D-023).
 - `src/proxy.ts` redirects paths without a locale prefix (e.g. `/`) to the best match from `Accept-Language`, falling back to `nl`. It ignores `/api`, `_next` and any path with a file extension (public assets).
 - Copy lives in `src/i18n/messages/*.json`. `en.json` defines the `Dictionary` type and `nl.json` must match it (type-checked).
 - Components never hardcode user-facing text. The brand name and language self-names ("English", "Nederlands") are the only fixed strings, and they are also kept in messages.
-- Language switching links to the other locale's home (`/en`, `/nl`). The page is a single route, so no path mapping is needed yet.
+- Language switching keeps the current page: `LocaleLink` replaces the locale segment of the pathname (`/nl/terms` → `/en/terms`) (D-077). All routes exist in both locales under the same path, so no path mapping is needed.
 - Known limitation: the chosen language is not remembered. Visiting `/` again re-negotiates from `Accept-Language`. A cookie-based preference is a possible later addition.
 - Dutch strings were written as translations and accepted by the owner on 2026-12-22 (D-070; see [content.md](content.md)).
 - The legal pages keep one URL per locale (`/privacy`, `/terms`); their Dutch text prevails over the English one (stated in the terms).

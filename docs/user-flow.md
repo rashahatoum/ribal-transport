@@ -26,7 +26,11 @@ The quote form must not be duplicated unnecessarily. CTAs scroll to `#quote`.
 ## Navigation flow
 - `/` → redirect to `/nl` or `/en` (Accept-Language, default `nl`).
 - Navbar links scroll to section anchors. On mobile the menu closes after a link is chosen.
-- The language switcher goes to the other locale's home.
+- The language switcher opens the same page in the other language (D-077).
+- Desktop: the navbar marks the section being read (D-078).
+- Phones, home page: a bottom bar with "Request a quote" and WhatsApp appears once the hero button has scrolled away, and hides at the quote section and at the footer (D-079).
+- An unknown address below `/nl` or `/en` shows a not-found page in that language with links to the home page and the quote form (D-083).
+- FAQ: besides the arrows and swiping, a select above the slider jumps straight to any question (D-082).
 
 ## Quote flow
 Implemented (D-033–D-036, D-039) in `components/quote-form/quote-form.tsx`. Three steps; no review step.
@@ -35,4 +39,4 @@ Implemented (D-033–D-036, D-039) in `components/quote-form/quote-form.tsx`. Th
 3. **Shipment:** goods type (required), description (optional), dimensions L × W × H in cm and total weight in kg; each required unless "Not sure" is ticked (D-033).
 4. **Handoff:** on step 3 the button "Send via WhatsApp" validates and opens `wa.me/<business number>` with the structured, localized message (ends with a note that photos follow in the chat). If the driving distance is known it is shown under the buttons and included in the message after the addresses, marked "about … km (Google Maps)"; otherwise it is left out (D-073). An address that does not name its town gets no distance (D-075). The customer checks and sends it in WhatsApp. The page then says WhatsApp *should* be open (never "sent") with an "Open WhatsApp again" link (also the fallback if a pop-up was blocked).
 
-"Next" validates the current step; errors are listed in an alert, shown under each field, and focus moves to the first invalid field. Moving between steps focuses the step heading. Back keeps all values. Values exist only in memory and are lost on reload (no storage).
+"Next" validates the current step; errors are listed in an alert, shown under each field, and focus moves to the first invalid field. Moving between steps focuses the step heading. Back keeps all values. A finished step in the progress indicator is also a button back to that step (D-081). Values exist only in memory and are lost on reload (no storage).

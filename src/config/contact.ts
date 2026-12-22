@@ -1,9 +1,21 @@
 /** Business details (docs/content.md). */
 export const company = {
   name: "Ribal Transport",
+  /** Registered name (owner, 2026-12-22): legal pages, copyright line, structured data. */
+  legalName: "Ribal Transport NL V.O.F.",
   /** Chamber of Commerce number, confirmed by the owner (2026-12-09). */
   kvk: "42051632",
+  /** Business address (owner, 2026-12-22): footer, legal pages, structured data. */
+  address: {
+    street: "Hertogshoef 218",
+    postalCode: "4941 KJ",
+    city: "Raamsdonksveer",
+    countryCode: "NL",
+  },
 } as const;
+
+/** The address on one line, in the Dutch order. */
+export const companyAddressLine = `${company.address.street}, ${company.address.postalCode} ${company.address.city}`;
 
 /**
  * Phone and WhatsApp number from the company card: shown in the footer and the

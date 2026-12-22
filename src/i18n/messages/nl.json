@@ -326,6 +326,7 @@
     "whatsappLabel": "WhatsApp",
     "phoneLabel": "Telefoon",
     "emailLabel": "E-mail",
+    "addressLabel": "Adres",
     "privacy": "Privacy",
     "terms": "Voorwaarden"
   },
@@ -343,7 +344,7 @@
       {
         "title": "Wie is verantwoordelijk",
         "paragraphs": [
-          "Ribal Transport, ingeschreven bij de Kamer van Koophandel (KvK) onder nummer {kvk}, is de verwerkingsverantwoordelijke voor de verwerkingen die in deze verklaring staan.",
+          "{legalName} („Ribal Transport”), gevestigd aan {address}, ingeschreven bij de Kamer van Koophandel (KvK) onder nummer {kvk}, is de verwerkingsverantwoordelijke voor de verwerkingen die in deze verklaring staan.",
           "Voor vragen over privacy of om je rechten uit te oefenen, kun je ons mailen via {email}, of bellen of een WhatsApp-bericht sturen via {phone}."
         ]
       },
@@ -441,7 +442,7 @@
       {
         "title": "Wie wij zijn",
         "paragraphs": [
-          "Ribal Transport is ingeschreven bij de Kamer van Koophandel (KvK) onder nummer {kvk}. Je bereikt ons telefonisch of via WhatsApp op {phone} en per e-mail via {email}.",
+          "Ribal Transport is {legalName}, gevestigd aan {address}, ingeschreven bij de Kamer van Koophandel (KvK) onder nummer {kvk}. Je bereikt ons telefonisch of via WhatsApp op {phone} en per e-mail via {email}.",
           "In deze voorwaarden bedoelen we met „wij” Ribal Transport en met „je” de klant: een particulier (consument) of een bedrijf."
         ]
       },

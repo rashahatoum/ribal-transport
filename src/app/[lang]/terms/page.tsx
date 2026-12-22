@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { LegalDocument } from "@/components/ui/legal-document";
-import { businessEmail, businessPhone, company } from "@/config/contact";
+import { businessEmail, businessPhone, company, companyAddressLine } from "@/config/contact";
 import { getDictionary, getLocale } from "@/i18n/dictionaries";
 import { subpageMetadata } from "@/lib/metadata";
 
@@ -23,7 +23,13 @@ export default async function TermsPage() {
       intro={t.intro}
       sections={t.sections}
       numbered
-      values={{ kvk: company.kvk, phone: businessPhone.display, email: businessEmail }}
+      values={{
+        legalName: company.legalName,
+        address: companyAddressLine,
+        kvk: company.kvk,
+        phone: businessPhone.display,
+        email: businessEmail,
+      }}
       back={{ href: `/${locale}`, label: dict.legal.back }}
     />
   );

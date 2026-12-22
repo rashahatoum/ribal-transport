@@ -134,7 +134,61 @@ export async function reverseGeocode(latitude: number, longitude: number, langua
   return pickAddress(data.results ?? []);
 }
 
-type GeocodedWaypoint = { partialMatch?: boolean };
+type GeocodedWaypoint = { partialMatch?: boolean; type?: string[] };
+
+/** Google matched the text to a town, district or postcode area itself, so the text is that place's name. */
+const areaTypes = [
+  "locality",
+  "postal_town",
+  "postal_code",
+  "sublocality",
+  "sublocality_level_1",
+  "neighborhood",
+  "administrative_area_level_2",
+  "administrative_area_level_3",
+];
+
+/**
+ * Four digits and two letters. "nr", "no" and "hs" are skipped because they
+ * also follow a number that is part of a street name ("Plein 1945 nr 7"); a
+ * real postcode with those letters still passes when the town is written too.
+ */
+const dutchPostcode = /\b[1-9]\d{3}\s?(?!nr\b|no\b|hs\b)[a-z]{2}\b/i;
+
+/** Words that can follow a street and number without being a town: countries and house-number additions. */
+const notATown = new Set([
+  ...["nederland", "netherlands", "the", "holland", "belgie", "belgië", "belgium", "belgique", "duitsland", "deutschland", "germany", "frankrijk", "france"],
+  ...["bis", "huis", "boven", "beneden", "achter", "voor", "rood", "zwart", "unit", "bus", "apt", "flat", "hoog", "etage", "verdieping", "floor"],
+]);
+
+const hasTownWord = (text: string) => (text.toLowerCase().match(/\p{L}{3,}/gu) ?? []).some((word) => !notATown.has(word));
+
+/**
+ * Whether an address text says where its street is: a Dutch postcode, a town
+ * after a comma ("Damrak 1, Amsterdam") or a town after the house number
+ * ("Damrak 1 Amsterdam"). "Dorpsstraat 12" does not: dozens of towns have one,
+ * Google picks any of them and calls it an exact match. When in doubt the
+ * answer is no, because a missing distance is better than a wrong one.
+ */
+export function namesTown(address: string): boolean {
+  const text = address.trim();
+  if (dutchPostcode.test(text)) return true;
+
+  const [first = "", ...rest] = text.split(",");
+  if (rest.length > 0) return rest.some(hasTownWord);
+
+  const tokens = first.trim().split(/\s+/);
+  const numberAt = tokens.findIndex((token) => /\d/.test(token));
+  // No house number, or the number comes first: street and town cannot be told apart.
+  if (numberAt < 1) return false;
+  return hasTownWord(tokens.slice(numberAt + 1).join(" "));
+}
+
+/** A waypoint can be routed to when Google matched it fully and it is clear which town is meant. */
+export function isLocated(address: string, waypoint: GeocodedWaypoint | undefined): boolean {
+  if (waypoint?.partialMatch) return false;
+  return Boolean(waypoint?.type?.some((type) => areaTypes.includes(type))) || namesTown(address);
+}
 type ComputeRoutesResponse = {
   routes?: Array<{ distanceMeters?: number }>;
   geocodingResults?: { origin?: GeocodedWaypoint; destination?: GeocodedWaypoint };
@@ -142,14 +196,16 @@ type ComputeRoutesResponse = {
 
 /**
  * Routes API: driving distance in metres between two address texts, or `null`
- * when Google finds no route (unknown address, no road connection) or says it
- * could only match part of an address. Traffic is ignored: the distance is for
- * a quote, not for navigation. Never invent a value here; without an answer the
- * quote request simply has no distance.
+ * when Google finds no route (unknown address, no road connection), could only
+ * match part of an address, or an address does not say which town it is in
+ * (`isLocated`). Traffic is ignored: the distance is for a quote, not for
+ * navigation. Never invent a value here; without an answer the quote request
+ * simply has no distance.
  *
- * The partial-match check exists because an incomplete address still gets a
- * route: "Dorpsstraat 12" without a town came back as 655 km from Rotterdam.
- * A wrong distance in the request is worse than none.
+ * The checks exist because an incomplete address still gets a route:
+ * "Dorpsstraat 12" without a town came back as 655 km from Rotterdam, as an
+ * exact match. A wrong distance in the request is worse than none (owner,
+ * 2026-12-22: no town name, no calculation).
  */
 export async function drivingDistance(origin: string, destination: string, language: Locale): Promise<number | null> {
   const response = await fetch(ROUTES_URL, {
@@ -158,7 +214,7 @@ export async function drivingDistance(origin: string, destination: string, langu
       "Content-Type": "application/json",
       "X-Goog-Api-Key": apiKey(),
       "X-Goog-FieldMask":
-        "routes.distanceMeters,geocodingResults.origin.partialMatch,geocodingResults.destination.partialMatch",
+        "routes.distanceMeters,geocodingResults.origin.partialMatch,geocodingResults.origin.type,geocodingResults.destination.partialMatch,geocodingResults.destination.type",
     },
     body: JSON.stringify({
       origin: { address: origin },
@@ -178,7 +234,7 @@ export async function drivingDistance(origin: string, destination: string, langu
   }
 
   const data = (await response.json()) as ComputeRoutesResponse;
-  if (data.geocodingResults?.origin?.partialMatch || data.geocodingResults?.destination?.partialMatch) return null;
+  if (!isLocated(origin, data.geocodingResults?.origin) || !isLocated(destination, data.geocodingResults?.destination)) return null;
   const meters = data.routes?.[0]?.distanceMeters;
   return typeof meters === "number" && Number.isFinite(meters) && meters > 0 ? Math.round(meters) : null;
 }

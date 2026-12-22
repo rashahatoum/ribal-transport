@@ -4,7 +4,7 @@ import { getDictionary, getLocale } from "@/i18n/dictionaries";
 
 /**
  * schema.org structured data for search engines. Only confirmed company facts:
- * name, phone, email, KvK, coverage, services. No address, hours or ratings (not provided).
+ * name, registered name, address, phone, email, KvK, coverage, services. No hours or ratings (not provided).
  */
 export async function BusinessJsonLd() {
   const [locale, dict] = await Promise.all([getLocale(), getDictionary()]);
@@ -14,6 +14,14 @@ export async function BusinessJsonLd() {
     "@type": "MovingCompany",
     "@id": `${siteUrl}/#business`,
     name: company.name,
+    legalName: company.legalName,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: company.address.street,
+      postalCode: company.address.postalCode,
+      addressLocality: company.address.city,
+      addressCountry: company.address.countryCode,
+    },
     url: `${siteUrl}/${locale}`,
     logo: `${siteUrl}/images/brand/ribal-logo.webp`,
     image: `${siteUrl}${ogImage.url}`,

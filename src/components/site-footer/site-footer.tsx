@@ -1,4 +1,5 @@
 import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/ssr/EnvelopeSimple";
+import { MapPinIcon } from "@phosphor-icons/react/dist/ssr/MapPin";
 import { PhoneIcon } from "@phosphor-icons/react/dist/ssr/Phone";
 import { WhatsappLogoIcon } from "@phosphor-icons/react/dist/ssr/WhatsappLogo";
 import Link from "next/link";
@@ -16,8 +17,9 @@ const COPYRIGHT_YEAR = 2026;
 
 /**
  * Site footer on every page: a closing call-to-action band (quote + direct
- * WhatsApp), four columns (brand, site links, services, contact) and a bottom
- * bar (copyright, KvK, privacy, terms, language). Opens with the dashed gold road
+ * WhatsApp), four columns (brand, site links, services, contact with the
+ * business address) and a bottom bar (copyright with the registered name, KvK,
+ * privacy, terms, language). Opens with the dashed gold road
  * line that also closes the navbar.
  */
 export async function SiteFooter() {
@@ -123,6 +125,15 @@ export async function SiteFooter() {
                   </span>
                 </a>
               </li>
+              <li className="flex items-start gap-2.5 text-body-sm text-fg-inverse-muted">
+                <MapPinIcon aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-fg-accent-inverse" />
+                <address className="not-italic">
+                  <span className="sr-only">{t.addressLabel}: </span>
+                  {company.address.street}
+                  <br />
+                  {company.address.postalCode} {company.address.city}
+                </address>
+              </li>
             </ul>
           </div>
         </div>
@@ -130,7 +141,7 @@ export async function SiteFooter() {
         {/* Bottom bar */}
         <div className="flex flex-col gap-4 border-t border-line-inverse py-6 text-body-sm text-fg-inverse-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {COPYRIGHT_YEAR} {company.name} · KvK {company.kvk}
+            © {COPYRIGHT_YEAR} {company.legalName} · KvK {company.kvk}
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
             <Link href={`/${locale}/privacy`} className="transition-colors duration-(--duration-base) hover:text-fg-inverse">

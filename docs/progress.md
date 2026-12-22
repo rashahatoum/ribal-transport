@@ -22,11 +22,13 @@ Branch `feat/business-card`, from `main` `e88624d`. Nothing in `src/` changes.
 
 **Owner:** "i need to print cards for the company"; answers: new design in the site's identity, two sides, company only, QR code to WhatsApp, size 85 × 55 mm.
 
-**Done (D-091):** `print/business-card/card.html` (self-contained: inlined vector logos, Phosphor icons and QR code; Manrope from `fonts/`), `ribal-transport-visitekaartje.pdf` (two pages: front, back; 91 × 61 mm = card + 3 mm bleed on every edge), `preview-front.png`, `preview-back.png` (cut at the card edge).
+**Done (D-091):** `print/business-card/card.html` (inlined vector logos, Phosphor icons and QR code; Manrope from `fonts/`; `van-side.png` = the owner's side-view van, cropped to the van), `ribal-visitekaartje-85x55.pdf` (two pages: front, back; 91 × 61 mm = card + 3 mm bleed on every edge), `preview-front.png`, `preview-back.png` (cut at the card edge).
 
 **How it was made:** the HTML was generated once with a script outside the repo (QR from the npm package `qrcode`, error correction M; icons rendered from the project's Phosphor package), then printed to PDF with headless Chrome. To change text, edit `card.html` and print it from Chrome (no margins, background graphics on); a new phone number needs a new QR code.
 
-**Validation (executed):** PDF has 2 pages of 91.02 × 61.04 mm, the font is embedded, no raster images (logo, icons and QR are vector); every text and the QR sit at least 5 mm inside the cut edge (measured); no overlapping elements on the back; the QR decoded from the rendered back reads `https://wa.me/31685006433`. Both previews were looked at by eye.
+**Validation (executed):** PDF has 2 pages of 91.02 × 61.04 mm, the font is embedded; logo, icons and QR are vector and the only raster image is the van (1795 × 843 px, about 1750 dpi at its printed width of 26 mm); every text and the QR sit at least 5 mm inside the cut edge (measured); no overlapping elements on either side; the QR decoded from the rendered back reads `https://wa.me/31685006433`. Both previews were looked at by eye.
+
+**Owner after the first preview:** asked for the truck on the road line at the bottom right of the front, then supplied two side-view ("2D") images of the white van with the logo. Both are clean cut-outs of nearly the same drawing; the first (`White Ford Transit Side Elevation-1.png`, 1836 × 857) was used because it is the larger one. `van-side.png` is that image cropped to the van, with 24 stray pixels left by the background removal dropped. The owner's two originals stay in the folder, untracked.
 
 **Not validated:** a printed proof (colour after CMYK conversion, legibility of the 5 pt lines, QR scan from paper with a phone); the printer's own file check.
 

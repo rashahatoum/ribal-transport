@@ -19,7 +19,7 @@ APPROVED by D-067 (D-004), open to refinement. Section anchors are used by the n
 | 06 | About us | `#about` | Owner's photo + owner's About text (D-048) | Yes |
 | 07 | FAQ | `#faq` | Fourteen answers backed by confirmed company information only (D-070); slider of van-shaped cards (D-046, D-047) | Yes |
 | 08 | Final CTA | — | CTA band at the top of the footer: request a quote / WhatsApp (D-055) | Yes |
-| 09 | Footer | — | Logo + slogan, site links, services, WhatsApp/phone (card number), email (D-071), address and registered name (D-074), KvK, privacy and terms links, ENG/NL (D-054, D-055); privacy policy at `/[lang]/privacy` (D-068) and terms and conditions at `/[lang]/terms` (D-069) | Yes |
+| 09 | Footer | — | Logo + slogan, site links, services, WhatsApp/phone (card number), email (D-071), address and registered name (D-074), KvK, VAT number (D-076), privacy and terms links, ENG/NL (D-054, D-055); privacy policy at `/[lang]/privacy` (D-068) and terms and conditions at `/[lang]/terms` (D-069) | Yes |
 
 The quote form must not be duplicated unnecessarily. CTAs scroll to `#quote`.
 

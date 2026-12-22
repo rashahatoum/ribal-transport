@@ -21,7 +21,7 @@ From the client's card. **Verify all of it before production.**
 | Insurance | Available | APPROVED (owner, 2026-12-22, D-070); insurer, cover and amounts not given, so none are published |
 | Registered name | Ribal Transport NL V.O.F. | APPROVED (owner, 2026-12-22, D-074) |
 | Address | Hertogshoef 218, 4941 KJ Raamsdonksveer | APPROVED (owner, 2026-12-22, D-074) |
-| VAT number | Not provided | Open: Dutch law expects it on a business website (see D-068) |
+| VAT number (btw-id) | NL869484916B0 | APPROVED (owner, 2026-12-22, D-076); published exactly as given |
 
 Do not invent reviews, ratings, certifications, insurance details, statistics or years of experience.
 

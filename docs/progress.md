@@ -11,7 +11,22 @@ Address suggestions and "Use my location" (D-072) are live since 2026-12-22 (`ma
 
 Driving distance (D-073) is live since 2026-12-22 (`main` `46c0114`) and confirmed against the real Routes API.
 
-Open: VAT number for the legal pages (D-068); a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file.
+Open: a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file.
+
+---
+
+## 2026-12-22 — VAT number; address and no-town rule confirmed live
+Branch `feat/vat-number`, from `main` `a18353f`.
+
+**Live check after the owner redeployed `a18353f`:** the registered name and address are on the home, privacy and terms pages in both languages, no unfilled placeholder. Distance: Google accepts the request with the `type` fields; full addresses (80 km), "Damrak 1 Amsterdam" without a comma, the business address written as "Hertogshoef 218, 4941KJ" (55 km), "Utrecht" → "Eindhoven" (93 km) and "Rotterdam, Nederland" → "Breda" (51 km) get a distance; "Dorpsstraat 12", "Dorpsstraat 12, Nederland", "Dorpsstraat", "Dorpsstraat 12 boven" and "Nederland" get none. D-075 works as intended.
+
+**Owner:** "btw : NL869484916B0". Asked whether a digit is missing (Dutch VAT ids end in B + two digits); the owner confirmed it is to be published as written.
+
+**Done (D-076):** `company.vat`; footer copyright line (`footer.vatLabel`, EN + NL); `{vat}` in section 1 of the privacy policy and the terms; JSON-LD `vatID`.
+
+**Validation (executed, local production build):** typecheck, lint, build passed; all six pages contain the number and no unfilled `{vat}`; sentences read back from the HTML in both languages; footer line measured at 320 / 390 / 768 / 1440: inside the viewport, no horizontal overflow, no exceptions. Not validated: the number itself (not checked against VIES).
+
+**Next:** push, redeploy, confirm on the live pages.
 
 ---
 

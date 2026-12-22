@@ -11,7 +11,7 @@ Address suggestions and "Use my location" (D-072) are live since 2026-12-22 (`ma
 
 Driving distance (D-073) is live since 2026-12-22 (`main` `46c0114`) and confirmed against the real Routes API.
 
-UX passes of 2026-12-22 are committed on the local branch `feat/ux-improvements` (check `git log main` to see whether it has been merged): the first (D-077–D-084) was approved by the owner after a local preview; the second (D-085–D-090, UI and animation) is PROPOSED. `main` `572c61c` (VAT number, D-076) was pushed on 2026-12-22; the owner had not yet confirmed its redeploy.
+UX passes of 2026-12-22 were merged into `main` on 2026-12-22 on the owner's "push everything" and wait for a redeploy on Hostinger: the first (D-077–D-084) was approved by the owner after a local preview; the second (D-085–D-090, UI and animation) is published as PROPOSED until the owner confirms it on the live site. `main` `572c61c` (VAT number, D-076) was pushed on 2026-12-22; the owner had not yet confirmed its redeploy.
 
 Open: a lawyer's review of both legal texts; copyright year constant in `site-footer.tsx` (2026 → 2027 in January); Google Search Console; Safari/Firefox and screen-reader testing; van models; horn file.
 
@@ -45,7 +45,9 @@ Branch `feat/ux-improvements` (continues the entry below).
 
 **Known and left as is:** without JavaScript the quote form submits by GET and puts name and phone in the address bar (found during the local preview; older than these passes; offered to the owner, no answer yet).
 
-**Next:** owner reviews the second pass in the local preview; then push, merge, redeploy and repeat the checks on the live site.
+**Owner, after the second pass:** "push everything". Pushed and merged into `main`.
+
+**Next:** owner presses Redeploy on Hostinger; then repeat the checks on the live site (with the real Maps key) and on real phones.
 
 ---
 

@@ -17,8 +17,26 @@ const TIMEOUT_MS = 4000;
 
 export const addressLimits = { minInput: 3, maxInput: 120, maxSuggestions: 5 } as const;
 
-/** Result types that describe a place a van can drive to, most specific first. */
-const usefulResultTypes = ["street_address", "premise", "subpremise", "route", "establishment", "point_of_interest"];
+/**
+ * Result types that describe a place a van can drive to, best first. Google
+ * often lists a business or landmark before the street address, and such a
+ * result can carry a PO box or a plus code as its address, so a real street
+ * address wins wherever it is in the list and a street name comes next.
+ * Businesses and landmarks are not used: an empty answer lets the customer
+ * type the address, a wrong one sends the van to the wrong door.
+ */
+const usefulResultTypes = ["street_address", "premise", "subpremise", "route"];
+
+type GeocodeResult = { formatted_address?: string; types?: string[] };
+
+/** The best drivable address among Google's reverse-geocoding results, or `null`. */
+export function pickAddress(results: GeocodeResult[]): string | null {
+  for (const type of usefulResultTypes) {
+    const match = results.find((result) => result.types?.includes(type) && result.formatted_address);
+    if (match?.formatted_address) return match.formatted_address;
+  }
+  return null;
+}
 
 /** The lookups are optional: without a key the form keeps its plain text inputs. */
 export function addressLookupEnabled(): boolean {
@@ -78,7 +96,7 @@ const keyProblemStatuses = ["REQUEST_DENIED", "OVER_QUERY_LIMIT", "OVER_DAILY_LI
 type GeocodeResponse = {
   status?: string;
   error_message?: string;
-  results?: Array<{ formatted_address?: string; types?: string[] }>;
+  results?: GeocodeResult[];
 };
 
 /** Geocoding API: the address at a coordinate, or `null` when Google knows none there. */
@@ -98,6 +116,5 @@ export async function reverseGeocode(latitude: number, longitude: number, langua
     throw new Error(`Geocoding failed with status ${data.status ?? "unknown"}${refusal}`);
   }
 
-  const match = (data.results ?? []).find((result) => result.types?.some((type) => usefulResultTypes.includes(type)));
-  return match?.formatted_address ?? null;
+  return pickAddress(data.results ?? []);
 }

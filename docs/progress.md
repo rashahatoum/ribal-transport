@@ -18,13 +18,15 @@ Branch `fix/address-lookup-diagnostics`, from `main` `0328f83`.
 
 **Live check (ribaltransport.nl, after the owner added the key, redeployed and set the key's application restriction to "None"):** `/api/address/suggest` returns real Google suggestions (200, e.g. "Damrak 1, Amsterdam"), so the Places response parsing is now confirmed against the live API. `/api/address/reverse` returns 502 for valid coordinates: Google refuses the Geocoding request. Earlier, with the "Websites" restriction on the key, both endpoints returned 502.
 
-**Cause:** not confirmed. The reason is only in the Hostinger runtime log. Most likely the Geocoding API is not enabled for the project or not in the key's API restriction list.
+**Cause (found by the owner):** the Google Cloud project had no billing account. After the owner added one, `/api/address/reverse` returns real addresses on the live site (200; Amsterdam Centraal and Coolsingel 40 Rotterdam checked, open sea returns `null`). The owner confirmed "Use my location" works.
+
+**Second finding on the live site:** the lookup took the first result of any accepted type, and Google can list a business before the street address: a point in the centre of Groningen came back as "Postbus 1347, 9701 BH Groningen" (a PO box) and a forest on the Veluwe as a plus code. Fixed: `pickAddress()` now takes a street address, premise or sub-premise wherever it is in the list, then a street name, and never a business or landmark; with none of those the answer is empty and the customer types the address.
 
 **Done:** when Google refuses the key (Geocoding `REQUEST_DENIED` / `OVER_QUERY_LIMIT`, Places 403 / 429) its explanation is now appended to the logged error (`lib/address-lookup.ts`). Those messages describe the key and project; input, coordinates and the key are still never logged.
 
-**Validation (executed, local production build with a placeholder key):** typecheck, lint, build passed; log line `address reverse: Geocoding failed with status REQUEST_DENIED: The provided API key is invalid.`; no address, coordinates or key in the log. Places answers an invalid key with 400, which is deliberately not expanded (a 400 can also be about the request).
+**Validation (executed, local production build with a placeholder key):** `pickAddress()` checked with six hand-written result lists (PO box before street address, premise after route, street name only, landmark only, empty list, result without text): all as expected. These lists are modelled on Google's format, not recorded from it, so the Groningen and Veluwe points must be rechecked on the live site after deployment. Typecheck, lint, build passed; log line `address reverse: Geocoding failed with status REQUEST_DENIED: The provided API key is invalid.`; no address, coordinates or key in the log. Places answers an invalid key with 400, which is deliberately not expanded (a 400 can also be about the request).
 
-**Next:** owner checks the Geocoding API in Google Cloud (enabled + in the key's API list); retest `/api/address/reverse` on the live site and on a phone.
+**Next:** push and redeploy; recheck the Groningen and Veluwe points on the live site; set quotas and a budget alert on the Google project now that billing is on.
 
 ---
 

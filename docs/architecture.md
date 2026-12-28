@@ -54,7 +54,7 @@ src/
     config.ts                   locales, defaultLocale, hasLocale (safe for client and server)
     dictionaries.ts             getLocale / getDictionary (server only, via next/root-params)
     messages/en.json, nl.json   UI copy per locale
-public/images/brand/, public/images/vehicles/(wheels/), public/images/about/ (owner photo, WebP), public/audio/
+public/images/brand/, public/images/vehicles/(wheels/), public/images/about/ (owner photo, WebP), public/images/certifications/ (NIWO mark, D-092), public/audio/
 reference/                      Owner-supplied motion reference: drive-in-demo.html, vehicle-wheels.json, ASSETS.md
 print/business-card/            Business card (D-091), not part of the site: card.html (self-contained source, mm units, 3 mm bleed), fonts/, the print PDF, previews
 docs/

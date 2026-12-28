@@ -17,6 +17,23 @@ Open: a lawyer's review of both legal texts; copyright year constant in `site-fo
 
 ---
 
+## 2026-12-29 — NIWO Eurovergunning mark in the footer
+Branch `feat/footer-niwo`, stacked on `feat/business-card` (neither pushed yet; check `git log main`).
+
+**Owner:** "i don't want you to add it the card i need it in the website in the footer"; earlier: "it is importent".
+
+**Done (D-092):** `site-footer.tsx` shows the mark in the brand column under the coverage line, on a cream plate; alt text `footer.licenceAlt` in both message files; asset `public/images/certifications/niwo-eurovergunning.webp` (441 × 246, made from the owner's 244 × 136 px image: cropped, upsampled 3×, background made transparent). The owner's `print/business-card/niso.png` stays untracked.
+
+**Validation (executed):** typecheck, lint and build pass. Local production build in headless Chrome: the mark loads and shows at 100 × 56 px on a 128 × 76 plate at 1440, 1024 (privacy page), 768 (EN), 390 and 320; alt is Dutch on `/nl` and English on `/en`; no horizontal overflow at any of those widths; footer screenshots at 1440 and 390 looked at by eye.
+
+**Limitations:** the source image is small and soft, so on high-density screens the word "Eurovergunning" is slightly blurred; NIWO's official file (SVG) would fix that. Permission to display NIWO's logo was not confirmed (see D-092).
+
+**Not validated:** Safari, Firefox, real phones; the live site (needs push, merge and Redeploy).
+
+**Next:** owner approves the push of both branches; Redeploy in Hostinger; check the footer on the live site.
+
+---
+
 ## 2026-12-22 — Business card for print
 Branch `feat/business-card`, from `main` `e88624d`. Nothing in `src/` changes.
 
@@ -33,6 +50,8 @@ Branch `feat/business-card`, from `main` `e88624d`. Nothing in `src/` changes.
 **Owner after seeing the back:** asked to list the five services. They replace the tagline, in Dutch as on the site (the owner typed the English names; the card is Dutch), first as a quiet five-line list at the top right. The owner then asked for icons or an "our services" heading to make it clearer: the back was rearranged, with the heading "Onze diensten" and the five services with the site's icons at the top left in two columns, a hairline above the contact details, and the logo, smaller, moved above the QR code.
 
 **Not validated:** a printed proof (colour after CMYK conversion, legibility of the 5 pt lines, QR scan from paper with a phone); the printer's own file check.
+
+**2026-12-29:** the owner supplied the NIWO Eurovergunning mark (`niso.png`, in the card folder). It was first put on the back of the card (`d4e708d`); the owner then said it belongs in the website footer, not on the card, so that commit was reverted (`2727429`) and the card is exactly as before. See the entry of 2026-12-29.
 
 **Next:** owner reviews the previews; then order a proof or a small run.
 

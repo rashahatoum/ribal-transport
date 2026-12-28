@@ -2,6 +2,7 @@ import { EnvelopeSimpleIcon } from "@phosphor-icons/react/dist/ssr/EnvelopeSimpl
 import { MapPinIcon } from "@phosphor-icons/react/dist/ssr/MapPin";
 import { PhoneIcon } from "@phosphor-icons/react/dist/ssr/Phone";
 import { WhatsappLogoIcon } from "@phosphor-icons/react/dist/ssr/WhatsappLogo";
+import Image from "next/image";
 import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { LocaleLink } from "@/components/language-switcher/locale-link";
@@ -18,8 +19,8 @@ const COPYRIGHT_YEAR = 2026;
 
 /**
  * Site footer on every page: a closing call-to-action band (quote + direct
- * WhatsApp), four columns (brand, site links, services, contact with the
- * business address) and a bottom bar (copyright with the registered name, KvK, VAT number,
+ * WhatsApp), four columns (brand with the NIWO licence mark, site links,
+ * services, contact with the business address) and a bottom bar (copyright with the registered name, KvK, VAT number,
  * privacy, terms, language). Opens with the dashed gold road
  * line that also closes the navbar.
  */
@@ -59,6 +60,17 @@ export async function SiteFooter() {
               {t.sloganLead} <span className="text-fg-accent-inverse">{t.sloganAccent}</span>
             </p>
             <p className="mt-2 text-body-sm text-fg-inverse-muted">{t.coverage}</p>
+            {/* NIWO's own mark (dark blue on light), so it sits on a light plate; artwork only scaled. */}
+            <div className="mt-6 inline-block rounded-md bg-canvas px-3.5 py-2.5">
+              <Image
+                src="/images/certifications/niwo-eurovergunning.webp"
+                alt={t.licenceAlt}
+                width={441}
+                height={246}
+                sizes="101px"
+                className="h-14 w-auto"
+              />
+            </div>
           </div>
 
           <nav aria-labelledby="footer-site">

@@ -32,9 +32,13 @@ Branch `feat/business-card`, from `main` `e88624d`. Nothing in `src/` changes.
 
 **Owner after seeing the back:** asked to list the five services. They replace the tagline, in Dutch as on the site (the owner typed the English names; the card is Dutch), first as a quiet five-line list at the top right. The owner then asked for icons or an "our services" heading to make it clearer: the back was rearranged, with the heading "Onze diensten" and the five services with the site's icons at the top left in two columns, a hairline above the contact details, and the logo, smaller, moved above the QR code.
 
+**Owner on 2026-12-29:** supplied `niso.png` (the NIWO Eurovergunning mark) and asked to add it "to the footer or where you see" before pushing, "because it is important". Read as the card (the file was put in the card folder); the website footer was not touched. The mark sits at the bottom right of the back, 13.5 mm wide, centred on the road line, which now ends at it; the QR code and its caption moved up 6.7 mm to make room. `niwo-eurovergunning.png` is the owner's image cropped to the mark, upsampled 3× and with its flat background made transparent; `niso.png` stays in the folder, untracked. Re-validated after the change: safe zone, no overlaps, QR reads, PDF 2 pages with ordinary embedded fonts.
+
+**Limitations:** the supplied NIWO image is small (244 × 136 px, a soft screenshot; about 270 dpi at its printed size), so the word "Eurovergunning" under the mark will print slightly soft: NIWO's official logo file would fix that. Whether licence holders may print NIWO's logo was not confirmed (a web search found no published rule); the owner should check with NIWO.
+
 **Not validated:** a printed proof (colour after CMYK conversion, legibility of the 5 pt lines, QR scan from paper with a phone); the printer's own file check.
 
-**Next:** owner reviews the previews; then order a proof or a small run.
+**Next:** owner reviews the previews; then order a proof or a small run. Open question for the owner: also show the NIWO mark in the website footer?
 
 ---
 
